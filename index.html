@@ -375,6 +375,60 @@
     }
     .toggle-pill.active-sundial .dot { background: #B91C1C; }
 
+    .toggle-pill.active-seasons {
+      background: #EEF2FF;
+      border-color: #6366F1;
+      color: #3730A3;
+    }
+    .toggle-pill.active-seasons .dot { background: #4F46E5; }
+
+    .toggle-pill.active-analemma {
+      background: #F5F3FF;
+      border-color: #8B5CF6;
+      color: #5B21B6;
+    }
+    .toggle-pill.active-analemma .dot { background: #7C3AED; }
+
+    .view-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #E2E8F0;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .view-seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .view-seg-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-seg-btn.active .kbd-hint {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .stage-status-chip {
       font-size: 11px;
       font-weight: 600;
@@ -415,6 +469,17 @@
       border-radius: 8px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
       border: 1px solid var(--border);
+    }
+
+    #boardCanvas.mode-3d {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #boardCanvas.mode-3d.dragging {
+      cursor: grabbing;
     }
 
     /* Indian Method Docked Bar */
@@ -649,6 +714,13 @@
       flex-wrap: wrap;
     }
 
+    .formula-bar.tilt-warn {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      border-left: 3px solid var(--mag-n);
+      color: #991B1B;
+    }
+
     /* Solar vs Civil Time Card */
     .time-trio {
       display: grid;
@@ -780,9 +852,28 @@
 
     .control-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.02fr 1fr 1.15fr;
+      gap: 6px;
       align-items: center;
+    }
+
+    .btn-mini-reset {
+      appearance: none;
+      border: 1px solid #059669;
+      background: #ECFDF5;
+      color: #065F46;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .btn-mini-reset:hover {
+      background: #D1FAE5;
     }
 
     .field-group {
@@ -839,7 +930,7 @@
     /* Magnetic & Globe Tab */
     .mag-summary-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.48fr 1fr;
       gap: 6px;
     }
 
@@ -869,6 +960,13 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text-main);
+    }
+
+    .mag-stat .ms-rule {
+      font-size: 10px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.2;
     }
 
     .globe-grid {
@@ -1188,7 +1286,7 @@
       }
 
       .sideview-canvas-wrap {
-        height: clamp(90px, 11.8vh, 114px);
+        height: clamp(86px, 11.2vh, 112px);
       }
 
       .formula-bar {
@@ -1221,7 +1319,7 @@
       }
 
       .tab-bar {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         padding: 2px;
       }
 
@@ -1231,7 +1329,7 @@
       }
 
       .tab-pane {
-        gap: 5px;
+        gap: 4px;
       }
 
       .city-btn {
@@ -1254,22 +1352,27 @@
       }
 
       .mag-stat .ms-val {
-        font-size: 12.5px;
+        font-size: 12px;
+      }
+
+      .mag-stat .ms-rule {
+        font-size: 9.5px;
+        margin-top: 1px;
       }
 
       .globe-grid {
-        grid-template-columns: 112px 1fr;
+        grid-template-columns: 108px 1fr;
         padding: 4px 5px;
       }
 
       .globe-canvas-wrap {
-        width: 112px;
-        height: 92px;
+        width: 108px;
+        height: 88px;
       }
 
       .globe-notes {
         font-size: 10px;
-        line-height: 1.24;
+        line-height: 1.22;
       }
     }
 
@@ -1449,7 +1552,7 @@
         </button>
         <button id="btnShortcuts" class="btn btn-icon" title="Atalhos de teclado (?)">?</button>
         <button id="btnFullscreen" class="btn btn-icon" title="Tela cheia (Tecla F)">⛶</button>
-        <button id="btnReset" class="btn btn-sm" title="Resetar para Presidente Prudente, 23/09, 20 cm (Tecla R)">Reset</button>
+        <button id="btnReset" class="btn btn-sm" title="Resetar para Presidente Prudente, 23/09, 15 cm (Tecla R)">Reset</button>
       </div>
     </header>
 
@@ -1459,6 +1562,10 @@
       <section class="stage-panel" aria-label="Prancha do Gnômon — Vista Superior">
         <div class="layer-toolbar">
           <div class="layer-group">
+            <div class="view-switch" role="group" aria-label="Modo de visualização">
+              <button id="btnView2D" class="view-seg-btn active" title="Vista superior da prancha 2D (Tecla V)">Prancha 2D</button>
+              <button id="btnView3D" class="view-seg-btn" title="Domo celeste interativo 3D (Tecla V)">Domo 3D <span class="kbd-hint">V</span></button>
+            </div>
             <button id="togGrid" class="toggle-pill active-grid" title="Grade métrica de 2 cm">
               <span class="dot"></span> Grade 2 cm
             </button>
@@ -1468,14 +1575,23 @@
             <button id="togIndian" class="toggle-pill" title="Método dos Círculos Concêntricos (Tecla M)">
               <span class="dot"></span> Método Indiano <span class="kbd-hint">M</span>
             </button>
+            <button id="togSeasons" class="toggle-pill" title="Comparar curvas da sombra em 21/06, 23/09 e 18/12">
+              <span class="dot"></span> 3 Estações
+            </button>
+            <button id="togAnalemma" class="toggle-pill" title="Trajetória da sombra ao longo do ano às 12:00 civis">
+              <span class="dot"></span> Analema 12h
+            </button>
             <button id="togCompass" class="toggle-pill" title="Sobrepor Bússola e Declinação Magnética (Tecla B)">
               <span class="dot"></span> Bússola <span class="kbd-hint">B</span>
             </button>
-            <button id="togSundial" class="toggle-pill" title="Simular erro sistemático de relógio de sol alinhado pela bússola">
-              <span class="dot"></span> Erro Relógio de Sol
+            <button id="togSundial" class="toggle-pill" title="Simular erro sistemático de relógio de sol alinhado pela bússola (Tecla E)">
+              <span class="dot"></span> Erro Relógio de Sol <span class="kbd-hint">E</span>
+            </button>
+            <button id="btnResetCam3D" class="btn btn-sm hidden" title="Voltar ângulo padrão da câmera 3D">
+              Vista Padrão
             </button>
           </div>
-          <span id="stageBoardBadge" class="stage-status-chip tabular">Prancha 40 × 40 cm • H = 20,0 cm</span>
+          <span id="stageBoardBadge" class="stage-status-chip tabular">Prancha 40 × 40 cm • H = 15,0 cm</span>
         </div>
 
         <div class="canvas-stage-wrap">
@@ -1534,7 +1650,7 @@
               <div id="metAzSub" class="metric-sub">Sombra → OSO</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">Sombra S (<span id="metHInline">20,0</span> cm)</div>
+              <div class="metric-label">Sombra S (<span id="metHInline">15,0</span> cm)</div>
               <div id="metShadow" class="metric-val tabular">15,40 cm</div>
               <div id="metPenumbra" class="metric-sub">ΔS ≈ 0,22 cm</div>
             </div>
@@ -1625,10 +1741,20 @@
               </div>
               <div class="field-group">
                 <label class="field-label" for="inpHeight">
-                  <span>Altura do Gnômon H</span>
-                  <strong id="lblHeight" class="mono">20,0 cm</strong>
+                  <span>Altura H</span>
+                  <strong id="lblHeight" class="mono">15,0 cm</strong>
                 </label>
-                <input id="inpHeight" type="range" min="10" max="30" step="0.5" value="20" />
+                <input id="inpHeight" type="range" min="10" max="30" step="0.5" value="15" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inpTilt" style="white-space:nowrap;">
+                  <span>Desvio θ</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <strong id="lblTilt" class="mono">0,0°</strong>
+                    <button id="btnResetTilt" type="button" class="btn-mini-reset hidden" title="Zerar inclinação usando encaixe ortogonal do Kit 3D">90° (3D)</button>
+                  </span>
+                </label>
+                <input id="inpTilt" type="range" min="-5" max="5" step="0.5" value="0" />
               </div>
             </div>
 
@@ -1645,6 +1771,7 @@
               <div class="mag-stat">
                 <div class="ms-lbl">Declinação Magnética δ_mag (<span id="lblMagYear">2026</span>)</div>
                 <div id="valMagDecl" class="ms-val tabular">-20,8° (20,8° Oeste)</div>
+                <div id="valMagRule" class="ms-rule tabular">Az_geo = Az_mag + δ • p/ N_geo: girar +20,8° p/ Leste</div>
               </div>
               <div class="mag-stat error-stat">
                 <div class="ms-lbl">Erro no Relógio de Sol s/ correção</div>
@@ -1689,8 +1816,8 @@
           <button class="speed-btn" data-speed="3">3×</button>
           <button class="speed-btn" data-speed="6">6×</button>
         </div>
-        <button id="btnNoon" class="btn btn-emerald btn-sm" title="Ir exatamente ao Meio-Dia Solar Verdadeiro de hoje">
-          Meio-Dia Solar
+        <button id="btnNoon" class="btn btn-emerald btn-sm" title="Ir exatamente ao Meio-Dia Solar Verdadeiro de hoje (Tecla N)">
+          Meio-Dia Solar <span class="kbd-hint">N</span>
         </button>
       </div>
 
@@ -1738,7 +1865,7 @@
           <div class="spec-grid">
             <div class="field-group">
               <label class="field-label" for="specHeight">Altura da haste H (cm)</label>
-              <input id="specHeight" type="number" min="10" max="30" step="0.5" value="20" />
+              <input id="specHeight" type="number" min="10" max="30" step="0.5" value="15" />
             </div>
             <div class="field-group">
               <label class="field-label" for="specBoard">Dimensão da prancha</label>
@@ -1787,10 +1914,13 @@
         <table class="shortcut-table">
           <tbody>
             <tr><td><span class="kbd-key">Espaço</span></td><td>Iniciar / Pausar a passagem do tempo</td></tr>
+            <tr><td><span class="kbd-key">N</span></td><td>Ir direto ao Meio-Dia Solar Verdadeiro</td></tr>
             <tr><td><span class="kbd-key">M</span></td><td>Ativar Método Indiano / avançar etapa (1 → 5)</td></tr>
             <tr><td><span class="kbd-key">B</span></td><td>Ligar / Desligar Bússola e Declinação Magnética</td></tr>
+            <tr><td><span class="kbd-key">E</span></td><td>Ligar / Desligar Erro de Relógio de Sol</td></tr>
+            <tr><td><span class="kbd-key">V</span></td><td>Alternar entre Prancha 2D e Domo Celeste 3D</td></tr>
             <tr><td><span class="kbd-key">1</span> <span class="kbd-key">2</span> <span class="kbd-key">3</span> <span class="kbd-key">4</span></td><td>Presets: 23/09, 18/12, 21/06 e Sol no Zênite</td></tr>
-            <tr><td><span class="kbd-key">R</span></td><td>Resetar para padrão (Pres. Prudente, 23/09, 20 cm)</td></tr>
+            <tr><td><span class="kbd-key">R</span></td><td>Resetar para padrão (Pres. Prudente, 23/09, 15 cm)</td></tr>
             <tr><td><span class="kbd-key">F</span></td><td>Alternar modo Tela Cheia (projetor)</td></tr>
             <tr><td><span class="kbd-key">Esc</span></td><td>Fechar janelas abertas</td></tr>
           </tbody>
@@ -1810,7 +1940,7 @@
       const RAD = 180 / Math.PI;
       const SOLAR_SEMI_DIAMETER_DEG = 0.2665; // ~0.533° apparent solar diameter
       const BOARD_HALF_CM = 20;               // 40 x 40 cm physical board
-      const VIEW_HALF_CM = 24.2;              // Canvas logical span [-24.2, +24.2] cm
+      const VIEW_HALF_CM = 25.2;              // Canvas logical span [-25.2, +25.2] cm
 
       const CITIES = [
         {
@@ -2020,39 +2150,62 @@
         noonMin = 720 + s1.dtLong - s1.EoT;
         const noonState = computeSolarState(year, month, day, noonMin, latDeg, lonDeg, tzOffset, gnomonHeightCm);
 
-        // 2. Sunrise & sunset civil times
+        // 2. Sunrise & sunset civil times (standard -0.833° atmospheric refraction) + geometric 0° for shadow bounds
+        const REFR_ALT = -0.833;
         let sunriseMin = null;
         let sunsetMin = null;
+        let geomSunriseMin = null;
+        let geomSunsetMin = null;
         let prevAlt = computeSolarState(year, month, day, 180, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
         for (let m = 190; m <= 1320; m += 10) {
           const curAlt = computeSolarState(year, month, day, m, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
-          if (sunriseMin === null && prevAlt <= 0 && curAlt > 0) {
+          if (sunriseMin === null && prevAlt <= REFR_ALT && curAlt > REFR_ALT) {
+            let a = m - 10, b = m;
+            for (let i = 0; i < 25; i++) {
+              const mid = 0.5 * (a + b);
+              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > REFR_ALT) b = mid;
+              else a = mid;
+            }
+            sunriseMin = 0.5 * (a + b);
+          }
+          if (sunsetMin === null && prevAlt > REFR_ALT && curAlt <= REFR_ALT) {
+            let a = m - 10, b = m;
+            for (let i = 0; i < 25; i++) {
+              const mid = 0.5 * (a + b);
+              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > REFR_ALT) a = mid;
+              else b = mid;
+            }
+            sunsetMin = 0.5 * (a + b);
+          }
+          if (geomSunriseMin === null && prevAlt <= 0 && curAlt > 0) {
             let a = m - 10, b = m;
             for (let i = 0; i < 25; i++) {
               const mid = 0.5 * (a + b);
               if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) b = mid;
               else a = mid;
             }
-            sunriseMin = 0.5 * (a + b);
+            geomSunriseMin = 0.5 * (a + b);
           }
-          if (sunsetMin === null && prevAlt > 0 && curAlt <= 0) {
+          if (geomSunsetMin === null && prevAlt > 0 && curAlt <= 0) {
             let a = m - 10, b = m;
             for (let i = 0; i < 25; i++) {
               const mid = 0.5 * (a + b);
               if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) a = mid;
               else b = mid;
             }
-            sunsetMin = 0.5 * (a + b);
+            geomSunsetMin = 0.5 * (a + b);
           }
           prevAlt = curAlt;
         }
         if (sunriseMin === null) sunriseMin = 300;
         if (sunsetMin === null) sunsetMin = 1140;
+        if (geomSunriseMin === null) geomSunriseMin = sunriseMin + 4;
+        if (geomSunsetMin === null) geomSunsetMin = sunsetMin - 4;
 
         // 3. Full-day shadow curve (dense near solar noon for sharp zenith/solstice geometry)
         const shadowCurve = [];
-        const startM = Math.max(240, sunriseMin + 4);
-        const endM = Math.min(1260, sunsetMin - 4);
+        const startM = Math.max(240, geomSunriseMin + 4);
+        const endM = Math.min(1260, geomSunsetMin - 4);
         for (let m = startM; m <= endM; m += 2) {
           const pt = computeSolarState(year, month, day, m, latDeg, lonDeg, tzOffset, gnomonHeightCm);
           if (pt.aboveHorizon && isFinite(pt.shadowLengthCm) && pt.shadowLengthCm <= 95) {
@@ -2096,8 +2249,8 @@
             return 0.5 * (a + b);
           }
 
-          t1 = bisectShadowRadius(sunriseMin + 2, noonMin);
-          t2 = bisectShadowRadius(noonMin, sunsetMin - 2);
+          t1 = bisectShadowRadius(geomSunriseMin + 2, noonMin);
+          t2 = bisectShadowRadius(noonMin, geomSunsetMin - 2);
           if (t1 !== null && t2 !== null) {
             canIntersect = true;
             P1 = computeSolarState(year, month, day, t1, latDeg, lonDeg, tzOffset, gnomonHeightCm);
@@ -2130,6 +2283,8 @@
           noonState,
           sunriseMin,
           sunsetMin,
+          geomSunriseMin,
+          geomSunsetMin,
           shadowCurve,
           canIntersect,
           t1,
@@ -2146,6 +2301,27 @@
       function computeMagneticDeclination(city, customDecl, year) {
         if (!city) return customDecl;
         return city.decl2026 + city.ratePerYear * (year - 2026);
+      }
+
+      function computeTiltedShadow(gnomonHeightCm, altRad, altDeg, tiltDeg) {
+        if (Math.abs(tiltDeg) < 0.001) {
+          const S_real = altDeg >= 89.995 ? 0 : gnomonHeightCm / Math.max(Math.tan(altRad), 1e-4);
+          return { S_med: S_real, rawS: S_real, inverted: false, hApparentDeg: altDeg, errDeg: 0, isTilted: false };
+        }
+        const thetaRad = tiltDeg * DEG;
+        const tanAlt = altDeg >= 89.995 ? 1e4 : Math.max(Math.tan(altRad), 1e-4);
+        const rawS = gnomonHeightCm * Math.sin(thetaRad) + (gnomonHeightCm * Math.cos(thetaRad)) / tanAlt;
+        const inverted = rawS <= 0;
+        const S_med = Math.max(0.05, Math.abs(rawS));
+        const hApparentDeg = Math.atan(gnomonHeightCm / S_med) * RAD;
+        return {
+          S_med,
+          rawS,
+          inverted,
+          hApparentDeg,
+          errDeg: hApparentDeg - altDeg,
+          isTilted: true
+        };
       }
 
       function findZenithDate2026(latDeg, lonDeg, tzOffset) {
@@ -2225,12 +2401,18 @@
         magYear: 2026,
         dateStr: '2026-09-23',
         civilMinutes: 600, // 10:00
-        gnomonHeightCm: 20.0,
+        gnomonHeightCm: 15.0,
+        rodTiltDeg: 0.0,
+        viewMode: '2d',
+        camYawDeg: -38,
+        camPitchDeg: 28,
         showGrid: true,
         showPenumbra: true,
         indianActive: false,
         indianRadiusCm: 15,
         indianStep: 0, // 0..5
+        showSeasons: false,
+        showAnalemma: false,
         showCompass: false,
         showSundialError: false,
         playing: false,
@@ -2238,7 +2420,11 @@
         activeTab: 'local',
         guidedTimer: null,
         lastDayKey: '',
-        dayAnalysis: null
+        dayAnalysis: null,
+        lastSeasonsKey: '',
+        seasonsCache: null,
+        lastAnalemmaKey: '',
+        analemmaCache: null
       };
 
       function getCurrentCity() {
@@ -2263,6 +2449,52 @@
         return state.dayAnalysis;
       }
 
+      function ensureSeasonsCache() {
+        const key = `${state.lat.toFixed(4)}|${state.lon.toFixed(4)}|${state.tz}|${state.gnomonHeightCm.toFixed(1)}`;
+        if (key !== state.lastSeasonsKey || !state.seasonsCache) {
+          const defs = [
+            { label: '21/06', month: 6, day: 21, color: '#4F46E5' },
+            { label: '23/09', month: 9, day: 23, color: '#059669' },
+            { label: '18/12', month: 12, day: 18, color: '#E11D48' }
+          ];
+          state.seasonsCache = defs.map(def => {
+            const analysis = computeDayAnalysis(2026, def.month, def.day, state.lat, state.lon, state.tz, state.gnomonHeightCm, 15);
+            return {
+              label: def.label,
+              color: def.color,
+              curve: analysis.shadowCurve,
+              noonPt: analysis.noonState
+            };
+          });
+          state.lastSeasonsKey = key;
+        }
+        return state.seasonsCache;
+      }
+
+      function ensureAnalemmaCache() {
+        const key = `${state.lat.toFixed(4)}|${state.lon.toFixed(4)}|${state.tz}|${state.gnomonHeightCm.toFixed(1)}`;
+        if (key !== state.lastAnalemmaKey || !state.analemmaCache) {
+          const pts = [];
+          for (let d = 0; d < 365; d += 5) {
+            const dt = new Date(Date.UTC(2026, 0, 1 + d));
+            const s = computeSolarState(
+              dt.getUTCFullYear(),
+              dt.getUTCMonth() + 1,
+              dt.getUTCDate(),
+              720, // always 12:00 civil
+              state.lat, state.lon, state.tz,
+              state.gnomonHeightCm
+            );
+            if (s.aboveHorizon && isFinite(s.xCm) && isFinite(s.yCm)) {
+              pts.push({ xCm: s.xCm, yCm: s.yCm });
+            }
+          }
+          state.analemmaCache = pts;
+          state.lastAnalemmaKey = key;
+        }
+        return state.analemmaCache;
+      }
+
       // =========================================================================
       // 5. DOM REFERENCES
       // =========================================================================
@@ -2270,9 +2502,14 @@
         boardCanvas: document.getElementById('boardCanvas'),
         sideCanvas: document.getElementById('sideCanvas'),
         globeCanvas: document.getElementById('globeCanvas'),
+        btnView2D: document.getElementById('btnView2D'),
+        btnView3D: document.getElementById('btnView3D'),
+        btnResetCam3D: document.getElementById('btnResetCam3D'),
         togGrid: document.getElementById('togGrid'),
         togPenumbra: document.getElementById('togPenumbra'),
         togIndian: document.getElementById('togIndian'),
+        togSeasons: document.getElementById('togSeasons'),
+        togAnalemma: document.getElementById('togAnalemma'),
         togCompass: document.getElementById('togCompass'),
         togSundial: document.getElementById('togSundial'),
         stageBoardBadge: document.getElementById('stageBoardBadge'),
@@ -2312,9 +2549,13 @@
         inpDate: document.getElementById('inpDate'),
         inpHeight: document.getElementById('inpHeight'),
         lblHeight: document.getElementById('lblHeight'),
+        inpTilt: document.getElementById('inpTilt'),
+        lblTilt: document.getElementById('lblTilt'),
+        btnResetTilt: document.getElementById('btnResetTilt'),
         cityPhysicsNote: document.getElementById('cityPhysicsNote'),
         lblMagYear: document.getElementById('lblMagYear'),
         valMagDecl: document.getElementById('valMagDecl'),
+        valMagRule: document.getElementById('valMagRule'),
         valSundialErr: document.getElementById('valSundialErr'),
         inpMagYear: document.getElementById('inpMagYear'),
         lblMagDrift: document.getElementById('lblMagDrift'),
@@ -2361,7 +2602,7 @@
           canvas.style.height = side + 'px';
         } else {
           cssW = Math.max(100, Math.floor(cssW));
-          cssH = Math.max(90, Math.floor(cssH));
+          cssH = Math.max(82, Math.floor(cssH));
         }
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const pxW = Math.round(cssW * dpr);
@@ -2481,6 +2722,113 @@
               ctx.fillText(`R = ${R} cm`, lx + 4, ly + 10);
             }
           });
+        }
+
+        // 3 SEASONS COMPARATOR (21/06, 23/09, 18/12)
+        if (state.showSeasons) {
+          const seasons = ensureSeasonsCache();
+          seasons.forEach(season => {
+            if (season.curve.length > 1) {
+              ctx.beginPath();
+              season.curve.forEach((pt, idx) => {
+                const [px, py] = toPx(pt.xCm, pt.yCm);
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              });
+              ctx.strokeStyle = season.color;
+              ctx.lineWidth = 2.0;
+              ctx.stroke();
+
+              if (season.noonPt && season.noonPt.aboveHorizon && Math.abs(season.noonPt.yCm) <= 19.2) {
+                const [nx, ny] = toPx(season.noonPt.xCm, season.noonPt.yCm);
+                ctx.beginPath();
+                ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = season.color;
+                ctx.fill();
+                ctx.fillStyle = season.color;
+                ctx.font = '700 9.5px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = season.noonPt.yCm > 0 ? 'bottom' : 'top';
+                drawHaloText(season.label, nx, season.noonPt.yCm > 0 ? ny - 5 : ny + 5);
+              }
+            }
+          });
+
+          // Compact legend box at bottom-right of board (lifts above LINHA MERIDIANA if bottom-right label is active)
+          const meridianAtBottom = state.indianActive && state.indianStep >= 5 && day.canIntersect && state.showSundialError;
+          ctx.font = '700 9.5px system-ui, sans-serif';
+          const legEntries = seasons.map(s => {
+            const outOfBoard = !s.noonPt || !s.noonPt.aboveHorizon || s.noonPt.shadowLengthCm > BOARD_HALF_CM;
+            return {
+              color: s.color,
+              outOfBoard,
+              text: outOfBoard ? `${s.label} (fora c/ H atual)` : s.label
+            };
+          });
+          const maxLegTxtW = Math.max(...legEntries.map(e => ctx.measureText(e.text).width));
+          const legW = Math.max(74, Math.ceil(maxLegTxtW + 30));
+          const legH = 44;
+          const lx = cx + boardPx - legW - 6;
+          const ly = cy + boardPx - legH - (meridianAtBottom ? 36 : 16);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(lx, ly, legW, legH, 5);
+          ctx.fill();
+          ctx.stroke();
+          legEntries.forEach((e, i) => {
+            const ry = ly + 9 + i * 12;
+            ctx.beginPath();
+            ctx.moveTo(lx + 6, ry);
+            ctx.lineTo(lx + 18, ry);
+            ctx.strokeStyle = e.color;
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.fillStyle = e.outOfBoard ? '#9A3412' : '#0F172A';
+            ctx.font = '700 9.5px system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(e.text, lx + 23, ry);
+          });
+        }
+
+        // ANALEMMA (12:00 CIVIL ACROSS 2026)
+        if (state.showAnalemma) {
+          const analemmaPts = ensureAnalemmaCache();
+          if (analemmaPts.length > 2) {
+            ctx.beginPath();
+            analemmaPts.forEach((pt, idx) => {
+              const [px, py] = toPx(pt.xCm, pt.yCm);
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(124, 58, 237, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle = '#7C3AED';
+            ctx.lineWidth = 2.0;
+            ctx.stroke();
+
+            // Highlight current date's 12:00 civil shadow position
+            const { year, month, day: dDay } = parseDateStr(state.dateStr);
+            const cur12 = computeSolarState(year, month, dDay, 720, state.lat, state.lon, state.tz, state.gnomonHeightCm);
+            if (cur12.aboveHorizon && isFinite(cur12.xCm)) {
+              const [ax, ay] = toPx(cur12.xCm, cur12.yCm);
+              ctx.beginPath();
+              ctx.arc(ax, ay, 4.8, 0, Math.PI * 2);
+              ctx.fillStyle = '#7C3AED';
+              ctx.fill();
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.fillStyle = '#5B21B6';
+              ctx.font = '700 10px monospace';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'bottom';
+              drawHaloText('12h00', ax + 7, ay - 3);
+            }
+          }
         }
 
         // Daily Shadow Locus Curve
@@ -2658,13 +3006,18 @@
             ctx.textBaseline = 'bottom';
             drawHaloText('M (Ponto Médio)', mx - 7, my - 4);
 
-            // Label Linha Meridiana (fits comfortably inside upper-right quadrant)
+            // Label Linha Meridiana (moves to bottom-right if Sundial Error box is at top)
             ctx.save();
             ctx.fillStyle = '#059669';
             ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy - boardPx + 6);
+            if (state.showSundialError) {
+              ctx.textBaseline = 'bottom';
+              drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy + boardPx - 18);
+            } else {
+              ctx.textBaseline = 'top';
+              drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy - boardPx + 6);
+            }
             ctx.restore();
           }
 
@@ -2801,7 +3154,7 @@
         if (state.showCompass) {
           const declDeg = getDeclMag();
           const declRad = declDeg * DEG;
-          const compR = 11.8 * scale;
+          const compR = 10.6 * scale;
 
           // Translucent compass dial
           ctx.save();
@@ -2949,20 +3302,20 @@
           ctx.strokeStyle = '#DC2626';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.roundRect(bx, by, boxW, 50, 6);
+          ctx.roundRect(bx, by, boxW, 46, 6);
           ctx.fill();
           ctx.stroke();
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
           ctx.fillStyle = '#991B1B';
           ctx.font = '700 10px system-ui, sans-serif';
-          ctx.fillText(line1, bx + 8, by + 6);
+          ctx.fillText(line1, bx + 8, by + 5);
           ctx.fillStyle = '#1E293B';
           ctx.font = '600 10px system-ui, sans-serif';
-          ctx.fillText(line2, bx + 8, by + 20);
+          ctx.fillText(line2, bx + 8, by + 18);
           ctx.fillStyle = '#065F46';
           ctx.font = '700 10px system-ui, sans-serif';
-          ctx.fillText(line3, bx + 8, by + 34);
+          ctx.fillText(line3, bx + 8, by + 31);
         }
 
         ctx.restore(); // end board clip
@@ -2970,13 +3323,14 @@
         // OUTER RIM: CARDINAL MARKERS (prominent when Meridian Step 5 revealed)
         const meridianKnown = state.indianActive && state.indianStep >= 5 && day.canIntersect;
         const cardinals = [
-          { txt: meridianKnown ? 'N (Geográfico)' : 'N', x: cx, y: cy - boardPx - 12, active: meridianKnown },
-          { txt: meridianKnown ? 'S (Geográfico)' : 'S', x: cx, y: cy + boardPx + 13, active: meridianKnown },
-          { txt: 'L (E)', x: cx + boardPx + 15, y: cy, active: meridianKnown },
-          { txt: 'O (W)', x: cx - boardPx - 16, y: cy, active: meridianKnown }
+          { txt: meridianKnown ? 'N (Geográfico)' : 'N', x: cx, y: (cy - boardPx) / 2, active: meridianKnown },
+          { txt: meridianKnown ? 'S (Geográfico)' : 'S', x: cx, y: (cy + boardPx + h) / 2, active: meridianKnown },
+          { txt: 'L (E)', x: (cx + boardPx + w) / 2, y: cy, active: meridianKnown },
+          { txt: 'O (W)', x: (cx - boardPx) / 2, y: cy, active: meridianKnown }
         ];
+        const fSize = w < 380 ? 9.5 : (w < 440 ? 10.5 : (meridianKnown ? 12 : 11));
         cardinals.forEach(c => {
-          ctx.font = c.active ? '800 12px system-ui, sans-serif' : '700 11px system-ui, sans-serif';
+          ctx.font = `${c.active ? 800 : 700} ${fSize}px system-ui, sans-serif`;
           ctx.fillStyle = c.active ? '#059669' : '#64748B';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -3023,6 +3377,355 @@
       }
 
       // =========================================================================
+      // 7B. CANVAS 1B: DOMO CELESTE 3D INTERATIVO (CANVAS 2D PURO)
+      // =========================================================================
+      function drawDome3DCanvas(solar, day) {
+        const info = fitCanvasToBox(els.boardCanvas, true);
+        if (!info) return;
+        const { ctx, w, h } = info;
+        const cx = w / 2;
+        const cy = h * 0.60;
+        const projR = Math.min(w, h) * 0.39;
+        const ry = state.camYawDeg * DEG;
+        const pitch = state.camPitchDeg * DEG;
+        const cosY = Math.cos(ry), sinY = Math.sin(ry);
+        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+        function project(wx, wy, wz) {
+          const x1 = wx * cosY - wy * sinY;
+          const y1 = wx * sinY + wy * cosY;
+          const depth = y1 * cosP - wz * sinP;
+          const vUp = y1 * sinP + wz * cosP;
+          const persp = 4.2 / (4.2 + depth);
+          return {
+            x: cx + x1 * projR * persp,
+            y: cy - vUp * projR * persp,
+            depth,
+            scale: persp
+          };
+        }
+
+        function drawCurve3D(points, strokeStyle, lineWidth, dash = []) {
+          if (points.length < 2) return;
+          ctx.save();
+          ctx.beginPath();
+          points.forEach((pt, idx) => {
+            const p = project(pt[0], pt[1], pt[2]);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth;
+          ctx.setLineDash(dash);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Clean light scientific backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#F8FAFC');
+        bgGrad.addColorStop(1, '#EFF6FF');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 1. Circular Horizon Plane Disk
+        ctx.beginPath();
+        for (let a = 0; a <= 360; a += 4) {
+          const rad = a * DEG;
+          const p = project(Math.sin(rad), Math.cos(rad), 0);
+          if (a === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.58)';
+        ctx.fill();
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Azimuth ticks on horizon ring
+        for (let a = 0; a < 360; a += 15) {
+          const rad = a * DEG;
+          const rIn = a % 45 === 0 ? 0.94 : 0.97;
+          const p1 = project(Math.sin(rad) * rIn, Math.cos(rad) * rIn, 0);
+          const p2 = project(Math.sin(rad), Math.cos(rad), 0);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = a % 90 === 0 ? '#0F172A' : '#94A3B8';
+          ctx.lineWidth = a % 90 === 0 ? 1.5 : 0.9;
+          ctx.stroke();
+        }
+
+        // Horizon N-S & E-W reference axes
+        drawCurve3D([[0, -1, 0], [0, 1, 0]], 'rgba(5, 150, 105, 0.55)', 1.4, [5, 3]);
+        drawCurve3D([[-1, 0, 0], [1, 0, 0]], 'rgba(100, 116, 139, 0.45)', 1.1, [4, 4]);
+
+        // 2. Central 40 x 40 cm Board in 3D
+        const boardScale3D = 0.24;
+        const cmToWorld = boardScale3D / BOARD_HALF_CM;
+        const corners = [
+          project(-boardScale3D, boardScale3D, 0),
+          project(boardScale3D, boardScale3D, 0),
+          project(boardScale3D, -boardScale3D, 0),
+          project(-boardScale3D, -boardScale3D, 0)
+        ];
+        ctx.beginPath();
+        corners.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fill();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Subtle grid on 3D board (4 cm spacing)
+        if (state.showGrid) {
+          for (let cm = -16; cm <= 16; cm += 4) {
+            const wPos = cm * cmToWorld;
+            drawCurve3D([[wPos, -boardScale3D, 0], [wPos, boardScale3D, 0]], 'rgba(203, 213, 225, 0.55)', 0.7);
+            drawCurve3D([[-boardScale3D, wPos, 0], [boardScale3D, wPos, 0]], 'rgba(203, 213, 225, 0.55)', 0.7);
+          }
+        }
+
+        // Indian Method circle & Meridian on 3D board
+        if (state.indianActive && state.indianStep >= 1) {
+          const rW = state.indianRadiusCm * cmToWorld;
+          const circPts = [];
+          for (let a = 0; a <= 360; a += 6) {
+            const rad = a * DEG;
+            circPts.push([Math.sin(rad) * rW, Math.cos(rad) * rW, 0]);
+          }
+          drawCurve3D(circPts, '#EA580C', 1.4, [4, 3]);
+          if (state.indianStep >= 5 && day.canIntersect && day.P1 && day.P2 && day.M && day.bisectorDir) {
+            drawCurve3D(
+              [[day.P1.xCm * cmToWorld, day.P1.yCm * cmToWorld, 0], [day.P2.xCm * cmToWorld, day.P2.yCm * cmToWorld, 0]],
+              '#EA580C', 1.8
+            );
+            const { nx, ny } = day.bisectorDir;
+            drawCurve3D(
+              [[(day.M.xCm - nx * 19) * cmToWorld, (day.M.yCm - ny * 19) * cmToWorld, 0],
+               [(day.M.xCm + nx * 19) * cmToWorld, (day.M.yCm + ny * 19) * cmToWorld, 0]],
+              '#059669', 2.2
+            );
+          }
+        }
+
+        // Daily shadow curve on ground (clipped cleanly to board boundaries)
+        if (day.shadowCurve.length > 1) {
+          const groundCurvePts = [];
+          day.shadowCurve.forEach(pt => {
+            if (Math.abs(pt.xCm) <= BOARD_HALF_CM && Math.abs(pt.yCm) <= BOARD_HALF_CM) {
+              groundCurvePts.push([pt.xCm * cmToWorld, pt.yCm * cmToWorld, 0]);
+            }
+          });
+          if (groundCurvePts.length > 1) {
+            drawCurve3D(groundCurvePts, 'rgba(217, 119, 6, 0.72)', 1.7);
+          }
+        }
+
+        // Magnetic North overlay on 3D horizon plane
+        if (state.showCompass) {
+          const declDeg = getDeclMag();
+          const declRad = declDeg * DEG;
+          const magPts = [];
+          const steps = 16;
+          for (let i = 0; i <= steps; i++) {
+            const ang = (declRad * i) / steps;
+            magPts.push([Math.sin(ang) * 0.56, Math.cos(ang) * 0.56, 0]);
+          }
+          drawCurve3D([[0, 0, 0], ...magPts, [0, 0, 0]], 'rgba(220, 38, 38, 0.35)', 1.2);
+          const mTip = project(Math.sin(declRad) * 0.86, Math.cos(declRad) * 0.86, 0);
+          const mBase = project(0, 0, 0);
+          ctx.beginPath();
+          ctx.moveTo(mBase.x, mBase.y);
+          ctx.lineTo(mTip.x, mTip.y);
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(mTip.x, mTip.y, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#DC2626';
+          ctx.fill();
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(`N_mag (${fmtSigned(declDeg, 1)}°)`, mTip.x, mTip.y - 5);
+        }
+
+        // 3. Translucent Celestial Dome Arcs (30° and 60° altitude rings + Prime Vertical + Emerald Celestial Meridian)
+        [30, 60].forEach(alt => {
+          const r = Math.cos(alt * DEG);
+          const z = Math.sin(alt * DEG);
+          const ringPts = [];
+          for (let a = 0; a <= 360; a += 6) {
+            ringPts.push([Math.sin(a * DEG) * r, Math.cos(a * DEG) * r, z]);
+          }
+          drawCurve3D(ringPts, 'rgba(148, 163, 184, 0.34)', 0.9, [3, 3]);
+        });
+
+        // Prime Vertical (E -> Z -> W)
+        const pvPts = [];
+        for (let a = 0; a <= 180; a += 4) {
+          pvPts.push([Math.cos(a * DEG), 0, Math.sin(a * DEG)]);
+        }
+        drawCurve3D(pvPts, 'rgba(148, 163, 184, 0.42)', 1.0, [4, 4]);
+
+        // Celestial Meridian (N -> Z -> S) in Emerald
+        const merPts = [];
+        for (let a = 0; a <= 180; a += 4) {
+          merPts.push([0, Math.cos(a * DEG), Math.sin(a * DEG)]);
+        }
+        drawCurve3D(merPts, 'rgba(5, 150, 105, 0.80)', 2.0);
+
+        // Zenith point Z
+        const pZen = project(0, 0, 1);
+        ctx.beginPath();
+        ctx.arc(pZen.x, pZen.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#059669';
+        ctx.fill();
+        ctx.fillStyle = '#065F46';
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('Z (Zênite)', pZen.x, pZen.y - 6);
+
+        // 4. Full-Day Solar Arc on Celestial Dome
+        const { year, month, day: dDay } = parseDateStr(state.dateStr);
+        const arcAbovePts = [];
+        const arcStart = Math.max(240, day.geomSunriseMin);
+        const arcEnd = Math.min(1260, day.geomSunsetMin);
+        for (let m = arcStart; m <= arcEnd; m += 10) {
+          const sp = computeSolarState(year, month, dDay, m, state.lat, state.lon, state.tz, state.gnomonHeightCm);
+          const aRad = Math.max(0, sp.altDeg) * DEG;
+          const azRad = sp.azDeg * DEG;
+          arcAbovePts.push([Math.cos(aRad) * Math.sin(azRad), Math.cos(aRad) * Math.cos(azRad), Math.sin(aRad)]);
+        }
+        const sEnd = computeSolarState(year, month, dDay, arcEnd, state.lat, state.lon, state.tz, state.gnomonHeightCm);
+        arcAbovePts.push([
+          Math.cos(Math.max(0, sEnd.altDeg) * DEG) * Math.sin(sEnd.azDeg * DEG),
+          Math.cos(Math.max(0, sEnd.altDeg) * DEG) * Math.cos(sEnd.azDeg * DEG),
+          Math.sin(Math.max(0, sEnd.altDeg) * DEG)
+        ]);
+        drawCurve3D(arcAbovePts, 'rgba(217, 119, 6, 0.85)', 2.2);
+
+        // 5. Gnomon Rod, Real-time Sun, Solar Ray, and Ground Shadow
+        const rodZ = state.gnomonHeightCm * cmToWorld;
+        const pBase = project(0, 0, 0);
+        const pTip = project(0, 0, rodZ);
+
+        // Live shadow on ground (if Sun above horizon)
+        if (solar.aboveHorizon && isFinite(solar.shadowLengthCm)) {
+          const shX = solar.xCm * cmToWorld;
+          const shY = solar.yCm * cmToWorld;
+          const maxGroundR = 0.98;
+          const distW = Math.hypot(shX, shY);
+          const clampedScale = distW > maxGroundR ? maxGroundR / distW : 1;
+          const pShEnd = project(shX * clampedScale, shY * clampedScale, 0);
+
+          // Ground shadow
+          ctx.beginPath();
+          ctx.moveTo(pBase.x, pBase.y);
+          ctx.lineTo(pShEnd.x, pShEnd.y);
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 3.8;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Sun position on celestial dome + straight parallel ray through rod tip (0, 0, rodZ)
+          const sunWx = Math.cos(solar.altRad) * Math.sin(solar.azDeg * DEG);
+          const sunWy = Math.cos(solar.altRad) * Math.cos(solar.azDeg * DEG);
+          const sunWz = Math.sin(solar.altRad);
+          const pSun = project(sunWx, sunWy, sunWz);
+
+          const b = rodZ * sunWz;
+          const c = rodZ * rodZ - 1;
+          const tRay = -b + Math.sqrt(Math.max(0, b * b - c));
+          const pRayStart = project(tRay * sunWx, tRay * sunWy, rodZ + tRay * sunWz);
+          const rayEndZ = clampedScale < 1 ? rodZ * (1 - clampedScale) : 0;
+          const pRayEnd = clampedScale < 1 ? project(shX * clampedScale, shY * clampedScale, rayEndZ) : pShEnd;
+
+          // Dashed solar ray: dome shell entry -> Rod tip -> Ground shadow line (100% collinear)
+          ctx.beginPath();
+          ctx.moveTo(pRayStart.x, pRayStart.y);
+          ctx.lineTo(pTip.x, pTip.y);
+          ctx.lineTo(pRayEnd.x, pRayEnd.y);
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.78)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Shadow tip dot (when inside horizon disk)
+          if (distW <= maxGroundR) {
+            ctx.beginPath();
+            ctx.arc(pShEnd.x, pShEnd.y, 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#0F172A';
+            ctx.fill();
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+
+          // Glowing Sun sphere on dome
+          const glow = ctx.createRadialGradient(pSun.x, pSun.y, 3, pSun.x, pSun.y, 20);
+          glow.addColorStop(0, 'rgba(245, 158, 11, 0.55)');
+          glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.beginPath();
+          ctx.arc(pSun.x, pSun.y, 20, 0, Math.PI * 2);
+          ctx.fillStyle = glow;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pSun.x, pSun.y, 8.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#F59E0B';
+          ctx.fill();
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Gnomon vertical rod (drawn after shadow so rod stands cleanly on top)
+        ctx.beginPath();
+        ctx.moveTo(pBase.x, pBase.y);
+        ctx.lineTo(pTip.x, pTip.y);
+        ctx.strokeStyle = '#B45309';
+        ctx.lineWidth = 3.8;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(pBase.x, pBase.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#0F172A';
+        ctx.fill();
+
+        // Cardinal Labels around horizon rim
+        const card3D = [
+          { lbl: 'N', x: 0, y: 1.09, col: '#059669' },
+          { lbl: 'S', x: 0, y: -1.09, col: '#059669' },
+          { lbl: 'L', x: 1.09, y: 0, col: '#475569' },
+          { lbl: 'O', x: -1.09, y: 0, col: '#475569' }
+        ];
+        ctx.font = '800 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        card3D.forEach(c => {
+          const p = project(c.x, c.y, 0);
+          ctx.fillStyle = c.col;
+          ctx.fillText(c.lbl, p.x, p.y);
+        });
+
+        // Subtle interactive camera hint at bottom of 3D view
+        ctx.fillStyle = 'rgba(71, 85, 105, 0.88)';
+        ctx.font = '600 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('Arraste para girar a câmera 3D • Duplo clique para resetar ângulo', cx, h - 8);
+      }
+
+      // =========================================================================
       // 8. CANVAS 2: VISÃO LATERAL TRIGONOMÉTRICA
       // =========================================================================
       function drawSideCanvas(solar) {
@@ -3047,43 +3750,81 @@
         ctx.stroke();
 
         const H = state.gnomonHeightCm;
-        const S = solar.aboveHorizon && isFinite(solar.shadowLengthCm) ? solar.shadowLengthCm : 0;
+        const hasTilt = Math.abs(state.rodTiltDeg) >= 0.05;
+        const tiltInfo = solar.aboveHorizon
+          ? computeTiltedShadow(H, solar.altRad, solar.altDeg, state.rodTiltDeg)
+          : null;
+        const S = tiltInfo ? tiltInfo.S_med : 0;
+        const inverted = Boolean(tiltInfo && tiltInfo.inverted);
 
         // Choose common scale in px/cm so triangle fits both horizontally and vertically
         const sScaleRef = Math.min(S, 38);
         const pxPerCm = Math.min(maxDrawH / 30, maxDrawS / Math.max(sScaleRef, 22));
         const hPx = H * pxPerCm;
         const sPx = solar.aboveHorizon ? Math.min(S * pxPerCm, maxDrawS) : 0;
+        const tipX = solar.aboveHorizon
+          ? (inverted ? Math.max(16, baseX - Math.min(S * pxPerCm, baseX - 16)) : baseX + sPx)
+          : baseX;
 
-        // Gnomon vertical pole
+        // Vertical 90° reference dashed line when rod is tilted
+        if (hasTilt) {
+          ctx.beginPath();
+          ctx.moveTo(baseX, groundY);
+          ctx.lineTo(baseX, groundY - hPx);
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          // 90° square marker at base
+          const sq = 9;
+          ctx.beginPath();
+          ctx.moveTo(baseX + sq, groundY);
+          ctx.lineTo(baseX + sq, groundY - sq);
+          ctx.lineTo(baseX, groundY - sq);
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // Gnomon pole: exact 1.0x geometric tilt near zenith (>75°) or inverted; otherwise up to 2.2x clamped before tipX
+        let drawTiltRad = 0;
+        if (hasTilt) {
+          if (!solar.aboveHorizon || solar.altDeg > 75 || inverted) {
+            drawTiltRad = state.rodTiltDeg * DEG;
+          } else {
+            drawTiltRad = state.rodTiltDeg * 2.2 * DEG;
+            const maxRodDx = Math.max(0, (tipX - baseX) - 2);
+            if (drawTiltRad > 0 && hPx * Math.sin(drawTiltRad) > maxRodDx) {
+              drawTiltRad = Math.asin(clamp(maxRodDx / Math.max(1, hPx), -0.95, 0.95));
+            }
+          }
+        }
+        const rodTipX = baseX + hPx * Math.sin(drawTiltRad);
+        const rodTipY = groundY - hPx * Math.cos(drawTiltRad);
         ctx.beginPath();
         ctx.moveTo(baseX, groundY);
-        ctx.lineTo(baseX, groundY - hPx);
-        ctx.strokeStyle = '#B45309';
+        ctx.lineTo(rodTipX, rodTipY);
+        ctx.strokeStyle = hasTilt ? '#DC2626' : '#B45309';
         ctx.lineWidth = 4;
         ctx.lineCap = 'round';
         ctx.stroke();
 
-        // 90° square marker at base
-        const sq = 9;
-        ctx.beginPath();
-        ctx.moveTo(baseX + sq, groundY);
-        ctx.lineTo(baseX + sq, groundY - sq);
-        ctx.lineTo(baseX, groundY - sq);
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        // Label H
-        ctx.fillStyle = '#92400E';
+        // Label H (and angle deviation if tilted)
+        ctx.fillStyle = hasTilt ? '#991B1B' : '#92400E';
         ctx.font = '700 11px monospace';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         ctx.fillText(`H=${fmtNum(H, 1)}`, baseX - 6, groundY - hPx / 2);
+        if (hasTilt) {
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(`90°${fmtSigned(state.rodTiltDeg, 1)}°`, rodTipX + 5, rodTipY + 2);
+        }
 
         if (solar.aboveHorizon) {
-          const tipX = baseX + sPx;
-
           // Shadow segment on ground
           ctx.beginPath();
           ctx.moveTo(baseX, groundY);
@@ -3093,15 +3834,15 @@
           ctx.stroke();
 
           // Optional penumbra spread marker at shadow tip
-          if (state.showPenumbra && S > 0.2 && S <= 38) {
+          if (state.showPenumbra && !hasTilt && S > 0.2 && S <= 38) {
             const pPx = Math.min(solar.penumbraBlurCm * pxPerCm, 18);
             ctx.fillStyle = 'rgba(217, 119, 6, 0.25)';
             ctx.fillRect(Math.max(baseX, tipX - pPx / 2), groundY - 3, Math.max(3, pPx), 6);
           }
 
-          // Solar ray forming right triangle
+          // Solar ray forming triangle
           ctx.beginPath();
-          ctx.moveTo(baseX, groundY - hPx);
+          ctx.moveTo(rodTipX, rodTipY);
           ctx.lineTo(tipX, groundY);
           ctx.strokeStyle = '#D97706';
           ctx.lineWidth = 2;
@@ -3109,40 +3850,49 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Angle arc h (α) at shadow tip + non-overlapping label
-          if (sPx > 14) {
-            const arcR = Math.min(24, sPx * 0.42);
-            const slopeAng = Math.atan2(hPx, sPx);
-            ctx.beginPath();
-            ctx.arc(tipX, groundY, arcR, Math.PI, Math.PI + slopeAng, false);
-            ctx.strokeStyle = '#D97706';
-            ctx.lineWidth = 1.8;
-            ctx.stroke();
-
-            const hText = `h = ${fmtNum(solar.altDeg, 1)}°`;
-            ctx.save();
-            ctx.font = '700 11px system-ui, sans-serif';
-            ctx.textBaseline = 'bottom';
-            ctx.lineJoin = 'round';
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = '#FCFDFE';
-            ctx.fillStyle = '#B45309';
-            if (sPx >= 82 && slopeAng >= 34 * DEG) {
-              ctx.textAlign = 'right';
-              ctx.strokeText(hText, tipX - arcR - 5, groundY - 4);
-              ctx.fillText(hText, tipX - arcR - 5, groundY - 4);
-            } else {
-              ctx.textAlign = 'left';
-              ctx.strokeText(hText, tipX + 7, groundY - 4);
-              ctx.fillText(hText, tipX + 7, groundY - 4);
-            }
-            ctx.restore();
-          } else {
-            ctx.fillStyle = '#B45309';
-            ctx.font = '700 11px system-ui, sans-serif';
+          if (inverted) {
+            ctx.fillStyle = '#991B1B';
+            ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'bottom';
-            ctx.fillText(`Sol quase no Zênite (h = ${fmtNum(solar.altDeg, 1)}°)`, baseX + 12, groundY - hPx + 12);
+            ctx.fillText('Sombra invertida (lado do Sol)', baseX + 12, groundY - 6);
+          } else {
+            // Angle arc h at shadow tip + non-overlapping label
+            const dispH = tiltInfo.hApparentDeg;
+            if (sPx > 14) {
+              const arcR = Math.min(24, sPx * 0.42);
+              const slopeAng = Math.atan2(groundY - rodTipY, Math.max(1, tipX - rodTipX));
+              ctx.beginPath();
+              ctx.arc(tipX, groundY, arcR, Math.PI, Math.PI + slopeAng, false);
+              ctx.strokeStyle = hasTilt ? '#DC2626' : '#D97706';
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+
+              const hText = hasTilt ? `h_med = ${fmtNum(dispH, 1)}°` : `h = ${fmtNum(dispH, 1)}°`;
+              ctx.save();
+              ctx.font = '700 11px system-ui, sans-serif';
+              ctx.textBaseline = 'bottom';
+              ctx.lineJoin = 'round';
+              ctx.lineWidth = 4;
+              ctx.strokeStyle = '#FCFDFE';
+              ctx.fillStyle = hasTilt ? '#991B1B' : '#B45309';
+              if (sPx >= 82 && slopeAng >= 34 * DEG) {
+                ctx.textAlign = 'right';
+                ctx.strokeText(hText, tipX - arcR - 5, groundY - 4);
+                ctx.fillText(hText, tipX - arcR - 5, groundY - 4);
+              } else {
+                ctx.textAlign = 'left';
+                ctx.strokeText(hText, tipX + 7, groundY - 4);
+                ctx.fillText(hText, tipX + 7, groundY - 4);
+              }
+              ctx.restore();
+            } else {
+              ctx.fillStyle = '#B45309';
+              ctx.font = '700 11px system-ui, sans-serif';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'bottom';
+              ctx.fillText(`Sol quase no Zênite (h = ${fmtNum(solar.altDeg, 1)}°)`, baseX + 12, groundY - hPx + 12);
+            }
           }
 
           // Sun indicator at upper left
@@ -3155,12 +3905,14 @@
           ctx.stroke();
 
           // Label S
-          ctx.fillStyle = '#0F172A';
+          ctx.fillStyle = inverted ? '#991B1B' : '#0F172A';
           ctx.font = '700 11px monospace';
-          ctx.textAlign = 'center';
+          ctx.textAlign = inverted ? 'left' : 'center';
           ctx.textBaseline = 'top';
-          const sLabelX = Math.max(baseX + 26, (baseX + tipX) / 2);
-          ctx.fillText(S > 38 ? `S = ${fmtNum(S, 1)} cm (fora da escala)` : `S = ${fmtNum(S, 2)} cm`, sLabelX, groundY + 5);
+          const sLabelX = inverted ? 14 : Math.max(baseX + 26, (baseX + tipX) / 2);
+          const sPrefix = hasTilt ? 'S_med' : 'S';
+          const sValText = inverted ? `${sPrefix} = -${fmtNum(S, 2)} cm (inv.)` : (S > 38 ? `${sPrefix} = ${fmtNum(S, 1)} cm (fora da escala)` : `${sPrefix} = ${fmtNum(S, 2)} cm`);
+          ctx.fillText(sValText, sLabelX, groundY + 5);
         } else {
           ctx.fillStyle = '#64748B';
           ctx.font = '600 12px system-ui, sans-serif';
@@ -3272,14 +4024,15 @@
         ctx.fillText('N', 0, magH * 0.55);
         ctx.restore();
 
-        // Outer Magnetic Pole Labels
-        ctx.fillStyle = '#1E40AF';
+        // Outer Magnetic Pole Labels (blue S tilts left, red N tilts right when tilt < 0)
         ctx.font = '700 9px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('S_mag', 10, -R - 5);
-        ctx.fillStyle = '#991B1B';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#1E40AF';
         ctx.textAlign = 'right';
-        ctx.fillText('N_mag', -10, R + 10);
+        ctx.fillText('S_mag', -12, -R - 5);
+        ctx.fillStyle = '#991B1B';
+        ctx.textAlign = 'left';
+        ctx.fillText('N_mag', 12, R + 10);
 
         ctx.restore();
       }
@@ -3374,13 +4127,26 @@
         );
         const day = ensureDayAnalysis();
 
-        // Layer toggles
+        // Layer toggles & 2D/3D view state
+        const is3D = state.viewMode === '3d';
+        els.btnView2D.classList.toggle('active', !is3D);
+        els.btnView3D.classList.toggle('active', is3D);
+        els.boardCanvas.classList.toggle('mode-3d', is3D);
+        els.togPenumbra.classList.toggle('hidden', is3D);
+        els.togSeasons.classList.toggle('hidden', is3D);
+        els.togAnalemma.classList.toggle('hidden', is3D);
+        els.btnResetCam3D.classList.toggle('hidden', !is3D);
+
         els.togGrid.classList.toggle('active-grid', state.showGrid);
         els.togPenumbra.classList.toggle('active-penumbra', state.showPenumbra);
+        els.togSeasons.classList.toggle('active-seasons', state.showSeasons);
+        els.togAnalemma.classList.toggle('active-analemma', state.showAnalemma);
         els.togCompass.classList.toggle('active-compass', state.showCompass);
         els.togSundial.classList.toggle('active-sundial', state.showSundialError);
 
-        els.stageBoardBadge.textContent = `Prancha 40 × 40 cm • H = ${fmtNum(state.gnomonHeightCm, 1)} cm`;
+        els.stageBoardBadge.textContent = is3D
+          ? `Domo Celeste 3D • H = ${fmtNum(state.gnomonHeightCm, 1)} cm`
+          : `Prancha 40 × 40 cm • H = ${fmtNum(state.gnomonHeightCm, 1)} cm`;
         els.metHInline.textContent = fmtNum(state.gnomonHeightCm, 1);
 
         // Telemetry
@@ -3403,19 +4169,32 @@
         }
 
         els.metDecl.textContent = `${fmtSigned(solar.declDeg, 2)}°`;
+        const isNorth = state.lat >= 0;
         let seasonTxt = 'Transição';
         if (Math.abs(solar.declDeg) < 1.2) seasonTxt = 'Próx. Equinócio';
-        else if (solar.declDeg < -22.5) seasonTxt = 'Solstício Verão';
-        else if (solar.declDeg > 22.5) seasonTxt = 'Solstício Inverno';
+        else if (solar.declDeg < -22.5) seasonTxt = isNorth ? 'Solstício Inverno' : 'Solstício Verão';
+        else if (solar.declDeg > 22.5) seasonTxt = isNorth ? 'Solstício Verão' : 'Solstício Inverno';
         els.metSeason.textContent = seasonTxt;
 
-        // Side view formula bar
+        // Side view formula bar (including tilted gnomon rod systematic error)
+        const hasTilt = Math.abs(state.rodTiltDeg) >= 0.05;
+        els.formulaBar.classList.toggle('tilt-warn', solar.aboveHorizon && hasTilt);
         if (solar.aboveHorizon) {
-          const sText = solar.shadowLengthCm < 0.01 ? '0,00' : fmtNum(solar.shadowLengthCm, 2);
-          const ratio = solar.shadowLengthCm < 0.01 ? '∞' : fmtNum(state.gnomonHeightCm / solar.shadowLengthCm, 2);
-          els.formulaBar.innerHTML = `<span>tan(h) = H / S = ${fmtNum(state.gnomonHeightCm, 1)} / ${sText} = ${ratio}</span><strong>h = arctan(H/S) = ${fmtNum(solar.altDeg, 1)}°</strong>`;
+          if (hasTilt) {
+            const tilt = computeTiltedShadow(state.gnomonHeightCm, solar.altRad, solar.altDeg, state.rodTiltDeg);
+            if (tilt.inverted) {
+              els.formulaBar.innerHTML = `<span>Haste torta (θ = ${fmtSigned(state.rodTiltDeg, 1)}°): ponta ultrapassa o pé da haste (sombra invertida para o lado do Sol!)</span>`;
+            } else {
+              els.formulaBar.innerHTML = `<span>Haste torta (θ = ${fmtSigned(state.rodTiltDeg, 1)}°): h_med = ${fmtNum(tilt.hApparentDeg, 1)}° vs real ${fmtNum(solar.altDeg, 1)}°</span><strong>erro: ${fmtSigned(tilt.errDeg, 1)}°</strong>`;
+            }
+          } else {
+            const sText = solar.shadowLengthCm < 0.01 ? '0,00' : fmtNum(solar.shadowLengthCm, 2);
+            const ratio = solar.shadowLengthCm < 0.01 ? '∞' : fmtNum(state.gnomonHeightCm / solar.shadowLengthCm, 2);
+            els.formulaBar.innerHTML = `<span>tan(h) = H / S = ${fmtNum(state.gnomonHeightCm, 1)} / ${sText} = ${ratio}</span><strong>h = arctan(H/S) = ${fmtNum(solar.altDeg, 1)}°</strong>`;
+          }
           els.sideDirBadge.textContent = `Sombra aponta ${Math.round(solar.shadowAzDeg)}° (${compassRoseLabel(solar.shadowAzDeg)})`;
         } else {
+          els.formulaBar.classList.remove('tilt-warn');
           els.formulaBar.innerHTML = '<span>tan(h) = H / S</span><strong>Sol abaixo do horizonte (h ≤ 0°)</strong>';
           els.sideDirBadge.textContent = 'Sem projeção de sombra';
         }
@@ -3440,6 +4219,9 @@
         els.inpDate.value = state.dateStr;
         els.inpHeight.value = state.gnomonHeightCm;
         els.lblHeight.textContent = `${fmtNum(state.gnomonHeightCm, 1)} cm`;
+        els.inpTilt.value = state.rodTiltDeg;
+        els.lblTilt.textContent = `${fmtSigned(state.rodTiltDeg, 1)}°`;
+        els.btnResetTilt.classList.toggle('hidden', !hasTilt);
         els.inpLat.value = state.lat.toFixed(4);
         els.inpLon.value = state.lon.toFixed(4);
         els.inpTz.value = state.tz;
@@ -3449,20 +4231,25 @@
           ? city.note
           : `Local personalizado: φ = ${fmtNum(state.lat, 2)}°, λ = ${fmtNum(state.lon, 2)}° (fuso λ₀ = ${state.tz * 15}°).`;
 
-        // Compass & Declination readout
+        // Compass & Declination readout + Practical Correction Rule
         const declMag = getDeclMag();
         const dirWord = declMag < 0 ? 'Oeste' : (declMag > 0 ? 'Leste' : 'Nula');
         const absDecl = Math.abs(declMag);
         const sundialErrMin = Math.round(absDecl * 4);
         els.lblMagYear.textContent = state.magYear;
         els.valMagDecl.textContent = `${fmtSigned(declMag, 1)}° (${fmtNum(absDecl, 1)}° ${dirWord})`;
+        let ruleTxt = 'Az_geo ≈ Az_mag (desvio desprezível)';
+        if (declMag < -0.05) ruleTxt = `Az_geo = Az_mag + δ • p/ N_geo: girar +${fmtNum(absDecl, 1)}° p/ Leste`;
+        else if (declMag > 0.05) ruleTxt = `Az_geo = Az_mag + δ • p/ N_geo: girar +${fmtNum(absDecl, 1)}° p/ Oeste`;
+        els.valMagRule.textContent = ruleTxt;
         els.valSundialErr.textContent = `~${fmtMinToDur(sundialErrMin)} (${fmtNum(absDecl, 1)}°)`;
         els.inpMagYear.value = state.magYear;
         const rate = city ? city.ratePerYear : 0;
         els.lblMagDrift.textContent = `${state.magYear} • ${fmtSigned(rate, 2)}°/ano`;
 
         renderIndianUI(day);
-        drawBoardCanvas(solar, day);
+        if (is3D) drawDome3DCanvas(solar, day);
+        else drawBoardCanvas(solar, day);
         drawSideCanvas(solar);
         drawGlobeCanvas();
       }
@@ -3571,8 +4358,22 @@
 
       function toggleSundialError() {
         state.showSundialError = !state.showSundialError;
-        if (state.showSundialError) state.showCompass = true;
+        if (state.showSundialError) {
+          state.showCompass = true;
+          if (state.viewMode === '3d') state.viewMode = '2d';
+        }
         renderAll();
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode === '3d' ? '3d' : '2d';
+        renderAll();
+      }
+
+      function resetCamera3D() {
+        state.camYawDeg = -38;
+        state.camPitchDeg = 28;
+        if (state.viewMode === '3d') renderAll();
       }
 
       function resetAll() {
@@ -3586,12 +4387,18 @@
         state.magYear = 2026;
         state.dateStr = '2026-09-23';
         state.civilMinutes = 600;
-        state.gnomonHeightCm = 20.0;
+        state.gnomonHeightCm = 15.0;
+        state.rodTiltDeg = 0.0;
+        state.viewMode = '2d';
+        state.camYawDeg = -38;
+        state.camPitchDeg = 28;
         state.showGrid = true;
         state.showPenumbra = true;
         state.indianActive = false;
         state.indianRadiusCm = 15;
         state.indianStep = 0;
+        state.showSeasons = false;
+        state.showAnalemma = false;
         state.showCompass = false;
         state.showSundialError = false;
         document.querySelectorAll('[data-date-preset]').forEach(b => {
@@ -3599,7 +4406,7 @@
         });
         renderCityPills();
         renderAll();
-        showToast('Simulador restaurado para Presidente Prudente (23/09/2026, H = 20,0 cm).');
+        showToast('Simulador restaurado para Presidente Prudente (23/09/2026, H = 15,0 cm).');
       }
 
       function openModal(id) {
@@ -3615,6 +4422,10 @@
         btn.addEventListener('click', () => setDatePreset(btn.dataset.datePreset));
       });
 
+      els.btnView2D.addEventListener('click', () => setViewMode('2d'));
+      els.btnView3D.addEventListener('click', () => setViewMode('3d'));
+      els.btnResetCam3D.addEventListener('click', resetCamera3D);
+
       els.togGrid.addEventListener('click', () => { state.showGrid = !state.showGrid; renderAll(); });
       els.togPenumbra.addEventListener('click', () => { state.showPenumbra = !state.showPenumbra; renderAll(); });
       els.togIndian.addEventListener('click', () => {
@@ -3623,11 +4434,44 @@
         if (state.indianActive && state.indianStep === 0) state.indianStep = 1;
         renderAll();
       });
+      els.togSeasons.addEventListener('click', () => { state.showSeasons = !state.showSeasons; renderAll(); });
+      els.togAnalemma.addEventListener('click', () => { state.showAnalemma = !state.showAnalemma; renderAll(); });
       els.togCompass.addEventListener('click', () => toggleCompass());
       els.togSundial.addEventListener('click', () => toggleSundialError());
 
       els.btnTabToggleCompass.addEventListener('click', () => toggleCompass());
       els.btnTabToggleSundial.addEventListener('click', () => toggleSundialError());
+
+      // Interactive 3D Celestial Dome pointer/touch orbit drag
+      let drag3D = null;
+      els.boardCanvas.addEventListener('pointerdown', (e) => {
+        if (state.viewMode !== '3d') return;
+        drag3D = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        els.boardCanvas.classList.add('dragging');
+        if (els.boardCanvas.setPointerCapture) {
+          try { els.boardCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      els.boardCanvas.addEventListener('pointermove', (e) => {
+        if (!drag3D || e.pointerId !== drag3D.id || state.viewMode !== '3d') return;
+        const dx = e.clientX - drag3D.x;
+        const dy = e.clientY - drag3D.y;
+        drag3D.x = e.clientX;
+        drag3D.y = e.clientY;
+        state.camYawDeg += dx * 0.45;
+        state.camPitchDeg = clamp(state.camPitchDeg + dy * 0.35, 8, 80);
+        renderAll();
+      });
+      function endDrag3D(e) {
+        if (!drag3D || (e && e.pointerId !== undefined && e.pointerId !== drag3D.id)) return;
+        drag3D = null;
+        els.boardCanvas.classList.remove('dragging');
+      }
+      els.boardCanvas.addEventListener('pointerup', endDrag3D);
+      els.boardCanvas.addEventListener('pointercancel', endDrag3D);
+      els.boardCanvas.addEventListener('dblclick', () => {
+        if (state.viewMode === '3d') resetCamera3D();
+      });
 
       document.querySelectorAll('.radius-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3703,6 +4547,17 @@
         renderAll();
       });
 
+      els.inpTilt.addEventListener('input', () => {
+        state.rodTiltDeg = parseFloat(els.inpTilt.value);
+        renderAll();
+      });
+
+      els.btnResetTilt.addEventListener('click', () => {
+        state.rodTiltDeg = 0.0;
+        renderAll();
+        showToast('Haste alinhada a 90,0° pelo encaixe central do Kit 3D!');
+      });
+
       els.inpMagYear.addEventListener('input', () => {
         state.magYear = parseInt(els.inpMagYear.value, 10);
         if (!state.showCompass) state.showCompass = true;
@@ -3765,7 +4620,7 @@
       });
 
       els.btnApplySpecH.addEventListener('click', () => {
-        const val = clamp(parseFloat(els.specHeight.value) || 20, 10, 30);
+        const val = clamp(parseFloat(els.specHeight.value) || 15, 10, 30);
         state.gnomonHeightCm = Math.round(val * 2) / 2;
         closeAllModals();
         renderAll();
@@ -3803,6 +4658,12 @@
           }
         } else if (e.key === 'b' || e.key === 'B') {
           toggleCompass();
+        } else if (e.key === 'n' || e.key === 'N') {
+          els.btnNoon.click();
+        } else if (e.key === 'e' || e.key === 'E') {
+          toggleSundialError();
+        } else if (e.key === 'v' || e.key === 'V') {
+          setViewMode(state.viewMode === '2d' ? '3d' : '2d');
         } else if (e.key === '1') {
           setDatePreset('equinox');
         } else if (e.key === '2') {
@@ -3845,6 +4706,7 @@
         computeSolarState,
         computeDayAnalysis,
         computeMagneticDeclination,
+        computeTiltedShadow,
         findZenithDate2026,
         CITIES
       };

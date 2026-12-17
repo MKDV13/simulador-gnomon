@@ -9,12 +9,15 @@ Simulador interativo em HTML5/JS e kit físico impresso em 3D (FabLab) desenvolv
 
 ## 🎯 O que o simulador faz
 
-* **Cálculo solar real (NOAA/Spencer):** posição do Sol, altura angular `h = arctan(H / S)`, azimute e projeção da sombra com opção de penumbra solar (`~0,53°`).
+* **Cálculo solar real (NOAA/Meeus):** posição do Sol, altura angular `h = arctan(H / S)`, azimute, nascer/pôr do Sol com refração atmosférica padrão (`-0,833°`) e projeção da sombra com opção de penumbra solar (`~0,53°`).
+* **Prancha 2D + Domo Celeste 3D interativo:** alterne entre a vista superior da prancha (`40 × 40 cm`) e a abóbada celeste 3D arrastável (mouse/toque), visualizando horizonte, Zênite, meridiano celeste, arco solar diurno e raio luminoso retilíneo sincronizados em tempo real.
 * **Método dos Círculos Concêntricos (Método Indiano):** construção guiada passo a passo (`P₁` matutino → sombra mínima `S_mín` → `P₂` vespertino → corda Leste–Oeste → **Linha Meridiana**).
+* **Comparador "3 Estações" e "Analema 12h":** sobreponha simultaneamente as trajetórias da sombra em **21/06**, **23/09** e **18/12** na prancha ou plote o "8" anual formado pela sombra sempre às `12:00` civis.
 * **Tempo Civil vs. Tempo Solar Verdadeiro:** decomposição explícita do atraso longitudinal (`+25,6 min` em Presidente Prudente em relação a `45° W`) e da Equação do Tempo (`EoT`).
-* **Sombra na zona intertropical (`φ = -22°07'04" S`):** presets prontos para comparar **Equinócio (23/09 — sombra ao Sul)**, **Solstício de Verão (18/12 — sombra curta ao Norte)**, **Inverno (21/06)** e **Sol no Zênite (~01/12)**.
-* **Bússola e Declinação Magnética:** sobreposição da agulha magnética sobre a Linha Meridiana, variação espacial (cidades de referência), deriva secular (`1950–2026`) e simulação do **erro sistemático (> 1h20min)** ao alinhar um Relógio de Sol sem corrigir a declinação (`≈ -20,8° W`).
-* **100% offline e responsivo:** arquivo único `index.html`, projetado para telas 16:9 em sala de aula e acesso via celular (QR Code).
+* **Sombra na zona intertropical (`φ = -22°07'04" S`):** presets prontos para comparar **Equinócio (23/09 — sombra ao Sul)**, **Solstício de Verão (18/12 — sombra curta ao Norte)**, **Inverno (21/06)** e **Sol no Zênite (~02/12)**.
+* **Simulador de desvio vertical (`θ` de `-5°` a `+5°`):** demonstra no corte lateral o erro sistemático causado por uma haste fora do prumo — e como o encaixe central de `90°` do Kit 3D elimina esse erro.
+* **Bússola e Declinação Magnética:** sobreposição da agulha magnética sobre a Linha Meridiana, regra prática de correção (`Az_geo = Az_mag + δ`), variação espacial (cidades de referência), deriva secular (`1950–2026`) e simulação do **erro sistemático (> 1h20min)** ao alinhar um Relógio de Sol sem corrigir a declinação (`≈ -20,8° W`).
+* **100% offline e responsivo:** arquivo único `index.html`, sem dependências externas, projetado para telas 16:9 em sala de aula e acesso via celular (QR Code).
 
 ---
 
@@ -23,11 +26,15 @@ Simulador interativo em HTML5/JS e kit físico impresso em 3D (FabLab) desenvolv
 | Tecla | Ação |
 | :---: | :--- |
 | `Espaço` | Play / Pause da passagem do tempo |
-| `M` | Avança etapas do Método Indiano (1 → 5) |
+| `N` | Ir direto ao Meio-Dia Solar Verdadeiro |
+| `M` | Ativar Método Indiano / avançar etapas (1 → 5) |
 | `B` | Liga / Desliga bússola e declinação magnética |
-| `1` `2` `3` `4` | Presets de data: `23/09`, `18/12`, `21/06` e `Zênite` |
+| `E` | Liga / Desliga simulação de Erro de Relógio de Sol |
+| `V` | Alternar entre Prancha 2D e Domo Celeste 3D |
+| `1` `2` `3` `4` | Presets de data: `23/09`, `18/12`, `21/06` e `Sol no Zênite` |
 | `F` | Tela cheia |
-| `R` | Resetar para o padrão (Presidente Prudente, `23/09`, `H = 20 cm`) |
+| `R` | Resetar para o padrão (Presidente Prudente, `23/09`, `H = 15 cm`) |
+| `?` / `Esc` | Abrir tabela de atalhos / Fechar janelas |
 
 ---
 
@@ -43,7 +50,7 @@ O modelo tridimensional foi projetado pela equipe e impresso em **PLA/PETG** (fi
 
 ## 📂 Arquivos do repositório
 
-* `index.html` — Simulador web autônomo (sem dependências externas).
+* `index.html` — Simulador web autônomo (2D + Domo Celeste 3D, sem dependências externas).
 * `kit_gnomon_fablab.zip` — Conjunto completo de peças `.STL` do kit 3D.
 
 ---
