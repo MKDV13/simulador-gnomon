@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gnômon, Linha Meridiana e Declinação Magnética — FCT/UNESP</title>
+  <meta name="description" content="Simulador interativo didático de Astronomia Básica: Gnômon, Método dos Círculos Concêntricos (Indiano), Linha Meridiana, Polos Magnéticos e Declinação Magnética." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230F4C81'/%3E%3Ccircle cx='12' cy='6' r='2.5' fill='%23FDE68A'/%3E%3Cpath d='M12 10v9M5 19h14' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-app: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-board: #FAF8F3;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+
+      --sun: #D97706;
+      --sun-bg: #FEF3C7;
+      --shadow-col: #1E293B;
+      --meridian: #059669;
+      --meridian-bg: #D1FAE5;
+      --chord: #EA580C;
+      --chord-bg: #FFEDD5;
+      --mag-n: #DC2626;
+      --mag-n-bg: #FEE2E2;
+      --mag-s: #2563EB;
+      --mag-s-bg: #DBEAFE;
+      --primary: #0F4C81;
+      --primary-hover: #0C3B66;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell — Desktop 16:9 locked 100vh */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      min-height: 48px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0F4C81 0%, #059669 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94A3B8;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+
+    .btn-preset {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .btn-preset:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+      border-color: transparent;
+    }
+
+    .btn-preset.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-emerald {
+      background: var(--meridian);
+      border-color: var(--meridian);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    .btn-amber {
+      background: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: #92400E;
+      border-color: #92400E;
+    }
+
+    .btn-fablab {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1E40AF;
+    }
+
+    .btn-fablab:hover {
+      background: #DBEAFE;
+      border-color: #60A5FA;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .btn-preset.active .kbd-hint {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Main Content Split */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+      gap: 10px;
+      padding: 8px 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Stage: Prancha do Gnômon */
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .layer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .layer-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-pill:hover {
+      border-color: #94A3B8;
+      color: var(--text-main);
+    }
+
+    .toggle-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+    }
+
+    .toggle-pill.active-grid {
+      background: #F1F5F9;
+      border-color: #64748B;
+      color: var(--text-main);
+    }
+    .toggle-pill.active-grid .dot { background: #475569; }
+
+    .toggle-pill.active-penumbra {
+      background: var(--sun-bg);
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+    .toggle-pill.active-penumbra .dot { background: var(--sun); }
+
+    .toggle-pill.active-indian {
+      background: var(--chord-bg);
+      border-color: #FB923C;
+      color: #9A3412;
+    }
+    .toggle-pill.active-indian .dot { background: var(--chord); }
+
+    .toggle-pill.active-compass {
+      background: var(--mag-n-bg);
+      border-color: #F87171;
+      color: #991B1B;
+    }
+    .toggle-pill.active-compass .dot { background: var(--mag-n); }
+
+    .toggle-pill.active-sundial {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+      box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.25);
+    }
+    .toggle-pill.active-sundial .dot { background: #B91C1C; }
+
+    .stage-status-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #E2E8F0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .canvas-stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      background: #EAECEF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #boardCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+      border: 1px solid var(--border);
+    }
+
+    /* Indian Method Docked Bar */
+    .indian-dock {
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .indian-dock.hidden {
+      display: none;
+    }
+
+    .indian-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .indian-steps {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--chord);
+      color: var(--text-main);
+    }
+
+    .step-btn.done {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #9A3412;
+    }
+
+    .step-btn.current {
+      background: var(--chord);
+      border-color: var(--chord);
+      color: #FFFFFF;
+    }
+
+    .step-btn.step5.current {
+      background: var(--meridian);
+      border-color: var(--meridian);
+    }
+
+    .radius-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg-subtle);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .radius-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .radius-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .indian-readout {
+      font-size: 11.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+
+    .indian-warn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .indian-warn.hidden {
+      display: none;
+    }
+
+    /* Right Panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 10px;
+      flex-shrink: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* 4-Metric Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 5px 6px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .metric-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Side View Trigonometric Card */
+    .sideview-canvas-wrap {
+      width: 100%;
+      height: 122px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: #FCFDFE;
+      overflow: hidden;
+    }
+
+    #sideCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .formula-bar {
+      margin-top: 6px;
+      padding: 5px 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--sun);
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Solar vs Civil Time Card */
+    .time-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .time-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+
+    .time-box.highlight-solar {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .time-box.highlight-noon {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+    }
+
+    .time-box .t-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .time-box .t-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .time-decomp {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Tabbed Lower Controls Card */
+    .controls-card {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-pane.hidden {
+      display: none;
+    }
+
+    .city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .city-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .city-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .city-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    input[type="date"],
+    input[type="number"],
+    select {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 4px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .custom-coords-box {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      background: var(--bg-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .custom-coords-box.hidden {
+      display: none;
+    }
+
+    /* Magnetic & Globe Tab */
+    .mag-summary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mag-stat {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+
+    .mag-stat.error-stat {
+      background: #FFF7ED;
+      border-color: #FED7AA;
+    }
+
+    .mag-stat .ms-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #7F1D1D;
+    }
+
+    .mag-stat.error-stat .ms-lbl {
+      color: #9A3412;
+    }
+
+    .mag-stat .ms-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .globe-grid {
+      display: grid;
+      grid-template-columns: 136px 1fr;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .globe-canvas-wrap {
+      width: 136px;
+      height: 124px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    #globeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .globe-notes {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .globe-notes strong {
+      color: var(--text-main);
+    }
+
+    /* Bottom Timeline Footer */
+    .timeline-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+    }
+
+    .play-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .speed-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      cursor: pointer;
+    }
+
+    .speed-btn:last-child {
+      border-right: none;
+    }
+
+    .speed-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .timeline-slider-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+    }
+
+    .slider-track-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 22px;
+    }
+
+    #timeSlider {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .timeline-markers {
+      position: relative;
+      height: 14px;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .tl-marker {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .tl-marker.noon { color: var(--meridian); }
+    .tl-marker.cross { color: var(--chord); }
+
+    .clock-readout-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .civil-clock-big {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.modal-sm {
+      max-width: 460px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .modal-section {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #FCFDFE;
+    }
+
+    .modal-section h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .shortcut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .shortcut-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .shortcut-table td:first-child {
+      width: 105px;
+      font-weight: 700;
+    }
+
+    .kbd-key {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .mobile-only-heading {
+      display: none;
+    }
+
+    /* Desktop (>= 960px) — Compact right-panel spacing so all cards fit inside 100vh without internal scroll */
+    @media (min-width: 960px) {
+      .main-grid {
+        padding: 6px 12px;
+      }
+
+      .side-panel {
+        gap: 5px;
+      }
+
+      .side-panel .card {
+        padding: 6px 9px;
+      }
+
+      .side-panel .card-header {
+        margin-bottom: 4px;
+      }
+
+      .metric-box {
+        padding: 4px 6px;
+      }
+
+      .sideview-canvas-wrap {
+        height: clamp(90px, 11.8vh, 114px);
+      }
+
+      .formula-bar {
+        margin-top: 4px;
+        padding: 3px 7px;
+        font-size: 11px;
+      }
+
+      .time-trio {
+        margin-bottom: 4px;
+        gap: 5px;
+      }
+
+      .time-box {
+        padding: 3px 7px;
+      }
+
+      .time-box .t-val {
+        font-size: 14px;
+      }
+
+      .time-decomp {
+        padding: 3px 7px;
+        font-size: 10.5px;
+      }
+
+      .controls-card {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .tab-bar {
+        margin-bottom: 6px;
+        padding: 2px;
+      }
+
+      .tab-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+
+      .tab-pane {
+        gap: 5px;
+      }
+
+      .city-btn {
+        padding: 3px 6px;
+        font-size: 10.5px;
+      }
+
+      .control-row input[type="date"] {
+        padding: 3px 6px;
+      }
+
+      #cityPhysicsNote {
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+        line-height: 1.28;
+      }
+
+      .mag-stat {
+        padding: 3px 6px;
+      }
+
+      .mag-stat .ms-val {
+        font-size: 12.5px;
+      }
+
+      .globe-grid {
+        grid-template-columns: 112px 1fr;
+        padding: 4px 5px;
+      }
+
+      .globe-canvas-wrap {
+        width: 112px;
+        height: 92px;
+      }
+
+      .globe-notes {
+        font-size: 10px;
+        line-height: 1.24;
+      }
+    }
+
+    /* Mobile / Responsive (< 960px) — Vertical Stack for QR-Code classroom access */
+    @media (max-width: 959px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-header {
+        padding: 8px 10px;
+      }
+
+      .brand-titles h1 {
+        font-size: 13.5px;
+        white-space: normal;
+      }
+
+      .brand-sub {
+        white-space: normal;
+      }
+
+      .header-actions {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .preset-strip {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        overflow: visible;
+      }
+
+      .btn-preset {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      .main-grid {
+        display: contents;
+      }
+
+      .stage-panel {
+        order: 1;
+        margin: 8px 8px 0 8px;
+      }
+
+      .canvas-stage-wrap {
+        padding: 6px;
+      }
+
+      #boardCanvas {
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+      }
+
+      .timeline-footer {
+        order: 2;
+        margin: 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+
+      .timeline-slider-wrap {
+        order: -1;
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .side-panel {
+        order: 3;
+        padding: 0 8px 18px 8px;
+        overflow: visible;
+      }
+
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .time-trio {
+        grid-template-columns: 1fr;
+      }
+
+      .control-row,
+      .mag-summary-row,
+      .custom-coords-box,
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .globe-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      /* Show both tab panes stacked on mobile for effortless touch scrolling */
+      .tab-bar {
+        display: none;
+      }
+
+      .tab-pane.hidden {
+        display: flex !important;
+      }
+
+      .mobile-only-heading {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-top: 6px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-soft);
+      }
+
+      .btn, .toggle-pill, .step-btn, .city-btn {
+        min-height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.2" fill="#FDE68A" stroke="#FDE68A"/>
+            <line x1="12" y1="9" x2="12" y2="20"/>
+            <line x1="4" y1="20" x2="20" y2="20"/>
+            <line x1="12" y1="20" x2="18" y2="17" stroke="#FDE68A" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>Gnômon, Linha Meridiana, Polos e Declinação Magnética</h1>
+          <div class="brand-sub">Astronomia Básica • Licenciatura em Física (FCT/UNESP – Presidente Prudente) • Transposição para o Ensino Médio</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="preset-strip" role="group" aria-label="Datas de referência">
+          <button class="btn btn-preset active" data-date-preset="equinox" title="Equinócio de Primavera — Prática da disciplina (Tecla 1)">
+            Equinócio 23/09 <span class="kbd-hint">1</span>
+          </button>
+          <button class="btn btn-preset" data-date-preset="solstice_summer" title="Solstício de Verão — 18/12 (Tecla 2)">
+            18/12 Verão <span class="kbd-hint">2</span>
+          </button>
+          <button class="btn btn-preset" data-date-preset="solstice_winter" title="Solstício de Inverno — 21/06 (Tecla 3)">
+            21/06 Inverno <span class="kbd-hint">3</span>
+          </button>
+          <button class="btn btn-preset" data-date-preset="zenith" title="Dia do Sol no Zênite local (Tecla 4)">
+            Sol no Zênite <span class="kbd-hint">4</span>
+          </button>
+        </div>
+
+        <button id="btnFablab" class="btn btn-fablab" title="Material do Kit FabLab 3D e roteiro para Ensino Médio">
+          Kit FabLab 3D / Ensino Médio
+        </button>
+        <button id="btnShortcuts" class="btn btn-icon" title="Atalhos de teclado (?)">?</button>
+        <button id="btnFullscreen" class="btn btn-icon" title="Tela cheia (Tecla F)">⛶</button>
+        <button id="btnReset" class="btn btn-sm" title="Resetar para Presidente Prudente, 23/09, 20 cm (Tecla R)">Reset</button>
+      </div>
+    </header>
+
+    <!-- MAIN SPLIT -->
+    <main class="main-grid">
+      <!-- LEFT STAGE: PRANCHA DO GNÔMON -->
+      <section class="stage-panel" aria-label="Prancha do Gnômon — Vista Superior">
+        <div class="layer-toolbar">
+          <div class="layer-group">
+            <button id="togGrid" class="toggle-pill active-grid" title="Grade métrica de 2 cm">
+              <span class="dot"></span> Grade 2 cm
+            </button>
+            <button id="togPenumbra" class="toggle-pill active-penumbra" title="Diâmetro angular solar (~0,53°): zona de penumbra">
+              <span class="dot"></span> Penumbra 0,53°
+            </button>
+            <button id="togIndian" class="toggle-pill" title="Método dos Círculos Concêntricos (Tecla M)">
+              <span class="dot"></span> Método Indiano <span class="kbd-hint">M</span>
+            </button>
+            <button id="togCompass" class="toggle-pill" title="Sobrepor Bússola e Declinação Magnética (Tecla B)">
+              <span class="dot"></span> Bússola <span class="kbd-hint">B</span>
+            </button>
+            <button id="togSundial" class="toggle-pill" title="Simular erro sistemático de relógio de sol alinhado pela bússola">
+              <span class="dot"></span> Erro Relógio de Sol
+            </button>
+          </div>
+          <span id="stageBoardBadge" class="stage-status-chip tabular">Prancha 40 × 40 cm • H = 20,0 cm</span>
+        </div>
+
+        <div class="canvas-stage-wrap">
+          <div class="board-frame">
+            <canvas id="boardCanvas" aria-label="Prancha horizontal do gnômon de 40 por 40 centímetros"></canvas>
+          </div>
+        </div>
+
+        <!-- DOCKED INDIAN METHOD BAR -->
+        <div id="indianDock" class="indian-dock hidden">
+          <div class="indian-row">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:11.5px;color:#9A3412;">Método Indiano:</strong>
+              <div class="radius-pills" role="group" aria-label="Raio do círculo concêntrico">
+                <button class="radius-btn" data-radius="12">R = 12 cm</button>
+                <button class="radius-btn active" data-radius="15">R = 15 cm</button>
+                <button class="radius-btn" data-radius="18">R = 18 cm</button>
+              </div>
+              <button id="btnGuidedIndian" class="btn btn-sm btn-amber" title="Executar construção animada passo a passo">
+                ▶ Execução Guiada
+              </button>
+            </div>
+            <div class="indian-steps" role="group" aria-label="Etapas do Método Indiano">
+              <button class="step-btn" data-step="1">1. Círculo</button>
+              <button class="step-btn" data-step="2">2. P₁ (Manhã)</button>
+              <button class="step-btn" data-step="3">3. S_mín (Meio-Dia)</button>
+              <button class="step-btn" data-step="4">4. P₂ (Tarde)</button>
+              <button class="step-btn step5" data-step="5">5. Meridiana N–S</button>
+            </div>
+          </div>
+
+          <div id="indianWarn" class="indian-warn hidden">
+            <span id="indianWarnText">Com H = 20,0 cm nesta data, a sombra mínima não cruza o círculo R = 15 cm.</span>
+            <button id="btnAutoFitH" class="btn btn-sm btn-amber">Ajustar H ideal</button>
+          </div>
+
+          <div id="indianReadout" class="indian-readout tabular">
+            <span>Selecione uma etapa (1→5) ou arraste o horário.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <aside class="side-panel" aria-label="Análise Trigonométrica, Tempo Solar e Controles">
+        <!-- 1. TELEMETRY -->
+        <div class="card">
+          <div class="telemetry-grid">
+            <div class="metric-box">
+              <div class="metric-label">Altura Solar (α)</div>
+              <div id="metAlt" class="metric-val tabular">52,4°</div>
+              <div id="metAltSub" class="metric-sub">Sol acima do horizonte</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Azimute Sol / Sombra</div>
+              <div id="metAz" class="metric-val tabular">65° / 245°</div>
+              <div id="metAzSub" class="metric-sub">Sombra → OSO</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Sombra S (<span id="metHInline">20,0</span> cm)</div>
+              <div id="metShadow" class="metric-val tabular">15,40 cm</div>
+              <div id="metPenumbra" class="metric-sub">ΔS ≈ 0,22 cm</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Declinação δ_sol</div>
+              <div id="metDecl" class="metric-val tabular">-0,25°</div>
+              <div id="metSeason" class="metric-sub">Equinócio</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. TRIGONOMETRIC SIDE VIEW -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Visão Lateral Trigonométrica</h2>
+            <span id="sideDirBadge" class="stage-status-chip tabular">Plano vertical da sombra</span>
+          </div>
+          <div class="sideview-canvas-wrap">
+            <canvas id="sideCanvas" aria-label="Corte lateral trigonométrico da haste H e sombra S"></canvas>
+          </div>
+          <div id="formulaBar" class="formula-bar mono">
+            <span>tan(h) = H / S = 20,0 / 15,40</span>
+            <strong>h = arctan(H/S) = 52,4°</strong>
+          </div>
+        </div>
+
+        <!-- 3. CIVIL VS TRUE SOLAR TIME -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tempo Civil vs. Tempo Solar Verdadeiro</h2>
+            <span id="sunRiseSetBadge" class="stage-status-chip tabular">Nascer 06:06 • Pôr 18:10</span>
+          </div>
+          <div class="time-trio">
+            <div class="time-box">
+              <div class="t-lbl">Hora Civil (<span id="lblTz">GMT-3</span>)</div>
+              <div id="valCivil" class="t-val mono">10:00</div>
+            </div>
+            <div class="time-box highlight-solar">
+              <div class="t-lbl">Hora Solar Verdadeira</div>
+              <div id="valSolar" class="t-val mono">09:42</div>
+            </div>
+            <div class="time-box highlight-noon">
+              <div class="t-lbl">Meio-Dia Solar Hoje</div>
+              <div id="valNoon" class="t-val mono">12:18</div>
+            </div>
+          </div>
+          <div id="timeDecomp" class="time-decomp tabular">
+            <span>Δt_long: <strong>+25,6 min</strong> • EoT: <strong>+7,7 min</strong> • Desvio (Civil − Solar): <strong>+18,0 min</strong></span>
+          </div>
+        </div>
+
+        <!-- 4. TABBED CONTROLS -->
+        <div class="card controls-card">
+          <div class="tab-bar" role="tablist">
+            <button id="tabBtnLocal" class="tab-btn active" role="tab" aria-selected="true">Local, Data e Gnômon</button>
+            <button id="tabBtnCompass" class="tab-btn" role="tab" aria-selected="false">Bússola, Polos e Declinação</button>
+          </div>
+
+          <!-- TAB 1: LOCAL & GNOMON -->
+          <div id="tabLocal" class="tab-pane">
+            <div class="field-group">
+              <div class="field-label">
+                <span>Cidades de Referência (Espaço)</span>
+                <button id="btnToggleCustomCoords" class="btn btn-sm" style="padding:2px 6px;font-size:10.5px;">Editar φ / λ</button>
+              </div>
+              <div id="cityPills" class="city-pills"></div>
+            </div>
+
+            <div id="customCoordsBox" class="custom-coords-box hidden">
+              <div class="field-group">
+                <label class="field-label" for="inpLat">Latitude φ (°)</label>
+                <input id="inpLat" type="number" step="0.0001" min="-89" max="89" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inpLon">Longitude λ (°)</label>
+                <input id="inpLon" type="number" step="0.0001" min="-180" max="180" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inpTz">Fuso (GMT)</label>
+                <input id="inpTz" type="number" step="1" min="-12" max="14" />
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="inpDate">Data do ano (2026)</label>
+                <input id="inpDate" type="date" value="2026-09-23" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inpHeight">
+                  <span>Altura do Gnômon H</span>
+                  <strong id="lblHeight" class="mono">20,0 cm</strong>
+                </label>
+                <input id="inpHeight" type="range" min="10" max="30" step="0.5" value="20" />
+              </div>
+            </div>
+
+            <div id="cityPhysicsNote" style="font-size:11px;color:var(--text-muted);background:var(--bg-subtle);padding:5px 8px;border-radius:6px;border:1px solid var(--border-soft);">
+              Presidente Prudente/SP: φ = -22,12° S, λ = -51,41° W (fuso λ₀ = -45° W).
+            </div>
+          </div>
+
+          <!-- TAB 2: COMPASS, MAGNETIC POLES & DECLINATION -->
+          <div id="tabCompass" class="tab-pane hidden">
+            <div class="mobile-only-heading">Bússola, Polos Magnéticos e Declinação</div>
+
+            <div class="mag-summary-row">
+              <div class="mag-stat">
+                <div class="ms-lbl">Declinação Magnética δ_mag (<span id="lblMagYear">2026</span>)</div>
+                <div id="valMagDecl" class="ms-val tabular">-20,8° (20,8° Oeste)</div>
+              </div>
+              <div class="mag-stat error-stat">
+                <div class="ms-lbl">Erro no Relógio de Sol s/ correção</div>
+                <div id="valSundialErr" class="ms-val tabular">~1h23min (20,8°)</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inpMagYear">
+                <span>Variação Secular no Tempo (1950 – 2026)</span>
+                <strong id="lblMagDrift" class="mono">2026 • -0,13°/ano</strong>
+              </label>
+              <input id="inpMagYear" type="range" min="1950" max="2026" step="1" value="2026" />
+            </div>
+
+            <div class="globe-grid">
+              <div class="globe-canvas-wrap">
+                <canvas id="globeCanvas" aria-label="Esquema didático dos polos geográficos versus polos magnéticos"></canvas>
+              </div>
+              <div class="globe-notes">
+                <strong>Polos Geográficos vs. Magnéticos:</strong><br />
+                O eixo de rotação define o <strong>Norte e Sul Geográficos</strong>. O dipolo magnético terrestre é inclinado (~11°) e deriva ao longo das décadas.<br />
+                <span style="color:#991B1B;font-weight:600;">Detalhe de Física:</span> perto do Norte Geográfico fica o <strong>Polo Sul Magnético</strong> da Terra — por isso ele atrai o polo norte da agulha da bússola!
+              </div>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnTabToggleCompass" class="btn btn-sm btn-primary">Ativar/Ocultar Bússola na Prancha</button>
+              <button id="btnTabToggleSundial" class="btn btn-sm">Simular Erro Relógio de Sol</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM TIMELINE -->
+    <footer class="timeline-footer" aria-label="Controle temporal do dia">
+      <div class="play-controls">
+        <button id="btnPlay" class="btn btn-primary" title="Iniciar ou pausar passagem do tempo (Espaço)">▶ Play</button>
+        <div class="speed-group" role="group" aria-label="Velocidade da simulação">
+          <button class="speed-btn active" data-speed="1">1×</button>
+          <button class="speed-btn" data-speed="3">3×</button>
+          <button class="speed-btn" data-speed="6">6×</button>
+        </div>
+        <button id="btnNoon" class="btn btn-emerald btn-sm" title="Ir exatamente ao Meio-Dia Solar Verdadeiro de hoje">
+          Meio-Dia Solar
+        </button>
+      </div>
+
+      <div class="timeline-slider-wrap">
+        <div class="slider-track-box">
+          <input id="timeSlider" type="range" min="300" max="1140" step="1" value="600" aria-label="Hora civil local" />
+        </div>
+        <div id="timelineMarkers" class="timeline-markers"></div>
+      </div>
+
+      <div class="clock-readout-box">
+        <button id="btnMinus1" class="btn btn-sm" title="-1 minuto">-1m</button>
+        <div id="footerClock" class="civil-clock-big">10:00</div>
+        <button id="btnPlus1" class="btn btn-sm" title="+1 minuto">+1m</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL: FABLAB 3D / ENSINO MÉDIO -->
+  <div id="modalFablab" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fablabTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="fablabTitle">Kit FabLab 3D / Oficina de Ensino Médio (FCT/UNESP)</h2>
+        <button class="btn btn-sm" data-close-modal="modalFablab">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Do Protótipo FabLab 3D à Sala de Aula de Ensino Médio</h3>
+          <p style="margin:0 0 6px 0;">
+            Modelado pela equipe e impresso em 3D no FabLab da FCT/UNESP em filamento não ferromagnético (PLA/PETG — que não interfere na agulha magnética), o kit conta com um disco giratório com encaixe dedicado para bússola (para alinhar referências ou medir a declinação magnética diretamente no disco) e um furo central para acoplar o pedestal/haste vertical do gnômon com ortogonalidade de 90° garantida. Para escolas sem acesso à impressora 3D, a mesma prática pode ser replicada com custo mínimo usando prancha de MDF/papelão (40 × 40 cm), vareta de madeira e esquadro escolar.
+          </p>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px;">
+            <a id="stlDownloadLink" href="kit_gnomon_fablab.zip" download class="btn btn-primary">Baixar Kit 3D Completo (.ZIP com peças .STL)</a>
+            <span id="stlNote" style="font-size:11.5px;color:var(--text-muted);">
+              Inclui todos os arquivos .STL (disco giratório com encaixe para bússola e pedestal/haste do gnômon) prontos para fatiamento e impressão no FabLab.
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Ficha Técnica Editável do Kit Físico</h3>
+          <div class="spec-grid">
+            <div class="field-group">
+              <label class="field-label" for="specHeight">Altura da haste H (cm)</label>
+              <input id="specHeight" type="number" min="10" max="30" step="0.5" value="20" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="specBoard">Dimensão da prancha</label>
+              <input id="specBoard" type="text" value="40 × 40 cm (raio útil até 18 cm)" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="specMaterial">Material sugerido</label>
+              <select id="specMaterial">
+                <option>PLA / PETG (Impressão 3D FabLab)</option>
+                <option>MDF 6 mm + haste metálica/madeira</option>
+                <option>Papelão rígido + papel sulfite A3 + palito</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="specLevel">Nivelamento e ortogonalidade</label>
+              <input id="specLevel" type="text" value="Encaixe central a 90° (disco 3D) + Nível de bolha (0°)" />
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:flex-end;gap:8px;">
+            <button id="btnApplySpecH" class="btn btn-sm btn-emerald">Aplicar H no Simulador</button>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Checklist da Prática para Professores do Ensino Médio</h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox" /> <span><strong>1. Nivelamento:</strong> Apoiar a prancha em pátio ensolarado usando nível de bolha (ou app de celular) e fixar a folha com círculos concêntricos (R = 12, 15, 18 cm).</span></label></li>
+            <li><label><input type="checkbox" /> <span><strong>2. Verticalidade (90°):</strong> Conferir com esquadro em duas direções perpendiculares se a haste H está perfeitamente vertical.</span></label></li>
+            <li><label><input type="checkbox" /> <span><strong>3. Marcações P₁ e P₂:</strong> Registrar o ponto P₁ da manhã (antes do meio-dia solar) e o ponto P₂ da tarde quando a ponta da sombra toca o mesmo círculo R, anotando as horas civis.</span></label></li>
+            <li><label><input type="checkbox" /> <span><strong>4. Linha Meridiana:</strong> Traçar a corda P₁–P₂, achar seu ponto médio M e traçar a perpendicular passando pelo pé do gnômon — obtendo o Norte–Sul Geográfico Verdadeiro.</span></label></li>
+            <li><label><input type="checkbox" /> <span><strong>5. Confronto com a Bússola:</strong> Posicionar a bússola sobre a Linha Meridiana traçada, medir a declinação magnética (~21° W em Pres. Prudente) e discutir o erro sistemático de um relógio de sol sem correção.</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KEYBOARD SHORTCUTS -->
+  <div id="modalShortcuts" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <h2 id="shortcutsTitle">Atalhos do Apresentador</h2>
+        <button class="btn btn-sm" data-close-modal="modalShortcuts">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <table class="shortcut-table">
+          <tbody>
+            <tr><td><span class="kbd-key">Espaço</span></td><td>Iniciar / Pausar a passagem do tempo</td></tr>
+            <tr><td><span class="kbd-key">M</span></td><td>Ativar Método Indiano / avançar etapa (1 → 5)</td></tr>
+            <tr><td><span class="kbd-key">B</span></td><td>Ligar / Desligar Bússola e Declinação Magnética</td></tr>
+            <tr><td><span class="kbd-key">1</span> <span class="kbd-key">2</span> <span class="kbd-key">3</span> <span class="kbd-key">4</span></td><td>Presets: 23/09, 18/12, 21/06 e Sol no Zênite</td></tr>
+            <tr><td><span class="kbd-key">R</span></td><td>Resetar para padrão (Pres. Prudente, 23/09, 20 cm)</td></tr>
+            <tr><td><span class="kbd-key">F</span></td><td>Alternar modo Tela Cheia (projetor)</td></tr>
+            <tr><td><span class="kbd-key">Esc</span></td><td>Fechar janelas abertas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & PRESETS
+      // =========================================================================
+      const DEG = Math.PI / 180;
+      const RAD = 180 / Math.PI;
+      const SOLAR_SEMI_DIAMETER_DEG = 0.2665; // ~0.533° apparent solar diameter
+      const BOARD_HALF_CM = 20;               // 40 x 40 cm physical board
+      const VIEW_HALF_CM = 24.2;              // Canvas logical span [-24.2, +24.2] cm
+
+      const CITIES = [
+        {
+          id: 'prudente',
+          name: 'Presidente Prudente/SP',
+          short: 'Pres. Prudente/SP',
+          lat: -22.1178,
+          lon: -51.4067,
+          tz: -3,
+          decl2026: -20.8,
+          ratePerYear: -0.12895, // ~-11.0° in 1950 -> -20.8° in 2026
+          note: 'FCT/UNESP: φ = -22°07′04″ S, λ = -51°24′24″ W, fuso GMT-3 (λ₀ = -45° W).'
+        },
+        {
+          id: 'salvador',
+          name: 'Salvador/BA',
+          short: 'Salvador/BA',
+          lat: -12.9714,
+          lon: -38.5014,
+          tz: -3,
+          decl2026: -23.3,
+          ratePerYear: -0.046,
+          note: 'A leste do meridiano padrão λ₀ = -45° W: meio-dia solar ocorre antes das 12:00 civis.'
+        },
+        {
+          id: 'riobranco',
+          name: 'Rio Branco/AC',
+          short: 'Rio Branco/AC',
+          lat: -9.9747,
+          lon: -67.8100,
+          tz: -5,
+          decl2026: -10.5,
+          ratePerYear: -0.150,
+          note: 'Fuso GMT-5 (λ₀ = -75° W): declinação magnética bem menor (~10,5° W) que no Sudeste.'
+        },
+        {
+          id: 'macapa',
+          name: 'Macapá/AP (Equador)',
+          short: 'Macapá/AP (0°)',
+          lat: 0.0349,
+          lon: -51.0694,
+          tz: -3,
+          decl2026: -19.7,
+          ratePerYear: -0.100,
+          note: 'Linha do Equador (φ ≈ 0°): nos equinócios o Sol passa quase exatamente pelo Zênite.'
+        },
+        {
+          id: 'lisboa',
+          name: 'Lisboa (Hem. Norte)',
+          short: 'Lisboa (+38,7° N)',
+          lat: 38.7223,
+          lon: -9.1393,
+          tz: 0,
+          decl2026: -0.8,
+          ratePerYear: 0.145,
+          note: 'Hemisfério Norte (φ > +23,44°): Sol culmina sempre ao Sul e a sombra aponta para o Norte.'
+        }
+      ];
+
+      // =========================================================================
+      // 2. ASTRONOMICAL & GEOMAGNETIC PHYSICS ENGINE (NOAA / MEEUS)
+      // =========================================================================
+      function clamp(v, min, max) {
+        return v < min ? min : (v > max ? max : v);
+      }
+
+      function computeSolarState(year, month, day, civilMinutes, latDeg, lonDeg, tzOffset, gnomonHeightCm) {
+        const civilHours = civilMinutes / 60;
+        const utcHours = civilHours - tzOffset;
+
+        let Y = year;
+        let M = month;
+        if (M <= 2) {
+          Y -= 1;
+          M += 12;
+        }
+        const A = Math.floor(Y / 100);
+        const B = 2 - A + Math.floor(A / 4);
+        const JD = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + day + utcHours / 24 + B - 1524.5;
+        const T = (JD - 2451545.0) / 36525.0;
+
+        // Geometric Mean Longitude & Mean Anomaly of the Sun (deg)
+        const L0 = ((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360 + 360) % 360;
+        const L0rad = L0 * DEG;
+        const Mdeg = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+        const Mrad = Mdeg * DEG;
+
+        // Eccentricity & Equation of Center
+        const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+        const C = Math.sin(Mrad) * (1.914602 - T * (0.004817 + 0.000014 * T))
+                + Math.sin(2 * Mrad) * (0.019993 - 0.000101 * T)
+                + Math.sin(3 * Mrad) * 0.000289;
+
+        const trueLong = L0 + C;
+        const omega = 125.04 - 1934.136 * T;
+        const appLongDeg = trueLong - 0.00569 - 0.00478 * Math.sin(omega * DEG);
+        const appLongRad = appLongDeg * DEG;
+
+        // Obliquity of Ecliptic
+        const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+        const epsDeg = eps0 + 0.00256 * Math.cos(omega * DEG);
+        const epsRad = epsDeg * DEG;
+
+        // Solar Declination
+        const declRad = Math.asin(clamp(Math.sin(epsRad) * Math.sin(appLongRad), -1, 1));
+        const declDeg = declRad * RAD;
+
+        // Equation of Time (minutes)
+        const y = Math.pow(Math.tan(epsRad / 2), 2);
+        const EoT = 4 * RAD * (
+          y * Math.sin(2 * L0rad)
+          - 2 * e * Math.sin(Mrad)
+          + 4 * e * y * Math.sin(Mrad) * Math.cos(2 * L0rad)
+          - 0.5 * y * y * Math.sin(4 * L0rad)
+          - 1.25 * e * e * Math.sin(2 * Mrad)
+        );
+
+        // Longitudinal correction & True Solar Time (TST)
+        const lonStd = tzOffset * 15;
+        const dtLong = 4 * (lonStd - lonDeg); // positive when west of standard meridian
+        const tstMinutes = civilMinutes - dtLong + EoT;
+        const tstHours = tstMinutes / 60;
+        const omegaDeg = 15 * (tstHours - 12);
+        const omegaRad = omegaDeg * DEG;
+
+        const latRad = latDeg * DEG;
+        const sinAlt = clamp(
+          Math.sin(latRad) * Math.sin(declRad) + Math.cos(latRad) * Math.cos(declRad) * Math.cos(omegaRad),
+          -1,
+          1
+        );
+        const altRad = Math.asin(sinAlt);
+        const altDeg = altRad * RAD;
+
+        // Azimuth clockwise from Geographic North (N=0°, E=90°, S=180°, W=270°)
+        const northComp = Math.cos(latRad) * Math.sin(declRad) - Math.sin(latRad) * Math.cos(declRad) * Math.cos(omegaRad);
+        const eastComp = -Math.cos(declRad) * Math.sin(omegaRad);
+        let azDeg = Math.atan2(eastComp, northComp) * RAD;
+        if (azDeg < 0) azDeg += 360;
+
+        const aboveHorizon = altDeg > 0;
+        const shadowAzDeg = (azDeg + 180) % 360;
+        const shadowAzRad = shadowAzDeg * DEG;
+
+        let shadowLengthCm = Infinity;
+        let xCm = NaN;
+        let yCm = NaN;
+        let umbraLengthCm = Infinity;
+        let penumbraLengthCm = Infinity;
+        let penumbraBlurCm = 0;
+        let penumbraHalfWidthCm = 0;
+
+        if (aboveHorizon) {
+          if (altDeg >= 89.995) {
+            shadowLengthCm = 0;
+            umbraLengthCm = 0;
+            penumbraLengthCm = gnomonHeightCm * Math.tan(SOLAR_SEMI_DIAMETER_DEG * DEG);
+            penumbraBlurCm = penumbraLengthCm;
+            penumbraHalfWidthCm = penumbraLengthCm;
+            xCm = 0;
+            yCm = 0;
+          } else {
+            const tanAlt = Math.tan(altRad);
+            shadowLengthCm = gnomonHeightCm / Math.max(tanAlt, 1e-4);
+            xCm = shadowLengthCm * Math.sin(shadowAzRad);
+            yCm = shadowLengthCm * Math.cos(shadowAzRad);
+
+            const altUpper = Math.min(89.995, altDeg + SOLAR_SEMI_DIAMETER_DEG);
+            const altLower = altDeg - SOLAR_SEMI_DIAMETER_DEG;
+            umbraLengthCm = gnomonHeightCm / Math.tan(altUpper * DEG);
+            penumbraLengthCm = altLower > 0.35
+              ? gnomonHeightCm / Math.tan(altLower * DEG)
+              : shadowLengthCm * 1.15;
+            penumbraBlurCm = Math.max(0, penumbraLengthCm - umbraLengthCm);
+            penumbraHalfWidthCm = Math.hypot(gnomonHeightCm, shadowLengthCm) * Math.tan(SOLAR_SEMI_DIAMETER_DEG * DEG);
+          }
+        }
+
+        return {
+          civilMinutes,
+          declDeg,
+          EoT,
+          dtLong,
+          tstMinutes,
+          tstHours,
+          omegaDeg,
+          altRad,
+          altDeg,
+          azDeg,
+          shadowAzDeg,
+          aboveHorizon,
+          shadowLengthCm,
+          xCm,
+          yCm,
+          umbraLengthCm,
+          penumbraLengthCm,
+          penumbraBlurCm,
+          penumbraHalfWidthCm
+        };
+      }
+
+      function computeDayAnalysis(year, month, day, latDeg, lonDeg, tzOffset, gnomonHeightCm, circleRadiusCm) {
+        // 1. Exact solar noon civil time (2-step fixed-point iteration)
+        const s0 = computeSolarState(year, month, day, 720, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+        let noonMin = 720 + s0.dtLong - s0.EoT;
+        const s1 = computeSolarState(year, month, day, noonMin, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+        noonMin = 720 + s1.dtLong - s1.EoT;
+        const noonState = computeSolarState(year, month, day, noonMin, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+
+        // 2. Sunrise & sunset civil times
+        let sunriseMin = null;
+        let sunsetMin = null;
+        let prevAlt = computeSolarState(year, month, day, 180, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
+        for (let m = 190; m <= 1320; m += 10) {
+          const curAlt = computeSolarState(year, month, day, m, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
+          if (sunriseMin === null && prevAlt <= 0 && curAlt > 0) {
+            let a = m - 10, b = m;
+            for (let i = 0; i < 25; i++) {
+              const mid = 0.5 * (a + b);
+              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) b = mid;
+              else a = mid;
+            }
+            sunriseMin = 0.5 * (a + b);
+          }
+          if (sunsetMin === null && prevAlt > 0 && curAlt <= 0) {
+            let a = m - 10, b = m;
+            for (let i = 0; i < 25; i++) {
+              const mid = 0.5 * (a + b);
+              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) a = mid;
+              else b = mid;
+            }
+            sunsetMin = 0.5 * (a + b);
+          }
+          prevAlt = curAlt;
+        }
+        if (sunriseMin === null) sunriseMin = 300;
+        if (sunsetMin === null) sunsetMin = 1140;
+
+        // 3. Full-day shadow curve (dense near solar noon for sharp zenith/solstice geometry)
+        const shadowCurve = [];
+        const startM = Math.max(240, sunriseMin + 4);
+        const endM = Math.min(1260, sunsetMin - 4);
+        for (let m = startM; m <= endM; m += 2) {
+          const pt = computeSolarState(year, month, day, m, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+          if (pt.aboveHorizon && isFinite(pt.shadowLengthCm) && pt.shadowLengthCm <= 95) {
+            shadowCurve.push(pt);
+          }
+        }
+        // Ensure exact noon point is represented in curve
+        if (noonState.aboveHorizon && isFinite(noonState.shadowLengthCm) && noonState.shadowLengthCm <= 95) {
+          shadowCurve.push(noonState);
+          shadowCurve.sort((a, b) => a.civilMinutes - b.civilMinutes);
+        }
+
+        // 4. Indian Method circle crossings for R = circleRadiusCm
+        let canIntersect = false;
+        let t1 = null;
+        let t2 = null;
+        let P1 = null;
+        let P2 = null;
+        let M = null;
+        let bisectorDir = null;
+        let bisectorErrDeg = null;
+        let suggestedH = null;
+
+        if (noonState.aboveHorizon && noonState.shadowLengthCm < circleRadiusCm - 0.02) {
+          function bisectShadowRadius(tStart, tEnd) {
+            let fa = computeSolarState(year, month, day, tStart, latDeg, lonDeg, tzOffset, gnomonHeightCm).shadowLengthCm - circleRadiusCm;
+            let fb = computeSolarState(year, month, day, tEnd, latDeg, lonDeg, tzOffset, gnomonHeightCm).shadowLengthCm - circleRadiusCm;
+            if (!isFinite(fa) || !isFinite(fb) || fa * fb > 0) return null;
+            let a = tStart, b = tEnd;
+            for (let i = 0; i < 40; i++) {
+              const mid = 0.5 * (a + b);
+              const fm = computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).shadowLengthCm - circleRadiusCm;
+              if (fa * fm <= 0) {
+                b = mid;
+                fb = fm;
+              } else {
+                a = mid;
+                fa = fm;
+              }
+            }
+            return 0.5 * (a + b);
+          }
+
+          t1 = bisectShadowRadius(sunriseMin + 2, noonMin);
+          t2 = bisectShadowRadius(noonMin, sunsetMin - 2);
+          if (t1 !== null && t2 !== null) {
+            canIntersect = true;
+            P1 = computeSolarState(year, month, day, t1, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+            P2 = computeSolarState(year, month, day, t2, latDeg, lonDeg, tzOffset, gnomonHeightCm);
+            M = {
+              xCm: 0.5 * (P1.xCm + P2.xCm),
+              yCm: 0.5 * (P1.yCm + P2.yCm)
+            };
+            // Perpendicular bisector direction derived from unit normal of chord P1->P2
+            const dx = P2.xCm - P1.xCm;
+            const dy = P2.yCm - P1.yCm;
+            const chordLen = Math.hypot(dx, dy);
+            let nx = -dy / chordLen;
+            let ny = dx / chordLen;
+            if (ny < 0) {
+              nx = -nx;
+              ny = -ny;
+            }
+            bisectorDir = { nx, ny };
+            bisectorErrDeg = Math.abs(Math.atan2(nx, ny) * RAD);
+          }
+        } else if (noonState.aboveHorizon) {
+          // Suggest H small enough that S_min ~ 0.68 * R
+          const ideal = Math.floor((0.68 * circleRadiusCm * Math.tan(noonState.altRad)) * 2) / 2;
+          suggestedH = clamp(ideal, 10, 30);
+        }
+
+        return {
+          noonMin,
+          noonState,
+          sunriseMin,
+          sunsetMin,
+          shadowCurve,
+          canIntersect,
+          t1,
+          t2,
+          P1,
+          P2,
+          M,
+          bisectorDir,
+          bisectorErrDeg,
+          suggestedH
+        };
+      }
+
+      function computeMagneticDeclination(city, customDecl, year) {
+        if (!city) return customDecl;
+        return city.decl2026 + city.ratePerYear * (year - 2026);
+      }
+
+      function findZenithDate2026(latDeg, lonDeg, tzOffset) {
+        if (Math.abs(latDeg) > 23.45) return null;
+        let bestDate = null;
+        let bestAlt = -1;
+        for (let d = 0; d < 365; d++) {
+          const dt = new Date(Date.UTC(2026, 0, 1 + d));
+          const y = dt.getUTCFullYear();
+          const m = dt.getUTCMonth() + 1;
+          const day = dt.getUTCDate();
+          const s0 = computeSolarState(y, m, day, 720, latDeg, lonDeg, tzOffset, 20);
+          const noon = 720 + s0.dtLong - s0.EoT;
+          const sn = computeSolarState(y, m, day, noon, latDeg, lonDeg, tzOffset, 20);
+          if (sn.altDeg > bestAlt) {
+            bestAlt = sn.altDeg;
+            bestDate = { year: y, month: m, day, noonMin: Math.round(noon), altDeg: sn.altDeg };
+          }
+        }
+        return bestDate;
+      }
+
+      // =========================================================================
+      // 3. FORMATTING HELPERS (PT-BR COMMAS)
+      // =========================================================================
+      function fmtNum(val, dec = 1) {
+        if (!isFinite(val)) return '—';
+        return val.toFixed(dec).replace('.', ',');
+      }
+
+      function fmtSigned(val, dec = 1) {
+        if (!isFinite(val)) return '—';
+        const sign = val >= 0 ? '+' : '-';
+        return sign + Math.abs(val).toFixed(dec).replace('.', ',');
+      }
+
+      function fmtMinToHM(totalMin) {
+        const rounded = Math.round(totalMin);
+        const mod = ((rounded % 1440) + 1440) % 1440;
+        const h = Math.floor(mod / 60);
+        const m = mod % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function fmtMinToDur(totalMin) {
+        const abs = Math.abs(Math.round(totalMin));
+        const h = Math.floor(abs / 60);
+        const m = abs % 60;
+        return `${h}h${String(m).padStart(2, '0')}min`;
+      }
+
+      function compassRoseLabel(deg) {
+        const dirs = ['N', 'NNE', 'NE', 'ENE', 'L', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+        const idx = Math.round((((deg % 360) + 360) % 360) / 22.5) % 16;
+        return dirs[idx];
+      }
+
+      function parseDateStr(str) {
+        const parts = str.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return { year: 2026, month: 9, day: 23 };
+        return { year: parts[0], month: parts[1], day: parts[2] };
+      }
+
+      function toDateStr(y, m, d) {
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        cityId: 'prudente',
+        lat: -22.1178,
+        lon: -51.4067,
+        tz: -3,
+        customDecl2026: -20.8,
+        magYear: 2026,
+        dateStr: '2026-09-23',
+        civilMinutes: 600, // 10:00
+        gnomonHeightCm: 20.0,
+        showGrid: true,
+        showPenumbra: true,
+        indianActive: false,
+        indianRadiusCm: 15,
+        indianStep: 0, // 0..5
+        showCompass: false,
+        showSundialError: false,
+        playing: false,
+        speed: 1,
+        activeTab: 'local',
+        guidedTimer: null,
+        lastDayKey: '',
+        dayAnalysis: null
+      };
+
+      function getCurrentCity() {
+        return CITIES.find(c => c.id === state.cityId) || null;
+      }
+
+      function getDeclMag() {
+        return computeMagneticDeclination(getCurrentCity(), state.customDecl2026, state.magYear);
+      }
+
+      function ensureDayAnalysis() {
+        const key = `${state.dateStr}|${state.lat.toFixed(4)}|${state.lon.toFixed(4)}|${state.tz}|${state.gnomonHeightCm.toFixed(1)}|${state.indianRadiusCm}`;
+        if (key !== state.lastDayKey || !state.dayAnalysis) {
+          const { year, month, day } = parseDateStr(state.dateStr);
+          state.dayAnalysis = computeDayAnalysis(
+            year, month, day,
+            state.lat, state.lon, state.tz,
+            state.gnomonHeightCm, state.indianRadiusCm
+          );
+          state.lastDayKey = key;
+        }
+        return state.dayAnalysis;
+      }
+
+      // =========================================================================
+      // 5. DOM REFERENCES
+      // =========================================================================
+      const els = {
+        boardCanvas: document.getElementById('boardCanvas'),
+        sideCanvas: document.getElementById('sideCanvas'),
+        globeCanvas: document.getElementById('globeCanvas'),
+        togGrid: document.getElementById('togGrid'),
+        togPenumbra: document.getElementById('togPenumbra'),
+        togIndian: document.getElementById('togIndian'),
+        togCompass: document.getElementById('togCompass'),
+        togSundial: document.getElementById('togSundial'),
+        stageBoardBadge: document.getElementById('stageBoardBadge'),
+        indianDock: document.getElementById('indianDock'),
+        indianWarn: document.getElementById('indianWarn'),
+        indianWarnText: document.getElementById('indianWarnText'),
+        indianReadout: document.getElementById('indianReadout'),
+        btnGuidedIndian: document.getElementById('btnGuidedIndian'),
+        btnAutoFitH: document.getElementById('btnAutoFitH'),
+        metAlt: document.getElementById('metAlt'),
+        metAltSub: document.getElementById('metAltSub'),
+        metAz: document.getElementById('metAz'),
+        metAzSub: document.getElementById('metAzSub'),
+        metHInline: document.getElementById('metHInline'),
+        metShadow: document.getElementById('metShadow'),
+        metPenumbra: document.getElementById('metPenumbra'),
+        metDecl: document.getElementById('metDecl'),
+        metSeason: document.getElementById('metSeason'),
+        sideDirBadge: document.getElementById('sideDirBadge'),
+        formulaBar: document.getElementById('formulaBar'),
+        sunRiseSetBadge: document.getElementById('sunRiseSetBadge'),
+        lblTz: document.getElementById('lblTz'),
+        valCivil: document.getElementById('valCivil'),
+        valSolar: document.getElementById('valSolar'),
+        valNoon: document.getElementById('valNoon'),
+        timeDecomp: document.getElementById('timeDecomp'),
+        tabBtnLocal: document.getElementById('tabBtnLocal'),
+        tabBtnCompass: document.getElementById('tabBtnCompass'),
+        tabLocal: document.getElementById('tabLocal'),
+        tabCompass: document.getElementById('tabCompass'),
+        cityPills: document.getElementById('cityPills'),
+        btnToggleCustomCoords: document.getElementById('btnToggleCustomCoords'),
+        customCoordsBox: document.getElementById('customCoordsBox'),
+        inpLat: document.getElementById('inpLat'),
+        inpLon: document.getElementById('inpLon'),
+        inpTz: document.getElementById('inpTz'),
+        inpDate: document.getElementById('inpDate'),
+        inpHeight: document.getElementById('inpHeight'),
+        lblHeight: document.getElementById('lblHeight'),
+        cityPhysicsNote: document.getElementById('cityPhysicsNote'),
+        lblMagYear: document.getElementById('lblMagYear'),
+        valMagDecl: document.getElementById('valMagDecl'),
+        valSundialErr: document.getElementById('valSundialErr'),
+        inpMagYear: document.getElementById('inpMagYear'),
+        lblMagDrift: document.getElementById('lblMagDrift'),
+        btnTabToggleCompass: document.getElementById('btnTabToggleCompass'),
+        btnTabToggleSundial: document.getElementById('btnTabToggleSundial'),
+        btnPlay: document.getElementById('btnPlay'),
+        btnNoon: document.getElementById('btnNoon'),
+        timeSlider: document.getElementById('timeSlider'),
+        timelineMarkers: document.getElementById('timelineMarkers'),
+        footerClock: document.getElementById('footerClock'),
+        btnMinus1: document.getElementById('btnMinus1'),
+        btnPlus1: document.getElementById('btnPlus1'),
+        toast: document.getElementById('toast'),
+        btnFablab: document.getElementById('btnFablab'),
+        btnShortcuts: document.getElementById('btnShortcuts'),
+        btnFullscreen: document.getElementById('btnFullscreen'),
+        btnReset: document.getElementById('btnReset'),
+        specHeight: document.getElementById('specHeight'),
+        btnApplySpecH: document.getElementById('btnApplySpecH')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 3600);
+      }
+
+      // =========================================================================
+      // 6. CANVAS DPI & SIZING
+      // =========================================================================
+      function fitCanvasToBox(canvas, forceSquare = false) {
+        const parent = canvas.parentElement;
+        if (!parent) return null;
+        const rect = parent.getBoundingClientRect();
+        let cssW = rect.width;
+        let cssH = rect.height;
+        if (forceSquare) {
+          const side = Math.max(220, Math.floor(Math.min(cssW, cssH)));
+          cssW = side;
+          cssH = side;
+          canvas.style.width = side + 'px';
+          canvas.style.height = side + 'px';
+        } else {
+          cssW = Math.max(100, Math.floor(cssW));
+          cssH = Math.max(90, Math.floor(cssH));
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const pxW = Math.round(cssW * dpr);
+        const pxH = Math.round(cssH * dpr);
+        if (canvas.width !== pxW || canvas.height !== pxH) {
+          canvas.width = pxW;
+          canvas.height = pxH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w: cssW, h: cssH };
+      }
+
+      // =========================================================================
+      // 7. CANVAS 1: PRANCHA DO GNÔMON (40 x 40 cm TOP VIEW)
+      // =========================================================================
+      function drawBoardCanvas(solar, day) {
+        const info = fitCanvasToBox(els.boardCanvas, true);
+        if (!info) return;
+        const { ctx, w, h } = info;
+        const cx = w / 2;
+        const cy = h / 2;
+        const scale = (Math.min(w, h) / 2) / VIEW_HALF_CM; // px per cm
+        const toPx = (xCm, yCm) => [cx + xCm * scale, cy - yCm * scale];
+        const boardPx = BOARD_HALF_CM * scale;
+        const drawHaloText = (text, x, y, halo = 'rgba(250, 248, 243, 0.92)') => {
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = halo;
+          ctx.strokeText(text, x, y);
+          ctx.fillText(text, x, y);
+          ctx.restore();
+        };
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Outer margin background
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(0, 0, w, h);
+
+        // Physical 40x40 cm board background
+        ctx.save();
+        ctx.fillStyle = '#FAF8F3';
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+        ctx.strokeRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+
+        // Clip interior of board for grid, locus curve, circles, shadow
+        ctx.beginPath();
+        ctx.rect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+        ctx.clip();
+
+        // 2 cm subtle grid
+        if (state.showGrid) {
+          for (let cm = -18; cm <= 18; cm += 2) {
+            const isMajor = cm % 10 === 0;
+            ctx.strokeStyle = isMajor ? 'rgba(148, 163, 184, 0.42)' : 'rgba(203, 213, 225, 0.52)';
+            ctx.lineWidth = isMajor ? 1 : 0.7;
+            const [vx] = toPx(cm, 0);
+            const [, hy] = toPx(0, cm);
+            ctx.beginPath();
+            ctx.moveTo(vx, cy - boardPx);
+            ctx.lineTo(vx, cy + boardPx);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx - boardPx, hy);
+            ctx.lineTo(cx + boardPx, hy);
+            ctx.stroke();
+          }
+        }
+
+        // Ruler scale along bottom & left edges of board
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 9.5px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        for (let cm = -15; cm <= 15; cm += 5) {
+          if (cm === 0) continue;
+          const [tx] = toPx(cm, 0);
+          ctx.fillText(`${cm}`, tx, cy + boardPx - 3);
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        for (let cm = -15; cm <= 15; cm += 5) {
+          if (cm === 0) continue;
+          const [, ty] = toPx(0, cm);
+          ctx.fillText(`${cm}`, cx - boardPx + 4, ty);
+        }
+
+        // Concentric circles for Indian Method (12, 15, 18 cm)
+        if (state.indianActive && state.indianStep >= 1) {
+          const radii = [12, 15, 18];
+          radii.forEach(R => {
+            const isSelected = R === state.indianRadiusCm;
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * scale, 0, Math.PI * 2);
+            if (isSelected) {
+              ctx.strokeStyle = '#EA580C';
+              ctx.lineWidth = 1.9;
+              ctx.setLineDash([6, 4]);
+            } else {
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+              ctx.lineWidth = 1.0;
+              ctx.setLineDash([3, 4]);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            if (isSelected) {
+              const [lx, ly] = toPx(R * 0.707, -R * 0.707);
+              ctx.fillStyle = '#C2410C';
+              ctx.font = '700 10px system-ui, sans-serif';
+              ctx.textAlign = 'left';
+              ctx.fillText(`R = ${R} cm`, lx + 4, ly + 10);
+            }
+          });
+        }
+
+        // Daily Shadow Locus Curve
+        if (day.shadowCurve.length > 1) {
+          // Full theoretical day curve (dashed light slate)
+          ctx.beginPath();
+          day.shadowCurve.forEach((pt, idx) => {
+            const [px, py] = toPx(pt.xCm, pt.yCm);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Elapsed trajectory up to current civilMinutes (solid amber)
+          const elapsed = day.shadowCurve.filter(pt => pt.civilMinutes <= state.civilMinutes + 0.5);
+          if (elapsed.length > 1) {
+            ctx.beginPath();
+            elapsed.forEach((pt, idx) => {
+              const [px, py] = toPx(pt.xCm, pt.yCm);
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+          }
+
+          // Integer civil hour dots along the curve inside the board
+          const { year, month, day: dDay } = parseDateStr(state.dateStr);
+          ctx.font = '600 9.5px monospace';
+          for (let hr = 7; hr <= 17; hr++) {
+            const hPt = computeSolarState(year, month, dDay, hr * 60, state.lat, state.lon, state.tz, state.gnomonHeightCm);
+            if (hPt.aboveHorizon && Math.abs(hPt.xCm) <= 18.8 && Math.abs(hPt.yCm) <= 18.8) {
+              const [hx, hy] = toPx(hPt.xCm, hPt.yCm);
+              ctx.beginPath();
+              ctx.arc(hx, hy, 2.3, 0, Math.PI * 2);
+              ctx.fillStyle = hr * 60 <= state.civilMinutes ? '#B45309' : '#64748B';
+              ctx.fill();
+              ctx.fillStyle = '#475569';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              ctx.fillText(`${hr}h`, hx, hy - 4);
+            }
+          }
+        }
+
+        // SUNDIAL ERROR MODE: Geographic 6h-18h dial vs Magnetic rotated dial
+        if (state.showSundialError) {
+          const declRad = getDeclMag() * DEG;
+          // True Geographic noon direction (south or north based on shadow)
+          const noonDirY = day.noonState.yCm <= 0 ? -1 : 1; // standard southern-facing shadow in prudente is -1 (South)
+          const dialR = 16.5 * scale;
+
+          // Emerald Geographic Reference Meridian & Noon ray
+          ctx.save();
+          ctx.strokeStyle = 'rgba(5, 150, 105, 0.75)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - boardPx + 6);
+          ctx.lineTo(cx, cy + boardPx - 6);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Crimson Rotated Magnetic Dial (rotated by delta_mag clockwise)
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(declRad); // negative decl rotates CCW -> West of North
+
+          // Shaded error sector between Geographic Meridian and Magnetic Meridian
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, dialR * 0.72, -Math.PI / 2, -Math.PI / 2 - declRad, declRad > 0);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fill();
+
+          // Error sector on shadow side
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, dialR * 0.72, Math.PI / 2, Math.PI / 2 - declRad, declRad > 0);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fill();
+
+          // Hour ticks on erroneous compass-aligned dial (6h to 18h)
+          ctx.strokeStyle = 'rgba(220, 38, 38, 0.65)';
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 9.5px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let hOffset = -5; hOffset <= 5; hOffset++) {
+            const hrAngle = (hOffset * 15) * DEG;
+            // Shadow points roughly toward noonDirY; hour marks fan along shadow side
+            const baseAng = noonDirY < 0 ? Math.PI / 2 : -Math.PI / 2;
+            const ang = baseAng - (noonDirY < 0 ? hrAngle : -hrAngle);
+            const r1 = dialR * 0.86;
+            const r2 = dialR * 0.96;
+            ctx.lineWidth = hOffset === 0 ? 2 : 1;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+            ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+            ctx.stroke();
+            if (hOffset === 0 || Math.abs(hOffset) === 3) {
+              ctx.fillText(`${12 + hOffset}h*`, Math.cos(ang) * (dialR + 10), Math.sin(ang) * (dialR + 10));
+            }
+          }
+          ctx.restore();
+          ctx.restore();
+        }
+
+        // INDIAN METHOD GEOMETRIC CONSTRUCTIONS
+        if (state.indianActive && day.canIntersect) {
+          const step = state.indianStep;
+          const showP1 = step >= 2 || (step >= 1 && state.civilMinutes >= day.t1);
+          const showSmin = step >= 3 || (step >= 1 && state.civilMinutes >= day.noonMin);
+          const showP2 = step >= 4 || (step >= 1 && state.civilMinutes >= day.t2);
+
+          // Step 5: Chord P1-P2, Midpoint M, Right angle square, True Meridian Line
+          if (step >= 5 && day.P1 && day.P2 && day.M && day.bisectorDir) {
+            const [p1x, p1y] = toPx(day.P1.xCm, day.P1.yCm);
+            const [p2x, p2y] = toPx(day.P2.xCm, day.P2.yCm);
+            const [mx, my] = toPx(day.M.xCm, day.M.yCm);
+
+            // Chord P1 - P2 (East-West line)
+            ctx.beginPath();
+            ctx.moveTo(p1x, p1y);
+            ctx.lineTo(p2x, p2y);
+            ctx.strokeStyle = '#EA580C';
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+
+            // Perpendicular Bisector = True Meridian (Geographic N-S)
+            const { nx, ny } = day.bisectorDir;
+            const span = 22;
+            const [bx1, by1] = toPx(day.M.xCm - nx * span, day.M.yCm - ny * span);
+            const [bx2, by2] = toPx(day.M.xCm + nx * span, day.M.yCm + ny * span);
+            ctx.beginPath();
+            ctx.moveTo(bx1, by1);
+            ctx.lineTo(bx2, by2);
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2.8;
+            ctx.stroke();
+
+            // 90° square symbol at M
+            const ux = (p2x - p1x) / Math.hypot(p2x - p1x, p2y - p1y);
+            const uy = (p2y - p1y) / Math.hypot(p2x - p1x, p2y - p1y);
+            const vx = -uy;
+            const vy = ux;
+            const sq = 9;
+            ctx.beginPath();
+            ctx.moveTo(mx + ux * sq, my + uy * sq);
+            ctx.lineTo(mx + ux * sq + vx * sq, my + uy * sq + vy * sq);
+            ctx.lineTo(mx + vx * sq, my + vy * sq);
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            // Midpoint M dot & label
+            ctx.beginPath();
+            ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#059669';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#065F46';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            drawHaloText('M (Ponto Médio)', mx - 7, my - 4);
+
+            // Label Linha Meridiana (fits comfortably inside upper-right quadrant)
+            ctx.save();
+            ctx.fillStyle = '#059669';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy - boardPx + 6);
+            ctx.restore();
+          }
+
+          // Point S_min
+          if (showSmin && day.noonState.aboveHorizon) {
+            const [sx, sy] = toPx(day.noonState.xCm, day.noonState.yCm);
+            ctx.beginPath();
+            ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#059669';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = '#065F46';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            drawHaloText(`S_mín (${fmtNum(day.noonState.shadowLengthCm, 1)} cm)`, sx + 7, sy + 5);
+          }
+
+          // Point P1 (Morning)
+          if (showP1 && day.P1) {
+            const [p1x, p1y] = toPx(day.P1.xCm, day.P1.yCm);
+            ctx.beginPath();
+            ctx.arc(p1x, p1y, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#EA580C';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.fillStyle = '#9A3412';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            const nearLeft = p1x < cx - boardPx + 72;
+            ctx.textAlign = nearLeft ? 'left' : 'right';
+            ctx.textBaseline = 'bottom';
+            drawHaloText(`P₁ (${fmtMinToHM(day.t1)})`, nearLeft ? p1x + 7 : p1x - 7, p1y - 6);
+          }
+
+          // Point P2 (Afternoon)
+          if (showP2 && day.P2) {
+            const [p2x, p2y] = toPx(day.P2.xCm, day.P2.yCm);
+            ctx.beginPath();
+            ctx.arc(p2x, p2y, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#EA580C';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.fillStyle = '#9A3412';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            const nearRight = p2x > cx + boardPx - 72;
+            ctx.textAlign = nearRight ? 'right' : 'left';
+            ctx.textBaseline = 'bottom';
+            drawHaloText(`P₂ (${fmtMinToHM(day.t2)})`, nearRight ? p2x - 7 : p2x + 7, p2y - 6);
+          }
+        }
+
+        // LIVE GNOMON SHADOW + REALISTIC PENUMBRA (0.53°)
+        if (solar.aboveHorizon) {
+          const azRad = solar.shadowAzDeg * DEG;
+          const dirX = Math.sin(azRad);
+          const dirY = Math.cos(azRad);
+          const rawS = solar.shadowLengthCm;
+          const clippedS = Math.min(rawS, 28);
+          const [tipX, tipY] = toPx(dirX * clippedS, dirY * clippedS);
+
+          if (state.showPenumbra && rawS > 0.05) {
+            const pOuter = Math.min(solar.penumbraLengthCm, 28.5);
+            const hwPx = Math.max(2.2, solar.penumbraHalfWidthCm * scale);
+            const perpX = -Math.cos(azRad);
+            const perpY = Math.sin(azRad);
+            const [uX, uY] = toPx(dirX * Math.min(solar.umbraLengthCm, 28), dirY * Math.min(solar.umbraLengthCm, 28));
+            const [pX, pY] = toPx(dirX * pOuter, dirY * pOuter);
+
+            // Soft penumbra wedge around shadow tip
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(pX + perpX * hwPx, pY - perpY * hwPx);
+            ctx.lineTo(pX - perpX * hwPx, pY + perpY * hwPx);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.16)';
+            ctx.fill();
+
+            // Umbra core
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(uX, uY);
+            ctx.strokeStyle = '#0F172A';
+            ctx.lineWidth = 4.2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(tipX, tipY);
+            ctx.strokeStyle = '#1E293B';
+            ctx.lineWidth = 4.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
+          // Shadow tip marker (only if within board)
+          if (Math.abs(solar.xCm) <= BOARD_HALF_CM && Math.abs(solar.yCm) <= BOARD_HALF_CM) {
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#0F172A';
+            ctx.fill();
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          } else {
+            // Arrow badge showing shadow extends outside 40x40 board
+            const edgeS = 18.2;
+            const [ex, ey] = toPx(dirX * edgeS, dirY * edgeS);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.font = '700 10px monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`S = ${fmtNum(rawS, 1)} cm ↗`, clamp(ex, cx - boardPx + 46, cx + boardPx - 46), clamp(ey, cy - boardPx + 14, cy + boardPx - 14));
+          }
+        } else {
+          // Night / Twilight overlay
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+          ctx.fillRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '700 13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Sol abaixo do horizonte (sem sombra)', cx, cy - 36);
+        }
+
+        // MAGNETIC COMPASS OVERLAY
+        if (state.showCompass) {
+          const declDeg = getDeclMag();
+          const declRad = declDeg * DEG;
+          const compR = 11.8 * scale;
+
+          // Translucent compass dial
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, compR, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fill();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Degree ticks around bezel
+          for (let a = 0; a < 360; a += 10) {
+            const rad = (a - 90) * DEG;
+            const inner = a % 30 === 0 ? compR - 8 : compR - 4;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
+            ctx.lineTo(cx + Math.cos(rad) * compR, cy + Math.sin(rad) * compR);
+            ctx.strokeStyle = a % 90 === 0 ? '#0F172A' : '#94A3B8';
+            ctx.lineWidth = a % 30 === 0 ? 1.4 : 0.8;
+            ctx.stroke();
+          }
+
+          // Fixed Geographic North Reference Line (emerald)
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + compR * 0.92);
+          ctx.lineTo(cx, cy - compR * 0.95);
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.0;
+          ctx.setLineDash([5, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#065F46';
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText('N_geo (0°)', cx, cy - compR - 4);
+
+          // Highlighted angular wedge between N_geo and N_mag
+          const northAng = -Math.PI / 2;
+          const magNorthAng = -Math.PI / 2 + declRad;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, compR * 0.78, northAng, magNorthAng, declDeg < 0);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, compR * 0.78, northAng, magNorthAng, declDeg < 0);
+          ctx.stroke();
+
+          // Magnetic Needle rotated by declRad
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(declRad);
+
+          const needleLen = compR * 0.84;
+          const halfW = 7;
+
+          // North half (Crimson Red)
+          ctx.beginPath();
+          ctx.moveTo(0, -needleLen);
+          ctx.lineTo(halfW, 0);
+          ctx.lineTo(-halfW, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#DC2626';
+          ctx.fill();
+          ctx.strokeStyle = '#7F1D1D';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // South half (Cobalt Blue)
+          ctx.beginPath();
+          ctx.moveTo(0, needleLen);
+          ctx.lineTo(halfW, 0);
+          ctx.lineTo(-halfW, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#2563EB';
+          ctx.fill();
+          ctx.strokeStyle = '#1E3A8A';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Label N_mag at tip
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText('N_mag', 0, -needleLen - 5);
+          ctx.restore();
+
+          // Declination value callout pill
+          const sideLabel = declDeg < 0 ? `${fmtNum(Math.abs(declDeg), 1)}° Oeste` : (declDeg > 0 ? `${fmtNum(declDeg, 1)}° Leste` : '0,0°');
+          const pillTxt = `δ_mag = ${fmtSigned(declDeg, 1)}° (${sideLabel})`;
+          ctx.fillStyle = 'rgba(254, 226, 226, 0.94)';
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 1;
+          const tw = ctx.measureText(pillTxt).width + 14;
+          ctx.beginPath();
+          ctx.roundRect(cx - tw / 2, cy + compR + 6, tw, 20, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pillTxt, cx, cy + compR + 16);
+
+          ctx.restore();
+        }
+
+        // Gnomon Center Base Pin (always visible on top)
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#B45309';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#0F172A';
+        ctx.fill();
+
+        // Sundial Error overlay callout inside top-left of board
+        if (state.showSundialError) {
+          const declAbs = Math.abs(getDeclMag());
+          const minErr = Math.round(declAbs * 4);
+          const line1 = `Relógio de Sol c/ bússola: desvio ${fmtNum(declAbs, 1)}°`;
+          const line2 = `Erro sistemático ≈ ${fmtMinToDur(minErr)} (${fmtNum(declAbs, 1)}° ÷ 15°/h)`;
+          const line3 = 'Método do Gnômon elimina esse erro!';
+          ctx.font = '700 10px system-ui, sans-serif';
+          const maxLineW = Math.max(
+            ctx.measureText(line1).width,
+            ctx.measureText(line2).width,
+            ctx.measureText(line3).width
+          );
+          const boxW = Math.min(boardPx * 1.9, maxLineW + 16);
+          const bx = cx - boardPx + 6;
+          const by = cy - boardPx + 6;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, boxW, 50, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.fillText(line1, bx + 8, by + 6);
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '600 10px system-ui, sans-serif';
+          ctx.fillText(line2, bx + 8, by + 20);
+          ctx.fillStyle = '#065F46';
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.fillText(line3, bx + 8, by + 34);
+        }
+
+        ctx.restore(); // end board clip
+
+        // OUTER RIM: CARDINAL MARKERS (prominent when Meridian Step 5 revealed)
+        const meridianKnown = state.indianActive && state.indianStep >= 5 && day.canIntersect;
+        const cardinals = [
+          { txt: meridianKnown ? 'N (Geográfico)' : 'N', x: cx, y: cy - boardPx - 12, active: meridianKnown },
+          { txt: meridianKnown ? 'S (Geográfico)' : 'S', x: cx, y: cy + boardPx + 13, active: meridianKnown },
+          { txt: 'L (E)', x: cx + boardPx + 15, y: cy, active: meridianKnown },
+          { txt: 'O (W)', x: cx - boardPx - 16, y: cy, active: meridianKnown }
+        ];
+        cardinals.forEach(c => {
+          ctx.font = c.active ? '800 12px system-ui, sans-serif' : '700 11px system-ui, sans-serif';
+          ctx.fillStyle = c.active ? '#059669' : '#64748B';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.txt, c.x, c.y);
+        });
+
+        // OUTER RIM: SUNLIGHT DIRECTION INDICATOR
+        if (solar.aboveHorizon) {
+          const sunRad = solar.azDeg * DEG;
+          const rimDist = boardPx + 14;
+          const sx = cx + Math.sin(sunRad) * rimDist;
+          const sy = cy - Math.cos(sunRad) * rimDist;
+
+          // Incoming light arrow pointing toward board
+          const inX = cx + Math.sin(sunRad) * (boardPx + 4);
+          const inY = cy - Math.cos(sunRad) * (boardPx + 4);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(inX, inY);
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Sun disc
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#F59E0B';
+          ctx.fill();
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Subtle rays
+          for (let i = 0; i < 8; i++) {
+            const rAng = i * Math.PI / 4;
+            ctx.beginPath();
+            ctx.moveTo(sx + Math.cos(rAng) * 9.5, sy + Math.sin(rAng) * 9.5);
+            ctx.lineTo(sx + Math.cos(rAng) * 12, sy + Math.sin(rAng) * 12);
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // =========================================================================
+      // 8. CANVAS 2: VISÃO LATERAL TRIGONOMÉTRICA
+      // =========================================================================
+      function drawSideCanvas(solar) {
+        const info = fitCanvasToBox(els.sideCanvas, false);
+        if (!info) return;
+        const { ctx, w, h } = info;
+        ctx.clearRect(0, 0, w, h);
+
+        const groundY = h - 22;
+        const baseX = 52;
+        const maxDrawH = h - 42;
+        const maxDrawS = Math.max(80, w - baseX - 68);
+
+        // Ground line
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(0, groundY, w, h - groundY);
+        ctx.beginPath();
+        ctx.moveTo(14, groundY);
+        ctx.lineTo(w - 14, groundY);
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const H = state.gnomonHeightCm;
+        const S = solar.aboveHorizon && isFinite(solar.shadowLengthCm) ? solar.shadowLengthCm : 0;
+
+        // Choose common scale in px/cm so triangle fits both horizontally and vertically
+        const sScaleRef = Math.min(S, 38);
+        const pxPerCm = Math.min(maxDrawH / 30, maxDrawS / Math.max(sScaleRef, 22));
+        const hPx = H * pxPerCm;
+        const sPx = solar.aboveHorizon ? Math.min(S * pxPerCm, maxDrawS) : 0;
+
+        // Gnomon vertical pole
+        ctx.beginPath();
+        ctx.moveTo(baseX, groundY);
+        ctx.lineTo(baseX, groundY - hPx);
+        ctx.strokeStyle = '#B45309';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // 90° square marker at base
+        const sq = 9;
+        ctx.beginPath();
+        ctx.moveTo(baseX + sq, groundY);
+        ctx.lineTo(baseX + sq, groundY - sq);
+        ctx.lineTo(baseX, groundY - sq);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Label H
+        ctx.fillStyle = '#92400E';
+        ctx.font = '700 11px monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`H=${fmtNum(H, 1)}`, baseX - 6, groundY - hPx / 2);
+
+        if (solar.aboveHorizon) {
+          const tipX = baseX + sPx;
+
+          // Shadow segment on ground
+          ctx.beginPath();
+          ctx.moveTo(baseX, groundY);
+          ctx.lineTo(tipX, groundY);
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 4.5;
+          ctx.stroke();
+
+          // Optional penumbra spread marker at shadow tip
+          if (state.showPenumbra && S > 0.2 && S <= 38) {
+            const pPx = Math.min(solar.penumbraBlurCm * pxPerCm, 18);
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.25)';
+            ctx.fillRect(Math.max(baseX, tipX - pPx / 2), groundY - 3, Math.max(3, pPx), 6);
+          }
+
+          // Solar ray forming right triangle
+          ctx.beginPath();
+          ctx.moveTo(baseX, groundY - hPx);
+          ctx.lineTo(tipX, groundY);
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Angle arc h (α) at shadow tip + non-overlapping label
+          if (sPx > 14) {
+            const arcR = Math.min(24, sPx * 0.42);
+            const slopeAng = Math.atan2(hPx, sPx);
+            ctx.beginPath();
+            ctx.arc(tipX, groundY, arcR, Math.PI, Math.PI + slopeAng, false);
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            const hText = `h = ${fmtNum(solar.altDeg, 1)}°`;
+            ctx.save();
+            ctx.font = '700 11px system-ui, sans-serif';
+            ctx.textBaseline = 'bottom';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#FCFDFE';
+            ctx.fillStyle = '#B45309';
+            if (sPx >= 82 && slopeAng >= 34 * DEG) {
+              ctx.textAlign = 'right';
+              ctx.strokeText(hText, tipX - arcR - 5, groundY - 4);
+              ctx.fillText(hText, tipX - arcR - 5, groundY - 4);
+            } else {
+              ctx.textAlign = 'left';
+              ctx.strokeText(hText, tipX + 7, groundY - 4);
+              ctx.fillText(hText, tipX + 7, groundY - 4);
+            }
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#B45309';
+            ctx.font = '700 11px system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(`Sol quase no Zênite (h = ${fmtNum(solar.altDeg, 1)}°)`, baseX + 12, groundY - hPx + 12);
+          }
+
+          // Sun indicator at upper left
+          ctx.beginPath();
+          ctx.arc(baseX - 24, Math.max(16, groundY - hPx - 14), 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#F59E0B';
+          ctx.fill();
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+
+          // Label S
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 11px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          const sLabelX = Math.max(baseX + 26, (baseX + tipX) / 2);
+          ctx.fillText(S > 38 ? `S = ${fmtNum(S, 1)} cm (fora da escala)` : `S = ${fmtNum(S, 2)} cm`, sLabelX, groundY + 5);
+        } else {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Noite / Crepúsculo — Sol abaixo do horizonte', w / 2 + 12, h / 2 - 8);
+        }
+      }
+
+      // =========================================================================
+      // 9. CANVAS 3: MINI-GLOBO POLOS GEOGRÁFICOS VS POLOS MAGNÉTICOS
+      // =========================================================================
+      function drawGlobeCanvas() {
+        const info = fitCanvasToBox(els.globeCanvas, false);
+        if (!info) return;
+        const { ctx, w, h } = info;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const R = Math.min(w, h) * 0.295;
+
+        // Magnetic field lines (dipole curves)
+        ctx.save();
+        ctx.translate(cx, cy);
+        const yearShift = (state.magYear - 2026) * 0.08;
+        const tilt = (-12 - yearShift) * DEG; // dipole axis tilted and drifting with secular variation
+        ctx.save();
+        ctx.rotate(tilt);
+
+        [-1, 1].forEach(side => {
+          [1.38, 1.72].forEach(k => {
+            ctx.beginPath();
+            ctx.moveTo(0, -R * 0.85);
+            ctx.bezierCurveTo(side * R * k, -R * 0.75, side * R * k, R * 0.75, 0, R * 0.85);
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.34)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          });
+        });
+        ctx.restore();
+
+        // Earth sphere
+        const grad = ctx.createRadialGradient(-R * 0.3, -R * 0.3, R * 0.15, 0, 0, R);
+        grad.addColorStop(0, '#E0F2FE');
+        grad.addColorStop(0.7, '#BAE6FD');
+        grad.addColorStop(1, '#7DD3FC');
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Stylized South America silhouette hint
+        ctx.beginPath();
+        ctx.ellipse(-R * 0.22, R * 0.18, R * 0.24, R * 0.38, 0.25, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.48)';
+        ctx.fill();
+
+        // Equator line
+        ctx.beginPath();
+        ctx.ellipse(0, 0, R, R * 0.24, 0, 0, Math.PI);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 2]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Geographic Rotation Axis (vertical emerald dashed)
+        ctx.beginPath();
+        ctx.moveTo(0, -R - 9);
+        ctx.lineTo(0, R + 9);
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#065F46';
+        ctx.font = '700 9.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('N_geo', 0, -R - 10);
+        ctx.textBaseline = 'top';
+        ctx.fillText('S_geo', 0, R + 10);
+
+        // Internal Bar Magnet (Dipole tilted)
+        ctx.save();
+        ctx.rotate(tilt);
+        const magH = R * 0.68;
+        const magW = 5.5;
+        // Upper half = Magnetic SOUTH pole (blue) near Geographic North!
+        ctx.fillStyle = '#2563EB';
+        ctx.fillRect(-magW, -magH, magW * 2, magH);
+        // Lower half = Magnetic NORTH pole (red) near Geographic South!
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(-magW, 0, magW * 2, magH);
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(-magW, -magH, magW * 2, magH * 2);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 9px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('S', 0, -magH * 0.55);
+        ctx.fillText('N', 0, magH * 0.55);
+        ctx.restore();
+
+        // Outer Magnetic Pole Labels
+        ctx.fillStyle = '#1E40AF';
+        ctx.font = '700 9px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('S_mag', 10, -R - 5);
+        ctx.fillStyle = '#991B1B';
+        ctx.textAlign = 'right';
+        ctx.fillText('N_mag', -10, R + 10);
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 10. UI RENDERING & STATE SYNCHRONIZATION
+      // =========================================================================
+      function renderCityPills() {
+        els.cityPills.innerHTML = '';
+        CITIES.forEach(city => {
+          const btn = document.createElement('button');
+          btn.className = 'city-btn' + (state.cityId === city.id ? ' active' : '');
+          btn.textContent = city.short;
+          btn.title = `${city.name} (φ=${fmtNum(city.lat, 2)}°, λ=${fmtNum(city.lon, 2)}°, δ_mag=${fmtNum(city.decl2026, 1)}°)`;
+          btn.addEventListener('click', () => selectCity(city.id));
+          els.cityPills.appendChild(btn);
+        });
+      }
+
+      function updateTimelineMarkers(day) {
+        const minT = 300;
+        const maxT = 1140;
+        const pct = (m) => clamp(((m - minT) / (maxT - minT)) * 100, 2, 98);
+        let html = '';
+
+        if (day.sunriseMin >= minT && day.sunriseMin <= maxT) {
+          html += `<span class="tl-marker" style="left:${pct(day.sunriseMin)}%">☀ ${fmtMinToHM(day.sunriseMin)}</span>`;
+        }
+        if (day.noonMin >= minT && day.noonMin <= maxT) {
+          html += `<span class="tl-marker noon" style="left:${pct(day.noonMin)}%">Meio-Dia ${fmtMinToHM(day.noonMin)}</span>`;
+        }
+        if (day.sunsetMin >= minT && day.sunsetMin <= maxT) {
+          html += `<span class="tl-marker" style="left:${pct(day.sunsetMin)}%">☾ ${fmtMinToHM(day.sunsetMin)}</span>`;
+        }
+        if (state.indianActive && day.canIntersect) {
+          if (day.t1 >= minT && day.t1 <= maxT) {
+            html += `<span class="tl-marker cross" style="left:${pct(day.t1)}%;top:0;">P₁</span>`;
+          }
+          if (day.t2 >= minT && day.t2 <= maxT) {
+            html += `<span class="tl-marker cross" style="left:${pct(day.t2)}%;top:0;">P₂</span>`;
+          }
+        }
+        els.timelineMarkers.innerHTML = html;
+      }
+
+      function renderIndianUI(day) {
+        els.togIndian.classList.toggle('active-indian', state.indianActive);
+        els.indianDock.classList.toggle('hidden', !state.indianActive);
+        if (!state.indianActive) return;
+
+        document.querySelectorAll('.radius-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.radius) === state.indianRadiusCm);
+        });
+
+        document.querySelectorAll('.step-btn').forEach(b => {
+          const s = Number(b.dataset.step);
+          b.classList.toggle('current', s === state.indianStep);
+          b.classList.toggle('done', s < state.indianStep);
+        });
+
+        if (!day.canIntersect) {
+          els.indianWarn.classList.remove('hidden');
+          if (day.noonState.aboveHorizon) {
+            els.indianWarnText.textContent = `Com H = ${fmtNum(state.gnomonHeightCm, 1)} cm nesta data, S_mín (${fmtNum(day.noonState.shadowLengthCm, 1)} cm) ≥ R (${state.indianRadiusCm} cm).`;
+            els.btnAutoFitH.textContent = `Ajustar H para ${fmtNum(day.suggestedH, 1)} cm`;
+          } else {
+            els.indianWarnText.textContent = 'Sol não ultrapassa o horizonte nesta data/latitude.';
+          }
+          els.indianReadout.innerHTML = '<span>Aumente o raio R (ex.: 18 cm) ou reduza a altura H do gnômon para obter P₁ e P₂.</span>';
+          return;
+        }
+
+        els.indianWarn.classList.add('hidden');
+        const stepDescriptions = [
+          '<strong>Etapa 0:</strong> Clique em "1. Círculo" ou em "Execução Guiada".',
+          `<strong>Etapa 1:</strong> Círculo concêntrico R = ${state.indianRadiusCm} cm centrado na haste.`,
+          `<strong>Etapa 2:</strong> P₁ (Manhã) registrado em <strong>${fmtMinToHM(day.t1)}</strong> (S = ${state.indianRadiusCm},0 cm).`,
+          `<strong>Etapa 3:</strong> Trânsito solar às <strong>${fmtMinToHM(day.noonMin)}</strong> • S_mín = <strong>${fmtNum(day.noonState.shadowLengthCm, 2)} cm</strong> (α_máx = ${fmtNum(day.noonState.altDeg, 1)}°).`,
+          `<strong>Etapa 4:</strong> P₂ (Tarde) registrado em <strong>${fmtMinToHM(day.t2)}</strong> — mesmo raio R = ${state.indianRadiusCm},0 cm!`,
+          `<strong>Etapa 5:</strong> Corda P₁–P₂ (eixo L–O) + bissetriz por M → <strong>Linha Meridiana N–S</strong> (erro astronômico: ${fmtNum(day.bisectorErrDeg, 2)}°).`
+        ];
+        els.indianReadout.innerHTML = `<span>${stepDescriptions[state.indianStep]}</span>`;
+      }
+
+      function renderAll() {
+        const { year, month, day: dDay } = parseDateStr(state.dateStr);
+        const solar = computeSolarState(
+          year, month, dDay,
+          state.civilMinutes,
+          state.lat, state.lon, state.tz,
+          state.gnomonHeightCm
+        );
+        const day = ensureDayAnalysis();
+
+        // Layer toggles
+        els.togGrid.classList.toggle('active-grid', state.showGrid);
+        els.togPenumbra.classList.toggle('active-penumbra', state.showPenumbra);
+        els.togCompass.classList.toggle('active-compass', state.showCompass);
+        els.togSundial.classList.toggle('active-sundial', state.showSundialError);
+
+        els.stageBoardBadge.textContent = `Prancha 40 × 40 cm • H = ${fmtNum(state.gnomonHeightCm, 1)} cm`;
+        els.metHInline.textContent = fmtNum(state.gnomonHeightCm, 1);
+
+        // Telemetry
+        if (solar.aboveHorizon) {
+          els.metAlt.textContent = `${fmtNum(solar.altDeg, 1)}°`;
+          els.metAltSub.textContent = solar.altDeg > 88.5 ? 'Praticamente no Zênite!' : `Máx hoje: ${fmtNum(day.noonState.altDeg, 1)}°`;
+          els.metAz.textContent = `${Math.round(solar.azDeg)}° / ${Math.round(solar.shadowAzDeg)}°`;
+          els.metAzSub.textContent = `Sombra → ${compassRoseLabel(solar.shadowAzDeg)}`;
+          els.metShadow.textContent = `${fmtNum(solar.shadowLengthCm, 2)} cm`;
+          els.metPenumbra.textContent = state.showPenumbra
+            ? `ΔS_pen ≈ ${fmtNum(solar.penumbraBlurCm, 2)} cm`
+            : 'Penumbra oculta';
+        } else {
+          els.metAlt.textContent = `${fmtNum(solar.altDeg, 1)}°`;
+          els.metAltSub.textContent = 'Abaixo do horizonte';
+          els.metAz.textContent = `${Math.round(solar.azDeg)}° / —`;
+          els.metAzSub.textContent = 'Sem sombra';
+          els.metShadow.textContent = '—';
+          els.metPenumbra.textContent = 'Sem iluminação';
+        }
+
+        els.metDecl.textContent = `${fmtSigned(solar.declDeg, 2)}°`;
+        let seasonTxt = 'Transição';
+        if (Math.abs(solar.declDeg) < 1.2) seasonTxt = 'Próx. Equinócio';
+        else if (solar.declDeg < -22.5) seasonTxt = 'Solstício Verão';
+        else if (solar.declDeg > 22.5) seasonTxt = 'Solstício Inverno';
+        els.metSeason.textContent = seasonTxt;
+
+        // Side view formula bar
+        if (solar.aboveHorizon) {
+          const sText = solar.shadowLengthCm < 0.01 ? '0,00' : fmtNum(solar.shadowLengthCm, 2);
+          const ratio = solar.shadowLengthCm < 0.01 ? '∞' : fmtNum(state.gnomonHeightCm / solar.shadowLengthCm, 2);
+          els.formulaBar.innerHTML = `<span>tan(h) = H / S = ${fmtNum(state.gnomonHeightCm, 1)} / ${sText} = ${ratio}</span><strong>h = arctan(H/S) = ${fmtNum(solar.altDeg, 1)}°</strong>`;
+          els.sideDirBadge.textContent = `Sombra aponta ${Math.round(solar.shadowAzDeg)}° (${compassRoseLabel(solar.shadowAzDeg)})`;
+        } else {
+          els.formulaBar.innerHTML = '<span>tan(h) = H / S</span><strong>Sol abaixo do horizonte (h ≤ 0°)</strong>';
+          els.sideDirBadge.textContent = 'Sem projeção de sombra';
+        }
+
+        // Solar vs Civil Time card
+        const tzSign = state.tz >= 0 ? `+${state.tz}` : `${state.tz}`;
+        els.lblTz.textContent = `GMT${tzSign}`;
+        els.valCivil.textContent = fmtMinToHM(state.civilMinutes);
+        els.valSolar.textContent = fmtMinToHM(solar.tstMinutes);
+        els.valNoon.textContent = fmtMinToHM(day.noonMin);
+        els.sunRiseSetBadge.textContent = `Nascer ${fmtMinToHM(day.sunriseMin)} • Pôr ${fmtMinToHM(day.sunsetMin)}`;
+
+        const totalOffset = state.civilMinutes - solar.tstMinutes; // dtLong - EoT
+        els.timeDecomp.innerHTML = `<span>Δt_long: <strong>${fmtSigned(solar.dtLong, 1)} min</strong> • EoT: <strong>${fmtSigned(solar.EoT, 1)} min</strong> • Desvio (Civil − Solar): <strong>${fmtSigned(totalOffset, 1)} min</strong></span>`;
+
+        // Footer timeline
+        els.timeSlider.value = Math.round(state.civilMinutes);
+        els.footerClock.textContent = fmtMinToHM(state.civilMinutes);
+        updateTimelineMarkers(day);
+
+        // Controls readout
+        els.inpDate.value = state.dateStr;
+        els.inpHeight.value = state.gnomonHeightCm;
+        els.lblHeight.textContent = `${fmtNum(state.gnomonHeightCm, 1)} cm`;
+        els.inpLat.value = state.lat.toFixed(4);
+        els.inpLon.value = state.lon.toFixed(4);
+        els.inpTz.value = state.tz;
+
+        const city = getCurrentCity();
+        els.cityPhysicsNote.textContent = city
+          ? city.note
+          : `Local personalizado: φ = ${fmtNum(state.lat, 2)}°, λ = ${fmtNum(state.lon, 2)}° (fuso λ₀ = ${state.tz * 15}°).`;
+
+        // Compass & Declination readout
+        const declMag = getDeclMag();
+        const dirWord = declMag < 0 ? 'Oeste' : (declMag > 0 ? 'Leste' : 'Nula');
+        const absDecl = Math.abs(declMag);
+        const sundialErrMin = Math.round(absDecl * 4);
+        els.lblMagYear.textContent = state.magYear;
+        els.valMagDecl.textContent = `${fmtSigned(declMag, 1)}° (${fmtNum(absDecl, 1)}° ${dirWord})`;
+        els.valSundialErr.textContent = `~${fmtMinToDur(sundialErrMin)} (${fmtNum(absDecl, 1)}°)`;
+        els.inpMagYear.value = state.magYear;
+        const rate = city ? city.ratePerYear : 0;
+        els.lblMagDrift.textContent = `${state.magYear} • ${fmtSigned(rate, 2)}°/ano`;
+
+        renderIndianUI(day);
+        drawBoardCanvas(solar, day);
+        drawSideCanvas(solar);
+        drawGlobeCanvas();
+      }
+
+      // =========================================================================
+      // 11. ACTIONS & INTERACTION HANDLERS
+      // =========================================================================
+      function stopPlayback() {
+        state.playing = false;
+        els.btnPlay.innerHTML = '▶ Play';
+      }
+
+      function stopGuidedIndian() {
+        if (state.guidedTimer) {
+          clearInterval(state.guidedTimer);
+          state.guidedTimer = null;
+        }
+        els.btnGuidedIndian.textContent = '▶ Execução Guiada';
+      }
+
+      function selectCity(cityId) {
+        const city = CITIES.find(c => c.id === cityId);
+        if (!city) return;
+        state.cityId = city.id;
+        state.lat = city.lat;
+        state.lon = city.lon;
+        state.tz = city.tz;
+        state.customDecl2026 = city.decl2026;
+        renderCityPills();
+        renderAll();
+      }
+
+      function setDatePreset(preset) {
+        stopGuidedIndian();
+        document.querySelectorAll('[data-date-preset]').forEach(b => {
+          b.classList.toggle('active', b.dataset.datePreset === preset);
+        });
+
+        if (preset === 'equinox') {
+          state.dateStr = '2026-09-23';
+        } else if (preset === 'solstice_summer') {
+          state.dateStr = '2026-12-18';
+        } else if (preset === 'solstice_winter') {
+          state.dateStr = '2026-06-21';
+        } else if (preset === 'zenith') {
+          const z = findZenithDate2026(state.lat, state.lon, state.tz);
+          if (!z) {
+            showToast('Fora dos trópicos (|φ| > 23,44°), o Sol nunca atinge o Zênite (90°).');
+            document.querySelectorAll('[data-date-preset]').forEach(b => b.classList.remove('active'));
+            return;
+          }
+          state.dateStr = toDateStr(z.year, z.month, z.day);
+          state.civilMinutes = z.noonMin;
+          showToast(`Dia do Sol no Zênite (${String(z.day).padStart(2, '0')}/${String(z.month).padStart(2, '0')}): α_máx = ${fmtNum(z.altDeg, 2)}° às ${fmtMinToHM(z.noonMin)}!`);
+        }
+        renderAll();
+      }
+
+      function setIndianStep(step) {
+        stopPlayback();
+        state.indianActive = true;
+        state.indianStep = step;
+        const day = ensureDayAnalysis();
+
+        if (day.canIntersect) {
+          if (step === 1) state.civilMinutes = Math.max(360, Math.round(day.sunriseMin + 45));
+          else if (step === 2) state.civilMinutes = Math.round(day.t1);
+          else if (step === 3) state.civilMinutes = Math.round(day.noonMin);
+          else if (step === 4) state.civilMinutes = Math.round(day.t2);
+          else if (step === 5) state.civilMinutes = Math.round(day.t2 + 25);
+        }
+        renderAll();
+      }
+
+      function toggleGuidedIndian() {
+        if (state.guidedTimer) {
+          stopGuidedIndian();
+          return;
+        }
+        stopPlayback();
+        state.indianActive = true;
+        const day = ensureDayAnalysis();
+        if (!day.canIntersect) {
+          renderAll();
+          showToast('Ajuste H ou aumente o raio R para executar a construção guiada.');
+          return;
+        }
+        let step = 1;
+        setIndianStep(step);
+        els.btnGuidedIndian.textContent = '❚❚ Pausar Guia';
+        state.guidedTimer = setInterval(() => {
+          step += 1;
+          if (step > 5) {
+            stopGuidedIndian();
+            return;
+          }
+          setIndianStep(step);
+        }, 1450);
+      }
+
+      function toggleCompass(forceState) {
+        state.showCompass = typeof forceState === 'boolean' ? forceState : !state.showCompass;
+        if (!state.showCompass) state.showSundialError = false;
+        renderAll();
+      }
+
+      function toggleSundialError() {
+        state.showSundialError = !state.showSundialError;
+        if (state.showSundialError) state.showCompass = true;
+        renderAll();
+      }
+
+      function resetAll() {
+        stopPlayback();
+        stopGuidedIndian();
+        state.cityId = 'prudente';
+        state.lat = -22.1178;
+        state.lon = -51.4067;
+        state.tz = -3;
+        state.customDecl2026 = -20.8;
+        state.magYear = 2026;
+        state.dateStr = '2026-09-23';
+        state.civilMinutes = 600;
+        state.gnomonHeightCm = 20.0;
+        state.showGrid = true;
+        state.showPenumbra = true;
+        state.indianActive = false;
+        state.indianRadiusCm = 15;
+        state.indianStep = 0;
+        state.showCompass = false;
+        state.showSundialError = false;
+        document.querySelectorAll('[data-date-preset]').forEach(b => {
+          b.classList.toggle('active', b.dataset.datePreset === 'equinox');
+        });
+        renderCityPills();
+        renderAll();
+        showToast('Simulador restaurado para Presidente Prudente (23/09/2026, H = 20,0 cm).');
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
+      }
+
+      // Wire events
+      document.querySelectorAll('[data-date-preset]').forEach(btn => {
+        btn.addEventListener('click', () => setDatePreset(btn.dataset.datePreset));
+      });
+
+      els.togGrid.addEventListener('click', () => { state.showGrid = !state.showGrid; renderAll(); });
+      els.togPenumbra.addEventListener('click', () => { state.showPenumbra = !state.showPenumbra; renderAll(); });
+      els.togIndian.addEventListener('click', () => {
+        stopGuidedIndian();
+        state.indianActive = !state.indianActive;
+        if (state.indianActive && state.indianStep === 0) state.indianStep = 1;
+        renderAll();
+      });
+      els.togCompass.addEventListener('click', () => toggleCompass());
+      els.togSundial.addEventListener('click', () => toggleSundialError());
+
+      els.btnTabToggleCompass.addEventListener('click', () => toggleCompass());
+      els.btnTabToggleSundial.addEventListener('click', () => toggleSundialError());
+
+      document.querySelectorAll('.radius-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopGuidedIndian();
+          state.indianRadiusCm = Number(btn.dataset.radius);
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopGuidedIndian();
+          setIndianStep(Number(btn.dataset.step));
+        });
+      });
+
+      els.btnGuidedIndian.addEventListener('click', toggleGuidedIndian);
+
+      els.btnAutoFitH.addEventListener('click', () => {
+        const day = ensureDayAnalysis();
+        if (day.suggestedH) {
+          state.gnomonHeightCm = day.suggestedH;
+          renderAll();
+          setIndianStep(1);
+          showToast(`Altura ajustada para H = ${fmtNum(day.suggestedH, 1)} cm para cruzar R = ${state.indianRadiusCm} cm.`);
+        }
+      });
+
+      // Tabs
+      function switchTab(tab) {
+        state.activeTab = tab;
+        const isLocal = tab === 'local';
+        els.tabBtnLocal.classList.toggle('active', isLocal);
+        els.tabBtnCompass.classList.toggle('active', !isLocal);
+        els.tabBtnLocal.setAttribute('aria-selected', isLocal);
+        els.tabBtnCompass.setAttribute('aria-selected', !isLocal);
+        els.tabLocal.classList.toggle('hidden', !isLocal);
+        els.tabCompass.classList.toggle('hidden', isLocal);
+        if (!isLocal) drawGlobeCanvas();
+      }
+      els.tabBtnLocal.addEventListener('click', () => switchTab('local'));
+      els.tabBtnCompass.addEventListener('click', () => switchTab('compass'));
+
+      // Custom coordinates
+      els.btnToggleCustomCoords.addEventListener('click', () => {
+        els.customCoordsBox.classList.toggle('hidden');
+      });
+
+      function onCustomCoordEdit() {
+        const lat = parseFloat(els.inpLat.value);
+        const lon = parseFloat(els.inpLon.value);
+        const tz = parseInt(els.inpTz.value, 10);
+        if (isFinite(lat)) state.lat = clamp(lat, -89, 89);
+        if (isFinite(lon)) state.lon = clamp(lon, -180, 180);
+        if (isFinite(tz)) state.tz = clamp(tz, -12, 14);
+        state.cityId = null;
+        renderCityPills();
+        renderAll();
+      }
+      els.inpLat.addEventListener('change', onCustomCoordEdit);
+      els.inpLon.addEventListener('change', onCustomCoordEdit);
+      els.inpTz.addEventListener('change', onCustomCoordEdit);
+
+      els.inpDate.addEventListener('change', () => {
+        if (!els.inpDate.value) return;
+        state.dateStr = els.inpDate.value;
+        document.querySelectorAll('[data-date-preset]').forEach(b => b.classList.remove('active'));
+        renderAll();
+      });
+
+      els.inpHeight.addEventListener('input', () => {
+        state.gnomonHeightCm = parseFloat(els.inpHeight.value);
+        renderAll();
+      });
+
+      els.inpMagYear.addEventListener('input', () => {
+        state.magYear = parseInt(els.inpMagYear.value, 10);
+        if (!state.showCompass) state.showCompass = true;
+        renderAll();
+      });
+
+      // Timeline & playback
+      els.timeSlider.addEventListener('input', () => {
+        stopPlayback();
+        stopGuidedIndian();
+        state.civilMinutes = parseInt(els.timeSlider.value, 10);
+        renderAll();
+      });
+
+      els.btnMinus1.addEventListener('click', () => {
+        stopPlayback();
+        state.civilMinutes = clamp(state.civilMinutes - 1, 300, 1140);
+        renderAll();
+      });
+
+      els.btnPlus1.addEventListener('click', () => {
+        stopPlayback();
+        state.civilMinutes = clamp(state.civilMinutes + 1, 300, 1140);
+        renderAll();
+      });
+
+      els.btnNoon.addEventListener('click', () => {
+        stopPlayback();
+        const day = ensureDayAnalysis();
+        state.civilMinutes = clamp(Math.round(day.noonMin), 300, 1140);
+        renderAll();
+      });
+
+      els.btnPlay.addEventListener('click', () => {
+        stopGuidedIndian();
+        state.playing = !state.playing;
+        els.btnPlay.innerHTML = state.playing ? '❚❚ Pause' : '▶ Play';
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speed = Number(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Modals & header actions
+      els.btnFablab.addEventListener('click', () => {
+        els.specHeight.value = state.gnomonHeightCm;
+        openModal('modalFablab');
+      });
+      els.btnShortcuts.addEventListener('click', () => openModal('modalShortcuts'));
+      els.btnReset.addEventListener('click', resetAll);
+      els.btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      els.btnApplySpecH.addEventListener('click', () => {
+        const val = clamp(parseFloat(els.specHeight.value) || 20, 10, 30);
+        state.gnomonHeightCm = Math.round(val * 2) / 2;
+        closeAllModals();
+        renderAll();
+        showToast(`Altura do gnômon atualizada para H = ${fmtNum(state.gnomonHeightCm, 1)} cm.`);
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeAllModals();
+        });
+      });
+
+      // Keyboard shortcuts (presenter)
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.key === 'Escape') {
+          closeAllModals();
+          return;
+        }
+        if (e.code === 'Space') {
+          e.preventDefault();
+          els.btnPlay.click();
+        } else if (e.key === 'm' || e.key === 'M') {
+          stopGuidedIndian();
+          if (!state.indianActive) {
+            setIndianStep(1);
+          } else {
+            const nextStep = state.indianStep >= 5 ? 1 : state.indianStep + 1;
+            setIndianStep(nextStep);
+          }
+        } else if (e.key === 'b' || e.key === 'B') {
+          toggleCompass();
+        } else if (e.key === '1') {
+          setDatePreset('equinox');
+        } else if (e.key === '2') {
+          setDatePreset('solstice_summer');
+        } else if (e.key === '3') {
+          setDatePreset('solstice_winter');
+        } else if (e.key === '4') {
+          setDatePreset('zenith');
+        } else if (e.key === 'r' || e.key === 'R') {
+          resetAll();
+        } else if (e.key === 'f' || e.key === 'F') {
+          els.btnFullscreen.click();
+        } else if (e.key === '?') {
+          openModal('modalShortcuts');
+        }
+      });
+
+      // Animation loop (1x ~ 18 min/s, 3x ~ 54 min/s, 6x ~ 108 min/s)
+      let lastTs = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.08, (now - lastTs) / 1000);
+        lastTs = now;
+        if (state.playing) {
+          state.civilMinutes += dt * 18 * state.speed;
+          if (state.civilMinutes > 1140) state.civilMinutes = 300;
+          renderAll();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Responsive canvas observer
+      const ro = new ResizeObserver(() => renderAll());
+      ro.observe(els.boardCanvas.parentElement);
+      ro.observe(els.sideCanvas.parentElement);
+      ro.observe(els.globeCanvas.parentElement);
+      window.addEventListener('resize', renderAll);
+
+      // Expose physics engine for automated testing/console validation
+      window.GnomonPhysics = {
+        computeSolarState,
+        computeDayAnalysis,
+        computeMagneticDeclination,
+        findZenithDate2026,
+        CITIES
+      };
+
+      // Boot
+      renderCityPills();
+      renderAll();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
