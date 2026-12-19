@@ -228,6 +228,10 @@ GOUVEIA, A. N.; VIEIRA, M. K. D. Simulador Interativo de Gnômon, Linha Meridian
 
 ```text
 simulador-gnomon/
+├── assets/
+│   ├── aparato_completo.jpeg   # Foto do aparato completo do Kit 3D (peças + disco pinhole)
+│   ├── base_com_bussola.jpeg   # Foto da base giratória com bússola no berço-guia
+│   └── gnomon_basico.jpeg      # Foto do gnômon 3D montado
 ├── index.html              # Simulador v2.0 completo (2D + Domo 3D, 5 Desafios POE, Temas Escuro/Claro, 100% offline)
 ├── kit_gnomon_fablab.zip   # Pacote completo do Kit Gnômon 3D (peças .STL, .STEP e script gerador paramétrico)
 └── README.md               # Documentação didática, guias do professor e do estudante, fundamentação e citação
