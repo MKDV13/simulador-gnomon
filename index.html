@@ -3,42 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gnômon, Linha Meridiana e Declinação Magnética — FCT/UNESP</title>
-  <meta name="description" content="Simulador interativo didático de Astronomia Básica: Gnômon, Método dos Círculos Concêntricos (Indiano), Linha Meridiana, Polos Magnéticos e Declinação Magnética." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230F4C81'/%3E%3Ccircle cx='12' cy='6' r='2.5' fill='%23FDE68A'/%3E%3Cpath d='M12 10v9M5 19h14' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Simulador de Gnômon v2.0 — Edição Didática FCT/UNESP</title>
+  <meta name="description" content="Simulador interativo didático de Astronomia Básica (FCT/UNESP): Gnômon 2D/3D, Método Indiano, Linha Meridiana, Polos e Declinação Magnética, Desafios POE e Kit FabLab 3D." />
+  <meta name="author" content="Artur Novaes Gouveia, Matheus Kennedy Duarte Vieira" />
+  <meta name="keywords" content="Gnômon, Linha Meridiana, Método Indiano, Declinação Magnética, Astronomia Básica, FCT UNESP, Ensino Médio, BNCC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Simulador de Gnômon v2.0 — Edição Didática FCT/UNESP" />
+  <meta property="og:description" content="Simulador interativo 2D/3D (100% offline) de Astronomia Básica (FCT/UNESP): Gnômon, Método Indiano (Linha Meridiana), Tempo Solar Verdadeiro, Sombras Intertropicais, Declinação Magnética (WMM2025), 5 Desafios POE e Kit FabLab 3D." />
+  <meta property="og:url" content="https://mkdv13.github.io/simulador-gnomon/" />
+  <link rel="canonical" href="https://mkdv13.github.io/simulador-gnomon/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230F1D36'/%3E%3Ccircle cx='12' cy='6' r='2.5' fill='%23F59E0B'/%3E%3Cpath d='M12 10v9M5 19h14' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Simulador de Gnômon v2.0 — Edição Didática FCT/UNESP",
+      "alternateName": "Simulador Interativo de Gnômon, Linha Meridiana e Declinação Magnética",
+      "description": "Simulador interativo 2D/3D e offline para ensino de Astronomia Básica: efemérides solares reais (NOAA/Meeus) com refração atmosférica padrão de -0,833° no nascer e pôr do Sol, penumbra solar (~0,53°), Método dos Círculos Concêntricos (Método Indiano), Tempo Civil vs. Tempo Solar Verdadeiro, sombras na zona intertropical, declinação magnética e deriva secular (1950–2026, referência WMM2025), propagação de erro de verticalidade da haste (θ), 5 Desafios POE interativos e Kit Gnômon 3D do FabLab FCT/UNESP.",
+      "url": "https://mkdv13.github.io/simulador-gnomon/",
+      "inLanguage": "pt-BR",
+      "version": "2.0",
+      "datePublished": "2026",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive Simulation",
+      "interactivityType": "active",
+      "educationalLevel": [
+        "Ensino Médio",
+        "Graduação em Física"
+      ],
+      "educationalUse": [
+        "Investigação científica (Ciclo POE)",
+        "Demonstração em sala de aula",
+        "Prática experimental de Astronomia Básica"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Artur Novaes Gouveia",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Faculdade de Ciências e Tecnologia — UNESP, Câmpus de Presidente Prudente"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Matheus Kennedy Duarte Vieira",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Faculdade de Ciências e Tecnologia — UNESP, Câmpus de Presidente Prudente"
+          }
+        }
+      ],
+      "contributor": {
+        "@type": "Person",
+        "name": "Prof. Fernando Carlos Rodrigues Pinto",
+        "jobTitle": "Docente da disciplina de Astronomia Básica",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "FCT/UNESP — Câmpus de Presidente Prudente"
+        }
+      },
+      "provider": {
+        "@type": "CollegeOrUniversity",
+        "name": "Faculdade de Ciências e Tecnologia (FCT/UNESP) — Licenciatura em Física, Presidente Prudente"
+      },
+      "educationalAlignment": [
+        {
+          "@type": "AlignmentObject",
+          "alignmentType": "teaches",
+          "educationalFramework": "BNCC — Base Nacional Comum Curricular (Ensino Médio)",
+          "targetName": "EM13CNT204",
+          "targetDescription": "Elaborar explicações, previsões e cálculos a respeito dos movimentos de objetos na Terra, no Sistema Solar e no Universo com base na análise das interações gravitacionais."
+        },
+        {
+          "@type": "AlignmentObject",
+          "alignmentType": "teaches",
+          "educationalFramework": "BNCC — Base Nacional Comum Curricular (Ensino Médio)",
+          "targetName": "EM13CNT301",
+          "targetDescription": "Construir questões, elaborar hipóteses, previsões e estimativas, empregar instrumentos de medição e representar e interpretar modelos explicativos, dados e/ou resultados experimentais."
+        },
+        {
+          "@type": "AlignmentObject",
+          "alignmentType": "teaches",
+          "educationalFramework": "BNCC — Base Nacional Comum Curricular (Ensino Médio)",
+          "targetName": "EM13CNT302",
+          "targetDescription": "Comunicar, para públicos variados, em diversos contextos, resultados de análises, pesquisas e/ou experimentos, elaborando e/ou interpretando textos, gráficos, tabelas, símbolos, códigos, sistemas de classificação e equações."
+        }
+      ],
+      "keywords": [
+        "Gnômon",
+        "Linha Meridiana",
+        "Método Indiano",
+        "Declinação Magnética",
+        "NOAA/Meeus",
+        "WMM2025",
+        "Astronomia Básica",
+        "FCT/UNESP",
+        "Ensino Médio",
+        "BNCC",
+        "EM13CNT204",
+        "EM13CNT301",
+        "EM13CNT302"
+      ],
+      "about": [
+        "Efemérides solares NOAA/Meeus e refração atmosférica padrão (-0,833°) no nascer e pôr do Sol",
+        "Determinação da Linha Meridiana pelo Método dos Círculos Concêntricos (Método Indiano)",
+        "Tempo Civil vs. Tempo Solar Verdadeiro (correção longitudinal e Equação do Tempo)",
+        "Declinação magnética, polos magnéticos terrestres e deriva secular (referência WMM2025)",
+        "Análise de erros experimentais de verticalidade (θ) e Kit Gnômon 3D do FabLab FCT/UNESP"
+      ]
+    }
+  </script>
+  <script>
+    try {
+      if (localStorage.getItem('gnomon_theme_v2') !== 'light') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (_) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
   <style>
     :root {
-      --bg-app: #F1F5F9;
+      color-scheme: light;
+      --bg-app: #EEF2F7;
+      --bg-app-image: none;
       --bg-card: #FFFFFF;
+      --bg-card-solid: #FFFFFF;
       --bg-subtle: #F8FAFC;
+      --bg-elevated: #F1F5F9;
+      --bg-stage: #E6ECF4;
       --bg-board: #FAF8F3;
+      --bg-dock: #FFFDF9;
+      --bg-input: #FFFFFF;
+      --bg-modal: #FFFFFF;
+      --bg-modal-section: #F8FAFC;
+      --bg-backdrop: rgba(15, 23, 42, 0.56);
+      --bg-toast: #0F172A;
+      --text-toast: #F8FAFC;
+
       --border: #CBD5E1;
       --border-soft: #E2E8F0;
+      --border-hover: #94A3B8;
       --text-main: #0F172A;
       --text-muted: #475569;
       --text-soft: #64748B;
 
       --sun: #D97706;
       --sun-bg: #FEF3C7;
-      --shadow-col: #1E293B;
+      --sun-border: #F59E0B;
+      --sun-text: #92400E;
       --meridian: #059669;
-      --meridian-bg: #D1FAE5;
+      --meridian-hover: #047857;
+      --meridian-bg: #ECFDF5;
+      --meridian-border: #A7F3D0;
+      --meridian-text: #065F46;
       --chord: #EA580C;
       --chord-bg: #FFEDD5;
+      --chord-border: #FB923C;
+      --chord-text: #9A3412;
       --mag-n: #DC2626;
-      --mag-n-bg: #FEE2E2;
-      --mag-s: #2563EB;
-      --mag-s-bg: #DBEAFE;
+      --mag-n-bg: #FEF2F2;
+      --mag-n-border: #FECACA;
+      --mag-n-text: #991B1B;
+      --cyan: #0284C7;
+      --cyan-bg: #E0F2FE;
+      --cyan-border: #7DD3FC;
+      --cyan-text: #075985;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #6366F1;
+      --indigo-text: #3730A3;
+      --violet-bg: #F5F3FF;
+      --violet-border: #8B5CF6;
+      --violet-text: #5B21B6;
+
       --primary: #0F4C81;
       --primary-hover: #0C3B66;
+      --primary-soft-bg: #EFF6FF;
+      --primary-soft-border: #93C5FD;
+      --primary-soft-text: #1E40AF;
 
+      --kbd-bg: rgba(15, 23, 42, 0.08);
+      --chip-bg: #E2E8F0;
+      --switch-bg: #E2E8F0;
+      --tab-active-bg: #FFFFFF;
+      --tab-active-text: #0F4C81;
+      --speed-active-bg: #0F172A;
+      --speed-active-text: #FFFFFF;
+      --slider-track: #CBD5E1;
+      --slider-thumb: #D97706;
+      --slider-thumb-ring: #FFFFFF;
+      --slider-thumb-glow: 0 1px 4px rgba(15, 23, 42, 0.25);
+
+      --card-blur: none;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", Menlo, Consolas, monospace;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-app: #03060E;
+      --bg-app-image: radial-gradient(circle at 22% 0%, #0F1D36 0%, #070C18 60%, #03060E 100%);
+      --bg-card: rgba(15, 23, 42, 0.80);
+      --bg-card-solid: #0F172A;
+      --bg-subtle: rgba(15, 23, 42, 0.62);
+      --bg-elevated: rgba(30, 41, 59, 0.72);
+      --bg-stage: rgba(5, 10, 22, 0.75);
+      --bg-board: #0B1222;
+      --bg-dock: rgba(11, 18, 34, 0.92);
+      --bg-input: #0B1222;
+      --bg-modal: #0F172A;
+      --bg-modal-section: rgba(30, 41, 59, 0.45);
+      --bg-backdrop: rgba(2, 6, 23, 0.76);
+      --bg-toast: #1E293B;
+      --text-toast: #F8FAFC;
+
+      --border: #1E293B;
+      --border-soft: rgba(51, 65, 85, 0.65);
+      --border-hover: #475569;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #94A3B8;
+
+      --sun: #F59E0B;
+      --sun-bg: rgba(245, 158, 11, 0.14);
+      --sun-border: rgba(245, 158, 11, 0.50);
+      --sun-text: #FCD34D;
+      --meridian: #10B981;
+      --meridian-hover: #059669;
+      --meridian-bg: rgba(16, 185, 129, 0.13);
+      --meridian-border: rgba(16, 185, 129, 0.45);
+      --meridian-text: #6EE7B7;
+      --chord: #FB923C;
+      --chord-bg: rgba(251, 146, 60, 0.15);
+      --chord-border: rgba(251, 146, 60, 0.52);
+      --chord-text: #FDBA74;
+      --mag-n: #F87171;
+      --mag-n-bg: rgba(248, 113, 113, 0.14);
+      --mag-n-border: rgba(248, 113, 113, 0.46);
+      --mag-n-text: #FCA5A5;
+      --cyan: #38BDF8;
+      --cyan-bg: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.46);
+      --cyan-text: #7DD3FC;
+      --indigo-bg: rgba(129, 140, 248, 0.15);
+      --indigo-border: rgba(129, 140, 248, 0.50);
+      --indigo-text: #A5B4FC;
+      --violet-bg: rgba(167, 139, 250, 0.15);
+      --violet-border: rgba(167, 139, 250, 0.50);
+      --violet-text: #C4B5FD;
+
+      --primary: #0284C7;
+      --primary-hover: #0369A1;
+      --primary-soft-bg: rgba(56, 189, 248, 0.12);
+      --primary-soft-border: rgba(56, 189, 248, 0.38);
+      --primary-soft-text: #7DD3FC;
+
+      --kbd-bg: rgba(248, 250, 252, 0.12);
+      --chip-bg: rgba(30, 41, 59, 0.85);
+      --switch-bg: rgba(15, 23, 42, 0.90);
+      --tab-active-bg: rgba(56, 189, 248, 0.16);
+      --tab-active-text: #38BDF8;
+      --speed-active-bg: #F59E0B;
+      --speed-active-text: #0F172A;
+      --slider-track: rgba(148, 163, 184, 0.24);
+      --slider-thumb: #F59E0B;
+      --slider-thumb-ring: #FEF3C7;
+      --slider-thumb-glow: 0 0 9px rgba(245, 158, 11, 0.65);
+
+      --card-blur: blur(10px);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after {
@@ -48,7 +289,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg-app);
+      background-color: var(--bg-app);
+      background-image: var(--bg-app-image);
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -70,10 +313,13 @@
     .app-shell {
       display: grid;
       grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
       height: 100vh;
-      width: 100vw;
+      width: 100%;
+      max-width: 100vw;
       overflow: hidden;
-      background: var(--bg-app);
+      background-color: var(--bg-app);
+      background-image: var(--bg-app-image);
     }
 
     /* Header */
@@ -81,24 +327,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 5px 12px;
       background: var(--bg-card);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
       border-bottom: 1px solid var(--border);
-      min-height: 48px;
-      flex-wrap: wrap;
+      min-height: 46px;
+      flex-wrap: nowrap;
+      z-index: 30;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: linear-gradient(135deg, #0F4C81 0%, #059669 100%);
       color: #FFFFFF;
@@ -108,13 +358,18 @@
       box-shadow: var(--shadow-sm);
     }
 
+    html.dark .brand-mark {
+      background: linear-gradient(135deg, #0284C7 0%, #10B981 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
     .brand-titles {
       min-width: 0;
     }
 
     .brand-titles h1 {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-main);
       letter-spacing: -0.01em;
@@ -124,7 +379,7 @@
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -134,16 +389,17 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 5px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
     .preset-strip {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       background: var(--bg-subtle);
-      padding: 3px;
+      padding: 2px;
       border-radius: 8px;
       border: 1px solid var(--border-soft);
     }
@@ -151,25 +407,26 @@
     .btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: var(--bg-card-solid);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
       white-space: nowrap;
+      text-decoration: none;
     }
 
     .btn:hover {
-      background: var(--bg-subtle);
-      border-color: #94A3B8;
+      background: var(--bg-elevated);
+      border-color: var(--border-hover);
     }
 
     .btn:active {
@@ -177,31 +434,32 @@
     }
 
     .btn:focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--sun);
       outline-offset: 1px;
     }
 
     .btn-sm {
-      padding: 4px 8px;
-      font-size: 11.5px;
+      padding: 3.5px 7px;
+      font-size: 11px;
     }
 
     .btn-icon {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       padding: 0;
+      font-size: 12.5px;
     }
 
     .btn-preset {
       border-color: transparent;
       background: transparent;
       color: var(--text-muted);
-      padding: 4px 8px;
-      font-size: 11.5px;
+      padding: 3.5px 6px;
+      font-size: 11px;
     }
 
     .btn-preset:hover {
-      background: #E2E8F0;
+      background: var(--bg-elevated);
       color: var(--text-main);
       border-color: transparent;
     }
@@ -230,8 +488,8 @@
     }
 
     .btn-emerald:hover {
-      background: #047857;
-      border-color: #047857;
+      background: var(--meridian-hover);
+      border-color: var(--meridian-hover);
     }
 
     .btn-amber {
@@ -245,23 +503,84 @@
       border-color: #92400E;
     }
 
+    html.dark .btn-amber {
+      background: #D97706;
+      border-color: #F59E0B;
+      color: #0F172A;
+    }
+
+    html.dark .btn-amber:hover {
+      background: #F59E0B;
+      border-color: #FCD34D;
+    }
+
+    .btn-poe {
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      border-color: #F59E0B;
+      color: #FFFFFF;
+      box-shadow: 0 1px 6px rgba(217, 119, 6, 0.30);
+    }
+
+    .btn-poe:hover {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      border-color: #FCD34D;
+      color: #0F172A;
+    }
+
+    html.dark .btn-poe {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.28) 100%);
+      border-color: #F59E0B;
+      color: #FDE68A;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
+    }
+
+    html.dark .btn-poe:hover {
+      background: #F59E0B;
+      color: #0F172A;
+    }
+
+    .poe-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.24);
+      color: inherit;
+    }
+
+    .poe-badge.all-done {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
     .btn-fablab {
-      background: #EFF6FF;
-      border-color: #93C5FD;
-      color: #1E40AF;
+      background: var(--primary-soft-bg);
+      border-color: var(--primary-soft-border);
+      color: var(--primary-soft-text);
     }
 
     .btn-fablab:hover {
-      background: #DBEAFE;
-      border-color: #60A5FA;
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+    }
+
+    .btn-theme {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-theme:hover {
+      border-color: var(--sun-border);
     }
 
     .kbd-hint {
       font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 1px 4px;
+      font-size: 9.5px;
+      padding: 0.5px 3.5px;
       border-radius: 4px;
-      background: rgba(15, 23, 42, 0.08);
+      background: var(--kbd-bg);
       color: inherit;
     }
 
@@ -284,6 +603,8 @@
       display: flex;
       flex-direction: column;
       background: var(--bg-card);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
@@ -295,8 +616,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 5px;
+      padding: 5px 9px;
       border-bottom: 1px solid var(--border-soft);
       background: var(--bg-subtle);
       flex-wrap: wrap;
@@ -306,93 +627,93 @@
     .layer-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .toggle-pill {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: var(--bg-card-solid);
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3.5px 8px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.14s ease;
     }
 
     .toggle-pill:hover {
-      border-color: #94A3B8;
+      border-color: var(--border-hover);
       color: var(--text-main);
     }
 
     .toggle-pill .dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: #94A3B8;
     }
 
     .toggle-pill.active-grid {
-      background: #F1F5F9;
-      border-color: #64748B;
+      background: var(--bg-elevated);
+      border-color: var(--border-hover);
       color: var(--text-main);
     }
-    .toggle-pill.active-grid .dot { background: #475569; }
+    .toggle-pill.active-grid .dot { background: var(--cyan); }
 
     .toggle-pill.active-penumbra {
       background: var(--sun-bg);
-      border-color: #F59E0B;
-      color: #92400E;
+      border-color: var(--sun-border);
+      color: var(--sun-text);
     }
     .toggle-pill.active-penumbra .dot { background: var(--sun); }
 
     .toggle-pill.active-indian {
       background: var(--chord-bg);
-      border-color: #FB923C;
-      color: #9A3412;
+      border-color: var(--chord-border);
+      color: var(--chord-text);
     }
     .toggle-pill.active-indian .dot { background: var(--chord); }
 
     .toggle-pill.active-compass {
       background: var(--mag-n-bg);
-      border-color: #F87171;
-      color: #991B1B;
+      border-color: var(--mag-n-border);
+      color: var(--mag-n-text);
     }
     .toggle-pill.active-compass .dot { background: var(--mag-n); }
 
     .toggle-pill.active-sundial {
-      background: #FEF2F2;
-      border-color: #DC2626;
-      color: #7F1D1D;
-      box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.25);
+      background: var(--mag-n-bg);
+      border-color: var(--mag-n);
+      color: var(--mag-n-text);
+      box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.28);
     }
-    .toggle-pill.active-sundial .dot { background: #B91C1C; }
+    .toggle-pill.active-sundial .dot { background: var(--mag-n); }
 
     .toggle-pill.active-seasons {
-      background: #EEF2FF;
-      border-color: #6366F1;
-      color: #3730A3;
+      background: var(--indigo-bg);
+      border-color: var(--indigo-border);
+      color: var(--indigo-text);
     }
-    .toggle-pill.active-seasons .dot { background: #4F46E5; }
+    .toggle-pill.active-seasons .dot { background: #6366F1; }
 
     .toggle-pill.active-analemma {
-      background: #F5F3FF;
-      border-color: #8B5CF6;
-      color: #5B21B6;
+      background: var(--violet-bg);
+      border-color: var(--violet-border);
+      color: var(--violet-text);
     }
-    .toggle-pill.active-analemma .dot { background: #7C3AED; }
+    .toggle-pill.active-analemma .dot { background: #8B5CF6; }
 
     .view-switch {
       display: inline-flex;
       align-items: center;
-      background: #E2E8F0;
+      background: var(--switch-bg);
       padding: 2px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -404,9 +725,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -430,13 +751,14 @@
     }
 
     .stage-status-chip {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
-      background: #E2E8F0;
-      padding: 3px 8px;
+      background: var(--chip-bg);
+      padding: 2.5px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      border: 1px solid var(--border-soft);
     }
 
     .canvas-stage-wrap {
@@ -446,7 +768,7 @@
       align-items: center;
       justify-content: center;
       padding: 6px;
-      background: #EAECEF;
+      background: var(--bg-stage);
       position: relative;
       overflow: hidden;
     }
@@ -465,9 +787,9 @@
       max-width: 100%;
       max-height: 100%;
       aspect-ratio: 1 / 1;
-      background: #FFFFFF;
+      background: var(--bg-board);
       border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+      box-shadow: var(--shadow-md);
       border: 1px solid var(--border);
     }
 
@@ -482,14 +804,142 @@
       cursor: grabbing;
     }
 
+    /* Floating Contextual Phenomenon HUD Badge (Top-Right of stage) */
+    .stage-hud-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      pointer-events: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-md);
+      border: 1px solid transparent;
+      max-width: calc(100% - 20px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-hud-badge.hud-zenith {
+      background: rgba(245, 158, 11, 0.90);
+      border-color: #FDE68A;
+      color: #0F172A;
+    }
+
+    .stage-hud-badge.hud-inverted {
+      background: rgba(14, 116, 144, 0.90);
+      border-color: #7DD3FC;
+      color: #F8FAFC;
+    }
+
+    .stage-hud-badge.hud-tilt {
+      background: rgba(185, 28, 28, 0.92);
+      border-color: #FCA5A5;
+      color: #FEF2F2;
+    }
+
+    .stage-hud-badge.hud-sundial {
+      background: rgba(153, 27, 27, 0.92);
+      border-color: #F87171;
+      color: #FEF2F2;
+    }
+
+    /* Floating Active Mission HUD Bar (Bottom of stage) */
+    .mission-hud {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #F59E0B;
+      color: #F8FAFC;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      font-size: 11.5px;
+      flex-wrap: wrap;
+    }
+
+    .mission-hud.completed {
+      border-color: #10B981;
+      background: rgba(6, 78, 59, 0.94);
+    }
+
+    .mission-hud-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 200px;
+      flex-wrap: wrap;
+    }
+
+    .mission-tag {
+      background: #F59E0B;
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mission-hud.completed .mission-tag {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .mission-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mission-hud .btn-hud {
+      appearance: none;
+      border: 1px solid rgba(248, 250, 252, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      color: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mission-hud .btn-hud:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .mission-hud .btn-hud-next {
+      background: #10B981;
+      border-color: #34D399;
+      color: #FFFFFF;
+    }
+
     /* Indian Method Docked Bar */
     .indian-dock {
       border-top: 1px solid var(--border);
-      background: #FFFDF9;
-      padding: 7px 10px;
+      background: var(--bg-dock);
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -497,11 +947,16 @@
       display: none;
     }
 
+    .indian-dock-title {
+      font-size: 11.5px;
+      color: var(--chord-text);
+    }
+
     .indian-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -515,11 +970,11 @@
     .step-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--bg-card-solid);
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 7px;
+      padding: 3.5px 6.5px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.12s ease;
@@ -531,9 +986,9 @@
     }
 
     .step-btn.done {
-      background: #FFF7ED;
-      border-color: #FDBA74;
-      color: #9A3412;
+      background: var(--chord-bg);
+      border-color: var(--chord-border);
+      color: var(--chord-text);
     }
 
     .step-btn.current {
@@ -542,9 +997,14 @@
       color: #FFFFFF;
     }
 
+    html.dark .step-btn.current {
+      color: #0F172A;
+    }
+
     .step-btn.step5.current {
       background: var(--meridian);
       border-color: var(--meridian);
+      color: #FFFFFF;
     }
 
     .radius-pills {
@@ -562,27 +1022,27 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 3px 7px;
+      padding: 2.5px 6.5px;
       border-radius: 4px;
       cursor: pointer;
     }
 
     .radius-btn.active {
-      background: var(--text-main);
-      color: #FFFFFF;
+      background: var(--speed-active-bg);
+      color: var(--speed-active-text);
     }
 
     .indian-readout {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      background: #F8FAFC;
+      background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
       border-radius: 6px;
       padding: 4px 8px;
@@ -593,12 +1053,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #FEF3C7;
-      border: 1px solid #F59E0B;
-      color: #78350F;
+      background: var(--sun-bg);
+      border: 1px solid var(--sun-border);
+      color: var(--sun-text);
       border-radius: 6px;
       padding: 4px 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
     }
 
@@ -618,6 +1078,8 @@
 
     .card {
       background: var(--bg-card);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
@@ -634,7 +1096,7 @@
     }
 
     .card-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -685,10 +1147,10 @@
     /* Side View Trigonometric Card */
     .sideview-canvas-wrap {
       width: 100%;
-      height: 122px;
+      height: 118px;
       border: 1px solid var(--border-soft);
       border-radius: 8px;
-      background: #FCFDFE;
+      background: var(--bg-board);
       overflow: hidden;
     }
 
@@ -699,13 +1161,13 @@
     }
 
     .formula-bar {
-      margin-top: 6px;
-      padding: 5px 8px;
-      background: #F8FAFC;
+      margin-top: 5px;
+      padding: 4px 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
       border-left: 3px solid var(--sun);
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -715,10 +1177,10 @@
     }
 
     .formula-bar.tilt-warn {
-      background: #FEF2F2;
-      border-color: #FECACA;
+      background: var(--mag-n-bg);
+      border-color: var(--mag-n-border);
       border-left: 3px solid var(--mag-n);
-      color: #991B1B;
+      color: var(--mag-n-text);
     }
 
     /* Solar vs Civil Time Card */
@@ -726,41 +1188,44 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .time-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
       border-radius: 7px;
-      padding: 5px 8px;
+      padding: 4px 8px;
     }
 
     .time-box.highlight-solar {
-      background: #FFFBEB;
-      border-color: #FDE68A;
+      background: var(--sun-bg);
+      border-color: var(--sun-border);
     }
 
     .time-box.highlight-noon {
-      background: #ECFDF5;
-      border-color: #A7F3D0;
+      background: var(--meridian-bg);
+      border-color: var(--meridian-border);
     }
 
     .time-box .t-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       font-weight: 600;
     }
 
+    .time-box.highlight-solar .t-lbl { color: var(--sun-text); }
+    .time-box.highlight-noon .t-lbl { color: var(--meridian-text); }
+
     .time-box .t-val {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
       margin-top: 1px;
     }
 
     .time-decomp {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
@@ -771,6 +1236,10 @@
       justify-content: space-between;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .time-decomp strong {
+      color: var(--text-main);
     }
 
     /* Tabbed Lower Controls Card */
@@ -788,7 +1257,7 @@
       padding: 3px;
       border-radius: 8px;
       border: 1px solid var(--border-soft);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .tab-btn {
@@ -797,24 +1266,24 @@
       background: transparent;
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 4.5px 8px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.14s ease;
     }
 
     .tab-btn.active {
-      background: #FFFFFF;
-      color: var(--primary);
+      background: var(--tab-active-bg);
+      color: var(--tab-active-text);
       box-shadow: var(--shadow-sm);
     }
 
     .tab-pane {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tab-pane.hidden {
@@ -832,16 +1301,16 @@
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 7px;
+      padding: 3.5px 6.5px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.12s ease;
     }
 
     .city-btn:hover {
-      border-color: var(--primary);
+      border-color: var(--cyan);
     }
 
     .city-btn.active {
@@ -850,18 +1319,56 @@
       color: #FFFFFF;
     }
 
+    /* 12-Month Quick Annual Strip */
+    .month-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5px;
+    }
+
+    .month-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      height: 21px;
+      padding: 0;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-btn:hover {
+      border-color: var(--sun-border);
+      color: var(--text-main);
+      background: var(--bg-elevated);
+    }
+
+    .month-btn.active {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: #0F172A;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+    }
+
     .control-row {
       display: grid;
-      grid-template-columns: 1.02fr 1fr 1.15fr;
+      grid-template-columns: 1.04fr 1fr 1.15fr;
       gap: 6px;
       align-items: center;
     }
 
     .btn-mini-reset {
       appearance: none;
-      border: 1px solid #059669;
-      background: #ECFDF5;
-      color: #065F46;
+      border: 1px solid var(--meridian);
+      background: var(--meridian-bg);
+      color: var(--meridian-text);
       font-family: var(--font-sans);
       font-size: 9.5px;
       font-weight: 700;
@@ -873,18 +1380,19 @@
     }
 
     .btn-mini-reset:hover {
-      background: #D1FAE5;
+      background: var(--meridian);
+      color: #FFFFFF;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2.5px;
       min-width: 0;
     }
 
     .field-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
       display: flex;
@@ -893,30 +1401,84 @@
       gap: 4px;
     }
 
+    .field-label strong {
+      color: var(--text-main);
+    }
+
     input[type="date"],
     input[type="number"],
+    input[type="text"],
     select {
       font-family: var(--font-sans);
-      font-size: 12px;
-      padding: 4px 7px;
+      font-size: 11.5px;
+      padding: 3.5px 7px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: #FFFFFF;
+      background: var(--bg-input);
       color: var(--text-main);
       width: 100%;
     }
 
+    /* Styled Astronomical Instrument Sliders */
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--primary);
+      height: 18px;
+      background: transparent;
       cursor: pointer;
       margin: 0;
+    }
+
+    input[type="range"]:focus {
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      border: 1px solid var(--border-soft);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--slider-thumb-ring);
+      box-shadow: var(--slider-thumb-glow);
+      margin-top: -5.5px;
+      transition: transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      border: 1px solid var(--border-soft);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--slider-thumb-ring);
+      box-shadow: var(--slider-thumb-glow);
+      transition: transform 0.1s ease;
     }
 
     .custom-coords-box {
       border: 1px dashed var(--border);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 5px 7px;
       background: var(--bg-subtle);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -927,6 +1489,16 @@
       display: none;
     }
 
+    .physics-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      line-height: 1.28;
+    }
+
     /* Magnetic & Globe Tab */
     .mag-summary-row {
       display: grid;
@@ -935,56 +1507,56 @@
     }
 
     .mag-stat {
-      background: #FEF2F2;
-      border: 1px solid #FECACA;
+      background: var(--mag-n-bg);
+      border: 1px solid var(--mag-n-border);
       border-radius: 7px;
-      padding: 5px 8px;
+      padding: 4px 7px;
     }
 
     .mag-stat.error-stat {
-      background: #FFF7ED;
-      border-color: #FED7AA;
+      background: var(--chord-bg);
+      border-color: var(--chord-border);
     }
 
     .mag-stat .ms-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
-      color: #7F1D1D;
+      color: var(--mag-n-text);
     }
 
     .mag-stat.error-stat .ms-lbl {
-      color: #9A3412;
+      color: var(--chord-text);
     }
 
     .mag-stat .ms-val {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .mag-stat .ms-rule {
-      font-size: 10px;
-      color: #475569;
-      margin-top: 2px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
       line-height: 1.2;
     }
 
     .globe-grid {
       display: grid;
-      grid-template-columns: 136px 1fr;
+      grid-template-columns: 120px 1fr;
       gap: 8px;
       align-items: center;
       background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
       border-radius: 8px;
-      padding: 6px;
+      padding: 5px 6px;
     }
 
     .globe-canvas-wrap {
-      width: 136px;
-      height: 124px;
+      width: 120px;
+      height: 108px;
       border-radius: 6px;
-      background: #FFFFFF;
+      background: var(--bg-board);
       border: 1px solid var(--border-soft);
       overflow: hidden;
     }
@@ -996,24 +1568,31 @@
     }
 
     .globe-notes {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      line-height: 1.38;
+      line-height: 1.3;
     }
 
     .globe-notes strong {
       color: var(--text-main);
     }
 
+    .globe-phys-accent {
+      color: var(--mag-n-text);
+      font-weight: 600;
+    }
+
     /* Bottom Timeline Footer */
     .timeline-footer {
       background: var(--bg-card);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
       border-top: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 5px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 54px;
+      min-height: 50px;
     }
 
     .play-controls {
@@ -1047,8 +1626,8 @@
     }
 
     .speed-btn.active {
-      background: var(--text-main);
-      color: #FFFFFF;
+      background: var(--speed-active-bg);
+      color: var(--speed-active-text);
     }
 
     .timeline-slider-wrap {
@@ -1064,7 +1643,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      height: 22px;
+      height: 20px;
     }
 
     #timeSlider {
@@ -1099,31 +1678,32 @@
 
     .civil-clock-big {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-main);
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      padding: 3px 9px;
+      padding: 2.5px 9px;
       border-radius: 7px;
-      min-width: 68px;
+      min-width: 66px;
       text-align: center;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 68px;
+      bottom: 64px;
       left: 50%;
       transform: translateX(-50%) translateY(10px);
-      background: #0F172A;
-      color: #FFFFFF;
+      background: var(--bg-toast);
+      color: var(--text-toast);
+      border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 500;
       box-shadow: var(--shadow-md);
-      z-index: 200;
+      z-index: 400;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1140,7 +1720,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: var(--bg-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1153,29 +1735,35 @@
     }
 
     .modal-dialog {
-      background: #FFFFFF;
+      background: var(--bg-modal);
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
-      max-width: 680px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      max-width: 720px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 89vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .modal-dialog.modal-sm {
-      max-width: 460px;
+      max-width: 480px;
+    }
+
+    .modal-dialog.modal-lg {
+      max-width: 820px;
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 11px 16px;
       border-bottom: 1px solid var(--border-soft);
       background: var(--bg-subtle);
+      flex-wrap: wrap;
     }
 
     .modal-head h2 {
@@ -1190,7 +1778,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       font-size: 13px;
       color: var(--text-main);
     }
@@ -1199,13 +1787,17 @@
       border: 1px solid var(--border-soft);
       border-radius: 8px;
       padding: 10px 12px;
-      background: #FCFDFE;
+      background: var(--bg-modal-section);
     }
 
     .modal-section h3 {
       margin: 0 0 6px 0;
       font-size: 13px;
       font-weight: 700;
+      color: var(--cyan);
+    }
+
+    :root:not(.dark) .modal-section h3 {
       color: var(--primary);
     }
 
@@ -1239,24 +1831,205 @@
     }
 
     .shortcut-table td {
-      padding: 6px 4px;
+      padding: 5.5px 4px;
       border-bottom: 1px solid var(--border-soft);
     }
 
     .shortcut-table td:first-child {
-      width: 105px;
+      width: 135px;
       font-weight: 700;
     }
 
     .kbd-key {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border: 1px solid var(--border);
       border-bottom-width: 2px;
       border-radius: 5px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* POE Challenges Modal */
+    .poe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poe-card {
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--sun);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: var(--bg-modal-section);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .poe-card.done {
+      border-left-color: var(--meridian);
+      background: var(--meridian-bg);
+    }
+
+    .poe-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .poe-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .poe-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--sun-bg);
+      color: var(--sun-text);
+      border: 1px solid var(--sun-border);
+      flex-shrink: 0;
+    }
+
+    .poe-card.done .poe-num {
+      background: var(--meridian);
+      border-color: var(--meridian);
+      color: #FFFFFF;
+    }
+
+    .poe-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .poe-card.done .poe-status-pill {
+      background: var(--meridian);
+      border-color: var(--meridian);
+      color: #FFFFFF;
+    }
+
+    .poe-prever {
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .poe-prever strong {
+      color: var(--sun-text);
+    }
+
+    .poe-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .poe-explain {
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .poe-explain summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--meridian-text);
+      user-select: none;
+      list-style: none;
+    }
+
+    .poe-explain summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .poe-explain p {
+      margin: 5px 0 0 0;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .poe-limits-box {
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-bg);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .poe-limits-box h3 {
+      margin: 0 0 5px 0;
+      font-size: 12.5px;
+      color: var(--cyan-text);
+    }
+
+    .poe-limits-box ul {
+      margin: 4px 0 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* About / Credits Modal */
+    .about-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .about-info-card {
       background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .about-info-card .ai-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .cite-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--meridian);
+      border-radius: 6px;
+      padding: 8px 10px;
       font-family: var(--font-mono);
       font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      user-select: all;
+      word-break: break-word;
     }
 
     .mobile-only-heading {
@@ -1286,13 +2059,13 @@
       }
 
       .sideview-canvas-wrap {
-        height: clamp(86px, 11.2vh, 112px);
+        height: clamp(82px, 10.6vh, 110px);
       }
 
       .formula-bar {
         margin-top: 4px;
         padding: 3px 7px;
-        font-size: 11px;
+        font-size: 10.8px;
       }
 
       .time-trio {
@@ -1305,12 +2078,12 @@
       }
 
       .time-box .t-val {
-        font-size: 14px;
+        font-size: 13.5px;
       }
 
       .time-decomp {
         padding: 3px 7px;
-        font-size: 10.5px;
+        font-size: 10.2px;
       }
 
       .controls-card {
@@ -1333,18 +2106,24 @@
       }
 
       .city-btn {
-        padding: 3px 6px;
-        font-size: 10.5px;
+        padding: 2.5px 6px;
+        font-size: 10.2px;
       }
 
       .control-row input[type="date"] {
-        padding: 3px 6px;
+        padding: 2.5px 5px;
+        font-size: 11px;
       }
 
-      #cityPhysicsNote {
-        padding: 4px 7px !important;
-        font-size: 10.5px !important;
-        line-height: 1.28;
+      .month-btn {
+        height: 20px;
+        font-size: 9.8px;
+      }
+
+      .physics-note {
+        padding: 3.5px 7px;
+        font-size: 10.2px;
+        line-height: 1.24;
       }
 
       .mag-stat {
@@ -1361,18 +2140,75 @@
       }
 
       .globe-grid {
-        grid-template-columns: 108px 1fr;
+        grid-template-columns: 104px 1fr;
         padding: 4px 5px;
       }
 
       .globe-canvas-wrap {
-        width: 108px;
-        height: 88px;
+        width: 104px;
+        height: 86px;
       }
 
       .globe-notes {
         font-size: 10px;
-        line-height: 1.22;
+        line-height: 1.2;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1500px) {
+      .app-header {
+        padding: 4px 8px;
+        gap: 6px;
+      }
+      .brand {
+        gap: 6px;
+      }
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+      }
+      .brand-titles h1 {
+        font-size: 12px;
+      }
+      .brand-sub {
+        font-size: 9.4px;
+        letter-spacing: -0.015em;
+      }
+      .header-actions {
+        gap: 3px;
+      }
+      .preset-strip {
+        gap: 1px;
+        padding: 2px;
+      }
+      .btn {
+        padding: 3px 5.5px;
+        font-size: 10.5px;
+        gap: 3px;
+      }
+      .btn-preset {
+        padding: 3px 4px;
+        font-size: 10px;
+        gap: 2.5px;
+      }
+      .btn-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 11.5px;
+      }
+      .kbd-hint {
+        font-size: 8.5px;
+        padding: 0 2.5px;
+      }
+      .poe-badge {
+        font-size: 9.5px;
+        padding: 0.5px 4px;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1239px) {
+      .app-header {
+        flex-wrap: wrap;
       }
     }
 
@@ -1395,6 +2231,7 @@
 
       .app-header {
         padding: 8px 10px;
+        flex-wrap: wrap;
       }
 
       .brand-titles h1 {
@@ -1409,12 +2246,14 @@
       .header-actions {
         width: 100%;
         min-width: 0;
+        flex-wrap: wrap;
+        gap: 5px;
       }
 
       .preset-strip {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 4px;
         overflow: visible;
       }
@@ -1436,12 +2275,26 @@
 
       .canvas-stage-wrap {
         padding: 6px;
+        flex-direction: column;
       }
 
       #boardCanvas {
         width: 100%;
         max-width: 520px;
         height: auto;
+      }
+
+      .stage-hud-badge {
+        top: 6px;
+        right: 6px;
+        font-size: 10px;
+        padding: 3.5px 8px;
+      }
+
+      .mission-hud {
+        position: static;
+        margin-top: 6px;
+        width: 100%;
       }
 
       .timeline-footer {
@@ -1476,8 +2329,19 @@
       .control-row,
       .mag-summary-row,
       .custom-coords-box,
-      .spec-grid {
+      .spec-grid,
+      .about-meta-grid {
         grid-template-columns: 1fr;
+      }
+
+      .month-strip {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .month-btn {
+        height: 28px;
+        font-size: 11px;
       }
 
       .globe-grid {
@@ -1498,7 +2362,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: var(--primary);
+        color: var(--cyan);
         text-transform: uppercase;
         letter-spacing: 0.04em;
         margin-top: 6px;
@@ -1507,7 +2371,7 @@
       }
 
       .btn, .toggle-pill, .step-btn, .city-btn {
-        min-height: 36px;
+        min-height: 34px;
       }
     }
   </style>
@@ -1518,7 +2382,7 @@
     <header class="app-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="5" r="2.2" fill="#FDE68A" stroke="#FDE68A"/>
             <line x1="12" y1="9" x2="12" y2="20"/>
             <line x1="4" y1="20" x2="20" y2="20"/>
@@ -1526,32 +2390,42 @@
           </svg>
         </div>
         <div class="brand-titles">
-          <h1>Gnômon, Linha Meridiana, Polos e Declinação Magnética</h1>
-          <div class="brand-sub">Astronomia Básica • Licenciatura em Física (FCT/UNESP – Presidente Prudente) • Transposição para o Ensino Médio</div>
+          <h1>Gnômon, Linha Meridiana e Declinação Magnética</h1>
+          <div class="brand-sub">Autores: Artur Novaes Gouveia &amp; Matheus Kennedy Duarte Vieira • Astronomia Básica (FCT/UNESP)</div>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="preset-strip" role="group" aria-label="Datas de referência">
-          <button class="btn btn-preset active" data-date-preset="equinox" title="Equinócio de Primavera — Prática da disciplina (Tecla 1)">
-            Equinócio 23/09 <span class="kbd-hint">1</span>
+        <div class="preset-strip" role="group" aria-label="Datas astronômicas canônicas">
+          <button class="btn btn-preset" data-date-preset="equinox_mar" title="Equinócio de Março — 20/03 (Tecla 1)">
+            <span class="preset-lbl">20/03 Outono</span> <span class="kbd-hint">1</span>
           </button>
-          <button class="btn btn-preset" data-date-preset="solstice_summer" title="Solstício de Verão — 18/12 (Tecla 2)">
-            18/12 Verão <span class="kbd-hint">2</span>
+          <button class="btn btn-preset" data-date-preset="solstice_jun" title="Solstício de Junho — 21/06 (Tecla 2)">
+            <span class="preset-lbl">21/06 Inverno</span> <span class="kbd-hint">2</span>
           </button>
-          <button class="btn btn-preset" data-date-preset="solstice_winter" title="Solstício de Inverno — 21/06 (Tecla 3)">
-            21/06 Inverno <span class="kbd-hint">3</span>
+          <button class="btn btn-preset active" data-date-preset="equinox_sep" title="Equinócio de Setembro — 23/09, prática da disciplina (Tecla 3)">
+            <span class="preset-lbl">23/09 Primavera</span> <span class="kbd-hint">3</span>
           </button>
-          <button class="btn btn-preset" data-date-preset="zenith" title="Dia do Sol no Zênite local (Tecla 4)">
-            Sol no Zênite <span class="kbd-hint">4</span>
+          <button class="btn btn-preset" data-date-preset="solstice_dec" title="Solstício de Dezembro — 21/12 (Tecla 4)">
+            <span class="preset-lbl">21/12 Verão</span> <span class="kbd-hint">4</span>
+          </button>
+          <button class="btn btn-preset" data-date-preset="zenith" title="Dia do Sol no Zênite local — clique novamente para alternar as 2 datas anuais (Tecla 5)">
+            <span class="preset-lbl">Sol no Zênite</span> <span class="kbd-hint">5</span>
           </button>
         </div>
 
-        <button id="btnFablab" class="btn btn-fablab" title="Material do Kit FabLab 3D e roteiro para Ensino Médio">
-          Kit FabLab 3D / Ensino Médio
+        <button id="btnPoe" class="btn btn-poe" title="Abrir Desafios Investigativos (Ciclo POE &amp; Missões)">
+          🧪 Desafios POE <span id="poeProgressBadge" class="poe-badge tabular">0/5</span>
         </button>
-        <button id="btnShortcuts" class="btn btn-icon" title="Atalhos de teclado (?)">?</button>
-        <button id="btnFullscreen" class="btn btn-icon" title="Tela cheia (Tecla F)">⛶</button>
+        <button id="btnFablab" class="btn btn-fablab" title="Material do Kit FabLab 3D e roteiro para Ensino Médio">
+          Kit FabLab 3D
+        </button>
+        <button id="btnTheme" class="btn btn-theme" title="Alternar Tema Escuro Observatório / Claro Projetor (Tecla T)">
+          <span id="themeBtnLabel">☀️ Claro</span> <span class="kbd-hint">T</span>
+        </button>
+        <button id="btnAbout" class="btn btn-icon" title="Sobre o projeto, autores e como citar" aria-label="Sobre e Créditos">i</button>
+        <button id="btnShortcuts" class="btn btn-icon" title="Atalhos de teclado (?)" aria-label="Atalhos de teclado">?</button>
+        <button id="btnFullscreen" class="btn btn-icon" title="Tela cheia (Tecla F)" aria-label="Tela cheia">⛶</button>
         <button id="btnReset" class="btn btn-sm" title="Resetar para Presidente Prudente, 23/09, 15 cm (Tecla R)">Reset</button>
       </div>
     </header>
@@ -1575,7 +2449,7 @@
             <button id="togIndian" class="toggle-pill" title="Método dos Círculos Concêntricos (Tecla M)">
               <span class="dot"></span> Método Indiano <span class="kbd-hint">M</span>
             </button>
-            <button id="togSeasons" class="toggle-pill" title="Comparar curvas da sombra em 21/06, 23/09 e 18/12">
+            <button id="togSeasons" class="toggle-pill" title="Comparar curvas da sombra em 21/06, 23/09 e 21/12">
               <span class="dot"></span> 3 Estações
             </button>
             <button id="togAnalemma" class="toggle-pill" title="Trajetória da sombra ao longo do ano às 12:00 civis">
@@ -1595,8 +2469,20 @@
         </div>
 
         <div class="canvas-stage-wrap">
+          <div id="stageHudBadge" class="stage-hud-badge hidden" aria-live="polite"></div>
           <div class="board-frame">
             <canvas id="boardCanvas" aria-label="Prancha horizontal do gnômon de 40 por 40 centímetros"></canvas>
+          </div>
+          <div id="missionHud" class="mission-hud hidden" role="region" aria-label="Missão ativa">
+            <div class="mission-hud-text">
+              <span id="missionHudTag" class="mission-tag">🎯 Missão 1/5</span>
+              <span id="missionHudGoal">Objetivo da missão</span>
+            </div>
+            <div class="mission-hud-actions">
+              <button id="btnMissionHint" type="button" class="btn-hud">💡 Dica</button>
+              <button id="btnMissionNext" type="button" class="btn-hud btn-hud-next hidden">Próximo Desafio →</button>
+              <button id="btnMissionExit" type="button" class="btn-hud">✕ Sair</button>
+            </div>
           </div>
         </div>
 
@@ -1604,7 +2490,7 @@
         <div id="indianDock" class="indian-dock hidden">
           <div class="indian-row">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <strong style="font-size:11.5px;color:#9A3412;">Método Indiano:</strong>
+              <strong class="indian-dock-title">Método Indiano:</strong>
               <div class="radius-pills" role="group" aria-label="Raio do círculo concêntrico">
                 <button class="radius-btn" data-radius="12">R = 12 cm</button>
                 <button class="radius-btn active" data-radius="15">R = 15 cm</button>
@@ -1672,7 +2558,7 @@
             <canvas id="sideCanvas" aria-label="Corte lateral trigonométrico da haste H e sombra S"></canvas>
           </div>
           <div id="formulaBar" class="formula-bar mono">
-            <span>tan(h) = H / S = 20,0 / 15,40</span>
+            <span>tan(h) = H / S = 15,0 / 15,40</span>
             <strong>h = arctan(H/S) = 52,4°</strong>
           </div>
         </div>
@@ -1714,7 +2600,7 @@
             <div class="field-group">
               <div class="field-label">
                 <span>Cidades de Referência (Espaço)</span>
-                <button id="btnToggleCustomCoords" class="btn btn-sm" style="padding:2px 6px;font-size:10.5px;">Editar φ / λ</button>
+                <button id="btnToggleCustomCoords" class="btn btn-sm" style="padding:1.5px 6px;font-size:10px;">Editar φ / λ</button>
               </div>
               <div id="cityPills" class="city-pills"></div>
             </div>
@@ -1758,7 +2644,22 @@
               </div>
             </div>
 
-            <div id="cityPhysicsNote" style="font-size:11px;color:var(--text-muted);background:var(--bg-subtle);padding:5px 8px;border-radius:6px;border:1px solid var(--border-soft);">
+            <div id="monthStrip" class="month-strip" role="group" aria-label="Navegação rápida por mês do ano">
+              <button type="button" class="month-btn" data-month="1" title="Saltar para Janeiro">Jan</button>
+              <button type="button" class="month-btn" data-month="2" title="Saltar para Fevereiro">Fev</button>
+              <button type="button" class="month-btn" data-month="3" title="Saltar para Março">Mar</button>
+              <button type="button" class="month-btn" data-month="4" title="Saltar para Abril">Abr</button>
+              <button type="button" class="month-btn" data-month="5" title="Saltar para Maio">Mai</button>
+              <button type="button" class="month-btn" data-month="6" title="Saltar para Junho">Jun</button>
+              <button type="button" class="month-btn" data-month="7" title="Saltar para Julho">Jul</button>
+              <button type="button" class="month-btn" data-month="8" title="Saltar para Agosto">Ago</button>
+              <button type="button" class="month-btn active" data-month="9" title="Saltar para Setembro">Set</button>
+              <button type="button" class="month-btn" data-month="10" title="Saltar para Outubro">Out</button>
+              <button type="button" class="month-btn" data-month="11" title="Saltar para Novembro">Nov</button>
+              <button type="button" class="month-btn" data-month="12" title="Saltar para Dezembro">Dez</button>
+            </div>
+
+            <div id="cityPhysicsNote" class="physics-note">
               Presidente Prudente/SP: φ = -22,12° S, λ = -51,41° W (fuso λ₀ = -45° W).
             </div>
           </div>
@@ -1794,7 +2695,7 @@
               <div class="globe-notes">
                 <strong>Polos Geográficos vs. Magnéticos:</strong><br />
                 O eixo de rotação define o <strong>Norte e Sul Geográficos</strong>. O dipolo magnético terrestre é inclinado (~11°) e deriva ao longo das décadas.<br />
-                <span style="color:#991B1B;font-weight:600;">Detalhe de Física:</span> perto do Norte Geográfico fica o <strong>Polo Sul Magnético</strong> da Terra — por isso ele atrai o polo norte da agulha da bússola!
+                <span class="globe-phys-accent">Detalhe de Física:</span> perto do Norte Geográfico fica o <strong>Polo Sul Magnético</strong> da Terra — por isso ele atrai o polo norte da agulha da bússola!
               </div>
             </div>
 
@@ -1839,6 +2740,181 @@
   <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- MODAL: DESAFIOS INVESTIGATIVOS POE & MISSÕES -->
+  <div id="modalPoe" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="poeTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 id="poeTitle">🧪 Desafios Investigativos — Ciclo POE &amp; Missões</h2>
+          <span id="poeModalCount" class="stage-status-chip tabular">0/5 concluídos</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btnResetPoe" class="btn btn-sm" title="Limpar progresso salvo dos desafios">Resetar progresso</button>
+          <button class="btn btn-sm" data-close-modal="modalPoe">Fechar</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
+          Metodologia <strong>POE (Prever → Observar → Explicar)</strong>: o docente pode usar <strong>▶ Demonstrar</strong> ao vivo no projetor ou lançar <strong>🎯 Fazer Missão</strong> para os alunos investigarem e validarem em tempo real.
+        </p>
+
+        <div id="poeCardsContainer" class="poe-list">
+          <article class="poe-card" data-poe-card="1">
+            <div class="poe-card-head">
+              <div class="poe-card-title">
+                <span class="poe-num">1</span>
+                <span>Desafio 1 — O Meio-Dia que Não É às 12h00</span>
+              </div>
+              <span class="poe-status-pill">Pendente</span>
+            </div>
+            <div class="poe-prever"><strong>Prever:</strong> Por que em Presidente Prudente a sombra mínima no equinócio (23/09) não ocorre às 12:00 do relógio?</div>
+            <div class="poe-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-poe-demo="1">▶ Demonstrar (Professor)</button>
+              <button type="button" class="btn btn-sm btn-amber" data-poe-mission="1">🎯 Fazer Missão (Aluno)</button>
+            </div>
+            <details class="poe-explain">
+              <summary>▸ Explicar (Física do fenômeno)</summary>
+              <p>O atraso longitudinal (+25,6 min para 51,41° W vs. meridiano padrão 45° W) somado ao efeito da Equação do Tempo (-7,5 min no relógio civil em 23/09) desloca o Meio-Dia Solar Verdadeiro para ~12h18 civis.</p>
+            </details>
+          </article>
+
+          <article class="poe-card" data-poe-card="2">
+            <div class="poe-card-head">
+              <div class="poe-card-title">
+                <span class="poe-num">2</span>
+                <span>Desafio 2 — A Armadilha Intertropical (Sombra Invertida)</span>
+              </div>
+              <span class="poe-status-pill">Pendente</span>
+            </div>
+            <div class="poe-prever"><strong>Prever:</strong> Um livro do Hemisfério Norte diz que a sombra ao meio-dia sempre aponta para o mesmo lado. Em Presidente Prudente (-22,12° S), para onde aponta a sombra no Solstício de Verão (21/12)?</div>
+            <div class="poe-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-poe-demo="2">▶ Demonstrar (Professor)</button>
+              <button type="button" class="btn btn-sm btn-amber" data-poe-mission="2">🎯 Fazer Missão (Aluno)</button>
+            </div>
+            <details class="poe-explain">
+              <summary>▸ Explicar (Física do fenômeno)</summary>
+              <p>Entre o Equador e o Trópico de Capricórnio (-23,44°), o Sol culmina ligeiramente ao Sul do zênite em dezembro, projetando sombra curta para o Norte (e passa exatamente pelo Zênite duas vezes por ano).</p>
+            </details>
+          </article>
+
+          <article class="poe-card" data-poe-card="3">
+            <div class="poe-card-head">
+              <div class="poe-card-title">
+                <span class="poe-num">3</span>
+                <span>Desafio 3 — Norte Verdadeiro Sem Bússola (Método Indiano)</span>
+              </div>
+              <span class="poe-status-pill">Pendente</span>
+            </div>
+            <div class="poe-prever"><strong>Prever:</strong> Como determinar o eixo Norte–Sul Geográfico exato usando apenas uma haste vertical e o Sol?</div>
+            <div class="poe-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-poe-demo="3">▶ Demonstrar (Professor)</button>
+              <button type="button" class="btn btn-sm btn-amber" data-poe-mission="3">🎯 Fazer Missão (Aluno)</button>
+            </div>
+            <details class="poe-explain">
+              <summary>▸ Explicar (Física do fenômeno)</summary>
+              <p>Pela simetria diurna da altura solar em torno do meridiano, pontos de mesmo comprimento de sombra (P₁ e P₂ no círculo R) definem a direção Leste–Oeste, e sua mediatriz revela a Linha Meridiana (N–S).</p>
+            </details>
+          </article>
+
+          <article class="poe-card" data-poe-card="4">
+            <div class="poe-card-head">
+              <div class="poe-card-title">
+                <span class="poe-num">4</span>
+                <span>Desafio 4 — A Bússola "Mentirosa" e o Relógio de Sol</span>
+              </div>
+              <span class="poe-status-pill">Pendente</span>
+            </div>
+            <div class="poe-prever"><strong>Prever:</strong> O que acontece se alinharmos um Relógio de Sol em Presidente Prudente usando apenas uma bússola comum, sem corrigir a declinação magnética?</div>
+            <div class="poe-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-poe-demo="4">▶ Demonstrar (Professor)</button>
+              <button type="button" class="btn btn-sm btn-amber" data-poe-mission="4">🎯 Fazer Missão (Aluno)</button>
+            </div>
+            <details class="poe-explain">
+              <summary>▸ Explicar (Física do fenômeno)</summary>
+              <p>A declinação local (-20,8° W em 2026; era ~-11° W em 1950) gira o mostrador em ~21°, gerando erro sistemático superior a 1h20min (15°/h), corrigível por Az_geo = Az_mag + δ ou eliminado pelo gnômon.</p>
+            </details>
+          </article>
+
+          <article class="poe-card" data-poe-card="5">
+            <div class="poe-card-head">
+              <div class="poe-card-title">
+                <span class="poe-num">5</span>
+                <span>Desafio 5 — Engenharia do Kit 3D: O Erro da Haste Torta</span>
+              </div>
+              <span class="poe-status-pill">Pendente</span>
+            </div>
+            <div class="poe-prever"><strong>Prever:</strong> Na prática escolar com papelão, uma haste colada apenas 4° ou 5° fora do prumo altera muito a medida da altura solar?</div>
+            <div class="poe-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-poe-demo="5">▶ Demonstrar (Professor)</button>
+              <button type="button" class="btn btn-sm btn-amber" data-poe-mission="5">🎯 Fazer Missão (Aluno)</button>
+            </div>
+            <details class="poe-explain">
+              <summary>▸ Explicar (Física do fenômeno)</summary>
+              <p>Um pequeno desvio angular na verticalidade propaga erro de vários graus em arctan(H/S), justificando o encaixe rígido a 90° e o disco pinhole do Kit 3D desenvolvido no FabLab da FCT/UNESP.</p>
+            </details>
+          </article>
+        </div>
+
+        <div class="poe-limits-box">
+          <h3>🔬 Alfabetização Crítica — Limites do Modelo</h3>
+          <p style="margin:0 0 4px 0;">Todo modelo físico simplifica a realidade para destacar fenômenos essenciais. Neste simulador:</p>
+          <ul>
+            <li><strong>Horizonte plano ideal:</strong> não considera obstruções locais de relevo, árvores ou edifícios no pátio.</li>
+            <li><strong>Refração atmosférica média padrão:</strong> adota o critério astronômico padrão de <code>-0,833°</code> no nascer e pôr do Sol (sem variações locais de temperatura/pressão).</li>
+            <li><strong>Campo geomagnético (referência WMM2025):</strong> usa aproximação linear local da deriva secular para cada cidade de referência entre 1950 e 2026.</li>
+            <li><strong>Haste fina ideal:</strong> no pátio escolar real, a espessura da haste e a penumbra solar (<code>~0,53°</code>) borram a ponta da sombra — problema mitigado pelo <strong>disco pinhole</strong> e pelo encaixe rígido de <code>90°</code> do Kit 3D do FabLab FCT/UNESP.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SOBRE / CRÉDITOS -->
+  <div id="modalAbout" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="aboutTitle">Sobre o Projeto &amp; Créditos — Edição Didática FCT/UNESP</h2>
+        <button class="btn btn-sm" data-close-modal="modalAbout">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="about-meta-grid">
+          <div class="about-info-card">
+            <div class="ai-lbl">Autores</div>
+            <strong>Artur Novaes Gouveia</strong><br />
+            <strong>Matheus Kennedy Duarte Vieira</strong><br />
+            <span style="font-size:11.5px;color:var(--text-muted);">Licenciatura em Física — FCT/UNESP, Câmpus de Presidente Prudente</span>
+          </div>
+          <div class="about-info-card">
+            <div class="ai-lbl">Disciplina &amp; Docente</div>
+            <strong>Astronomia Básica</strong> (2026)<br />
+            <strong>Prof. Fernando Carlos Rodrigues Pinto</strong><br />
+            <span style="font-size:11.5px;color:var(--text-muted);">Transposição didática para o Ensino Médio</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Descrição do Projeto</h3>
+          <p style="margin:0;line-height:1.45;">
+            O <strong>Simulador Interativo de Gnômon v2.0 (2D/3D)</strong> foi desenvolvido em conjunto com o <strong>Kit Gnômon 3D</strong> impresso no <strong>FabLab da FCT/UNESP</strong> — composto por disco giratório graduado, berço dedicado para bússola, haste ortogonal a 90° e disco pinhole para reduzir o borramento da penumbra solar. Funciona 100% offline em arquivo único, permitindo explorar o Método Indiano, o Tempo Solar Verdadeiro, sombras intertropicais e a Declinação Magnética.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <h3 style="margin:0;">Como citar / Referência (ABNT)</h3>
+            <button id="btnCopyCitation" class="btn btn-sm btn-emerald">📋 Copiar referência</button>
+          </div>
+          <div id="citationText" class="cite-box">GOUVEIA, A. N.; VIEIRA, M. K. D. Simulador Interativo de Gnômon, Linha Meridiana e Declinação Magnética. Disciplina de Astronomia Básica (Prof. Fernando Carlos Rodrigues Pinto), Licenciatura em Física, FCT/UNESP Presidente Prudente, 2026. Disponível em: https://mkdv13.github.io/simulador-gnomon/</div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <a href="https://github.com/MKDV13/simulador-gnomon" target="_blank" rel="noopener noreferrer" class="btn btn-sm">↗ Repositório GitHub</a>
+          <button id="btnAboutOpenFablab" class="btn btn-sm btn-primary">🖨️ Abrir Kit FabLab 3D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: FABLAB 3D / ENSINO MÉDIO -->
   <div id="modalFablab" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fablabTitle">
     <div class="modal-dialog">
@@ -1850,7 +2926,7 @@
         <div class="modal-section">
           <h3>Do Protótipo FabLab 3D à Sala de Aula de Ensino Médio</h3>
           <p style="margin:0 0 6px 0;">
-            Modelado pela equipe e impresso em 3D no FabLab da FCT/UNESP em filamento não ferromagnético (PLA/PETG — que não interfere na agulha magnética), o kit conta com um disco giratório com encaixe dedicado para bússola (para alinhar referências ou medir a declinação magnética diretamente no disco) e um furo central para acoplar o pedestal/haste vertical do gnômon com ortogonalidade de 90° garantida. Para escolas sem acesso à impressora 3D, a mesma prática pode ser replicada com custo mínimo usando prancha de MDF/papelão (40 × 40 cm), vareta de madeira e esquadro escolar.
+            Modelado pela equipe e impresso em 3D no FabLab da FCT/UNESP em filamento não ferromagnético (PLA/PETG — que não interfere na agulha magnética), o kit conta com um disco giratório com encaixe dedicado para bússola (para alinhar referências ou medir a declinação magnética diretamente no disco), um furo central para acoplar o pedestal/haste vertical do gnômon com ortogonalidade de 90° garantida e disco pinhole para nitidez da sombra. Para escolas sem acesso à impressora 3D, a mesma prática pode ser replicada com custo mínimo usando prancha de MDF/papelão (40 × 40 cm), vareta de madeira e esquadro escolar.
           </p>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px;">
             <a id="stlDownloadLink" href="kit_gnomon_fablab.zip" download class="btn btn-primary">Baixar Kit 3D Completo (.ZIP com peças .STL)</a>
@@ -1913,16 +2989,16 @@
       <div class="modal-body">
         <table class="shortcut-table">
           <tbody>
-            <tr><td><span class="kbd-key">Espaço</span></td><td>Iniciar / Pausar a passagem do tempo</td></tr>
+            <tr><td><span class="kbd-key">Espaço</span></td><td>Play / Pause da passagem do tempo</td></tr>
             <tr><td><span class="kbd-key">N</span></td><td>Ir direto ao Meio-Dia Solar Verdadeiro</td></tr>
             <tr><td><span class="kbd-key">M</span></td><td>Ativar Método Indiano / avançar etapa (1 → 5)</td></tr>
             <tr><td><span class="kbd-key">B</span></td><td>Ligar / Desligar Bússola e Declinação Magnética</td></tr>
             <tr><td><span class="kbd-key">E</span></td><td>Ligar / Desligar Erro de Relógio de Sol</td></tr>
             <tr><td><span class="kbd-key">V</span></td><td>Alternar entre Prancha 2D e Domo Celeste 3D</td></tr>
-            <tr><td><span class="kbd-key">1</span> <span class="kbd-key">2</span> <span class="kbd-key">3</span> <span class="kbd-key">4</span></td><td>Presets: 23/09, 18/12, 21/06 e Sol no Zênite</td></tr>
-            <tr><td><span class="kbd-key">R</span></td><td>Resetar para padrão (Pres. Prudente, 23/09, 15 cm)</td></tr>
-            <tr><td><span class="kbd-key">F</span></td><td>Alternar modo Tela Cheia (projetor)</td></tr>
-            <tr><td><span class="kbd-key">Esc</span></td><td>Fechar janelas abertas</td></tr>
+            <tr><td><span class="kbd-key">T</span></td><td>Alternar Tema Escuro (Observatório) / Claro (Projetor)</td></tr>
+            <tr><td><span class="kbd-key">1</span> <span class="kbd-key">2</span> <span class="kbd-key">3</span> <span class="kbd-key">4</span> <span class="kbd-key">5</span></td><td>Datas canônicas: 20/03, 21/06, 23/09, 21/12 e Sol no Zênite</td></tr>
+            <tr><td><span class="kbd-key">R</span></td><td>Resetar padrão (Pres. Prudente, 23/09, H = 15,0 cm)</td></tr>
+            <tr><td><span class="kbd-key">F</span> / <span class="kbd-key">?</span> / <span class="kbd-key">Esc</span></td><td>Tela cheia / Atalhos / Fechar modais</td></tr>
           </tbody>
         </table>
       </div>
@@ -2152,6 +3228,16 @@
 
         // 2. Sunrise & sunset civil times (standard -0.833° atmospheric refraction) + geometric 0° for shadow bounds
         const REFR_ALT = -0.833;
+        const bisectAlt = (t0, t1, targetAlt, rising) => {
+          let a = t0, b = t1;
+          for (let i = 0; i < 25; i++) {
+            const mid = 0.5 * (a + b);
+            const above = computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > targetAlt;
+            if (rising ? above : !above) b = mid;
+            else a = mid;
+          }
+          return 0.5 * (a + b);
+        };
         let sunriseMin = null;
         let sunsetMin = null;
         let geomSunriseMin = null;
@@ -2159,42 +3245,10 @@
         let prevAlt = computeSolarState(year, month, day, 180, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
         for (let m = 190; m <= 1320; m += 10) {
           const curAlt = computeSolarState(year, month, day, m, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg;
-          if (sunriseMin === null && prevAlt <= REFR_ALT && curAlt > REFR_ALT) {
-            let a = m - 10, b = m;
-            for (let i = 0; i < 25; i++) {
-              const mid = 0.5 * (a + b);
-              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > REFR_ALT) b = mid;
-              else a = mid;
-            }
-            sunriseMin = 0.5 * (a + b);
-          }
-          if (sunsetMin === null && prevAlt > REFR_ALT && curAlt <= REFR_ALT) {
-            let a = m - 10, b = m;
-            for (let i = 0; i < 25; i++) {
-              const mid = 0.5 * (a + b);
-              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > REFR_ALT) a = mid;
-              else b = mid;
-            }
-            sunsetMin = 0.5 * (a + b);
-          }
-          if (geomSunriseMin === null && prevAlt <= 0 && curAlt > 0) {
-            let a = m - 10, b = m;
-            for (let i = 0; i < 25; i++) {
-              const mid = 0.5 * (a + b);
-              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) b = mid;
-              else a = mid;
-            }
-            geomSunriseMin = 0.5 * (a + b);
-          }
-          if (geomSunsetMin === null && prevAlt > 0 && curAlt <= 0) {
-            let a = m - 10, b = m;
-            for (let i = 0; i < 25; i++) {
-              const mid = 0.5 * (a + b);
-              if (computeSolarState(year, month, day, mid, latDeg, lonDeg, tzOffset, gnomonHeightCm).altDeg > 0) a = mid;
-              else b = mid;
-            }
-            geomSunsetMin = 0.5 * (a + b);
-          }
+          if (sunriseMin === null && prevAlt <= REFR_ALT && curAlt > REFR_ALT) sunriseMin = bisectAlt(m - 10, m, REFR_ALT, true);
+          if (sunsetMin === null && prevAlt > REFR_ALT && curAlt <= REFR_ALT) sunsetMin = bisectAlt(m - 10, m, REFR_ALT, false);
+          if (geomSunriseMin === null && prevAlt <= 0 && curAlt > 0) geomSunriseMin = bisectAlt(m - 10, m, 0, true);
+          if (geomSunsetMin === null && prevAlt > 0 && curAlt <= 0) geomSunsetMin = bisectAlt(m - 10, m, 0, false);
           prevAlt = curAlt;
         }
         if (sunriseMin === null) sunriseMin = 300;
@@ -2324,25 +3378,66 @@
         };
       }
 
-      function findZenithDate2026(latDeg, lonDeg, tzOffset) {
-        if (Math.abs(latDeg) > 23.45) return null;
-        let bestDate = null;
-        let bestAlt = -1;
+      function findZenithDates2026(latDeg, lonDeg, tzOffset) {
+        if (Math.abs(latDeg) > 23.45) return [];
+        const daily = [];
         for (let d = 0; d < 365; d++) {
           const dt = new Date(Date.UTC(2026, 0, 1 + d));
           const y = dt.getUTCFullYear();
           const m = dt.getUTCMonth() + 1;
           const day = dt.getUTCDate();
-          const s0 = computeSolarState(y, m, day, 720, latDeg, lonDeg, tzOffset, 20);
+          const s0 = computeSolarState(y, m, day, 720, latDeg, lonDeg, tzOffset, 15);
           const noon = 720 + s0.dtLong - s0.EoT;
-          const sn = computeSolarState(y, m, day, noon, latDeg, lonDeg, tzOffset, 20);
-          if (sn.altDeg > bestAlt) {
-            bestAlt = sn.altDeg;
-            bestDate = { year: y, month: m, day, noonMin: Math.round(noon), altDeg: sn.altDeg };
+          const sn = computeSolarState(y, m, day, noon, latDeg, lonDeg, tzOffset, 15);
+          daily.push({ d, year: y, month: m, day, noonMin: Math.round(noon), altDeg: sn.altDeg });
+        }
+        const peaks = [];
+        for (let i = 0; i < 365; i++) {
+          const prev = daily[(i + 364) % 365].altDeg;
+          const cur = daily[i].altDeg;
+          const next = daily[(i + 1) % 365].altDeg;
+          if (cur >= prev && cur >= next && cur >= 89.2) {
+            peaks.push(daily[i]);
           }
         }
-        return bestDate;
+        const merged = [];
+        peaks.sort((a, b) => b.altDeg - a.altDeg);
+        for (const p of peaks) {
+          const tooClose = merged.some(m => {
+            const diff = Math.abs(m.d - p.d);
+            return Math.min(diff, 365 - diff) < 25;
+          });
+          if (!tooClose) merged.push(p);
+          if (merged.length === 2) break;
+        }
+        merged.sort((a, b) => a.d - b.d);
+        return merged;
       }
+
+      function findZenithDate2026(latDeg, lonDeg, tzOffset) {
+        const list = findZenithDates2026(latDeg, lonDeg, tzOffset);
+        if (!list.length) return null;
+        return list.reduce((best, item) => (item.altDeg > best.altDeg ? item : best), list[0]);
+      }
+
+      // Deterministic starfield for 3D Celestial Dome (zero flicker across frames)
+      const STARS = (() => {
+        const arr = [];
+        let seed = 20260923;
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+        for (let i = 0; i < 96; i++) {
+          arr.push({
+            x: rand(),
+            y: rand() * 0.78,
+            r: 0.6 + rand() * 1.25,
+            a: 0.30 + rand() * 0.65
+          });
+        }
+        return arr;
+      })();
 
       // =========================================================================
       // 3. FORMATTING HELPERS (PT-BR COMMAS)
@@ -2389,10 +3484,15 @@
         return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       }
 
+      function fmtDM(month, day) {
+        return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
+      }
+
       // =========================================================================
-      // 4. APPLICATION STATE
+      // 4. APPLICATION STATE & THEME PALETTE
       // =========================================================================
       const state = {
+        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
         cityId: 'prudente',
         lat: -22.1178,
         lon: -51.4067,
@@ -2419,6 +3519,7 @@
         speed: 1,
         activeTab: 'local',
         guidedTimer: null,
+        demoAnim: null,
         lastDayKey: '',
         dayAnalysis: null,
         lastSeasonsKey: '',
@@ -2426,6 +3527,81 @@
         lastAnalemmaKey: '',
         analemmaCache: null
       };
+
+      const BASE_PALETTE = {
+        tipFill: '#0F172A', tipRing: '#F59E0B', hourDotTodo: '#64748B',
+        compassBorder: '#475569', pinLight: '#FEF3C7', sunFill: '#F59E0B'
+      };
+      const THEME_PALETTES = {
+        dark: {
+          ...BASE_PALETTE, dark: true,
+          boardOuter: '#060C19', boardBg: '#0B1222', boardFrameOuter: '#334155', boardFrameInner: 'rgba(56, 189, 248, 0.20)',
+          gridMajor: 'rgba(148, 163, 184, 0.30)', gridMinor: 'rgba(148, 163, 184, 0.16)', rulerText: '#94A3B8', halo: 'rgba(11, 18, 34, 0.92)',
+          shadowGlow: 'rgba(56, 189, 248, 0.28)', shadowCore: '#CBD5E1', penumbraFill: 'rgba(56, 189, 248, 0.16)', outOfBoardText: '#FCD34D',
+          curveFuture: 'rgba(148, 163, 184, 0.42)', curveElapsed: '#F59E0B', hourDotDone: '#F59E0B', hourText: '#CBD5E1',
+          seasonColors: ['#818CF8', '#34D399', '#FB7185'], legendBg: 'rgba(15, 23, 42, 0.92)', legendBorder: '#334155', legendText: '#F8FAFC', legendWarn: '#FDBA74',
+          analemmaStroke: '#A78BFA', analemmaFill: 'rgba(167, 139, 250, 0.15)', analemmaText: '#DDD6FE',
+          indianCircle: '#FB923C', indianSubCircle: 'rgba(148, 163, 184, 0.35)', indianText: '#FDBA74', indianDotStroke: '#0B1222',
+          meridian: '#10B981', meridianText: '#6EE7B7',
+          compassDialBg: 'rgba(15, 23, 42, 0.82)', compassTickMajor: '#F8FAFC', compassTickMinor: '#64748B',
+          magRed: '#F87171', magRedFill: '#EF4444', magRedStroke: '#991B1B', magRedText: '#FCA5A5',
+          magBlueFill: '#3B82F6', magBlueStroke: '#1D4ED8', magWedgeFill: 'rgba(248, 113, 113, 0.18)',
+          magPillBg: 'rgba(127, 29, 29, 0.92)', magPillBorder: '#F87171', magPillText: '#FEE2E2',
+          sundialArc: 'rgba(248, 113, 113, 0.18)', sundialTick: 'rgba(248, 113, 113, 0.78)', sundialLabel: '#FCA5A5',
+          sundialBoxBg: 'rgba(15, 23, 42, 0.94)', sundialBoxBorder: '#F87171', sundialText1: '#FCA5A5', sundialText2: '#F8FAFC', sundialText3: '#6EE7B7',
+          nightOverlay: 'rgba(2, 6, 23, 0.52)', nightText: '#E2E8F0', cardinalActive: '#34D399', cardinalInactive: '#94A3B8',
+          pinMid: '#F59E0B', pinDark: '#92400E', pinRing: '#F8FAFC', pinCore: '#0B1222', sunStroke: '#FDE68A', sunRay: '#FBBF24',
+          domeHorizonFill: 'rgba(15, 23, 42, 0.72)', domeHorizonStroke: '#475569', domeTickMajor: '#E2E8F0', domeTickMinor: '#64748B',
+          domeAxisNS: 'rgba(16, 185, 129, 0.65)', domeAxisEW: 'rgba(148, 163, 184, 0.35)', domeBoardFill: '#0E1A30', domeBoardStroke: '#475569',
+          domeGrid: 'rgba(148, 163, 184, 0.22)', domeRing: 'rgba(148, 163, 184, 0.28)', domePV: 'rgba(148, 163, 184, 0.34)',
+          domeMeridian: 'rgba(16, 185, 129, 0.85)', domeZenith: '#10B981', domeZenithText: '#6EE7B7', domeArc: 'rgba(245, 158, 11, 0.92)',
+          domeShadow: '#E2E8F0', domeShadowGlow: 'rgba(56, 189, 248, 0.35)', domeRay: 'rgba(251, 191, 36, 0.88)', domeRod: '#F59E0B',
+          domeCardNS: '#34D399', domeCardEW: '#CBD5E1', domeHint: 'rgba(203, 213, 225, 0.82)',
+          sideBg: '#0B1222', sideGroundFill: '#111C33', sideGroundStroke: '#475569', sideRefDash: '#64748B', sideSquare: '#94A3B8',
+          sideRod: '#F59E0B', sideRodTilt: '#F87171', sideLabelH: '#FCD34D', sideLabelHTilt: '#FCA5A5', sideShadow: '#CBD5E1', sideRay: '#F59E0B',
+          sideLabelAngle: '#FCD34D', sideLabelAngleTilt: '#FCA5A5', sideLabelS: '#E2E8F0', sideLabelSTilt: '#FCA5A5', sideNightText: '#94A3B8',
+          globeBg: '#0B1222', globeFieldLine: 'rgba(56, 189, 248, 0.44)', globeEarth0: '#38BDF8', globeEarth1: '#0284C7', globeEarth2: '#0C4A6E',
+          globeEarthStroke: '#7DD3FC', globeLand: 'rgba(52, 211, 153, 0.62)', globeEquator: 'rgba(248, 250, 252, 0.36)',
+          globeAxis: '#10B981', globeAxisText: '#6EE7B7', globeMagS: '#3B82F6', globeMagN: '#EF4444', globeMagBorder: '#F8FAFC',
+          globeSmagText: '#93C5FD', globeNmagText: '#FCA5A5'
+        },
+        light: {
+          ...BASE_PALETTE, dark: false,
+          boardOuter: '#E8EEF5', boardBg: '#FAF8F3', boardFrameOuter: '#7C6A55', boardFrameInner: 'rgba(148, 163, 184, 0.45)',
+          gridMajor: 'rgba(148, 163, 184, 0.44)', gridMinor: 'rgba(203, 213, 225, 0.56)', rulerText: '#64748B', halo: 'rgba(250, 248, 243, 0.94)',
+          shadowGlow: 'rgba(15, 23, 42, 0.08)', shadowCore: '#0F172A', penumbraFill: 'rgba(30, 41, 59, 0.16)', outOfBoardText: '#0F172A',
+          curveFuture: 'rgba(100, 116, 139, 0.55)', curveElapsed: '#D97706', hourDotDone: '#B45309', hourText: '#475569',
+          seasonColors: ['#4F46E5', '#059669', '#E11D48'], legendBg: 'rgba(255, 255, 255, 0.93)', legendBorder: '#CBD5E1', legendText: '#0F172A', legendWarn: '#9A3412',
+          analemmaStroke: '#7C3AED', analemmaFill: 'rgba(124, 58, 237, 0.09)', analemmaText: '#5B21B6',
+          indianCircle: '#EA580C', indianSubCircle: 'rgba(148, 163, 184, 0.55)', indianText: '#9A3412', indianDotStroke: '#FFFFFF',
+          meridian: '#059669', meridianText: '#065F46',
+          compassDialBg: 'rgba(255, 255, 255, 0.78)', compassTickMajor: '#0F172A', compassTickMinor: '#94A3B8',
+          magRed: '#DC2626', magRedFill: '#DC2626', magRedStroke: '#7F1D1D', magRedText: '#991B1B',
+          magBlueFill: '#2563EB', magBlueStroke: '#1E3A8A', magWedgeFill: 'rgba(220, 38, 38, 0.16)',
+          magPillBg: 'rgba(254, 226, 226, 0.95)', magPillBorder: '#DC2626', magPillText: '#991B1B',
+          sundialArc: 'rgba(220, 38, 38, 0.12)', sundialTick: 'rgba(220, 38, 38, 0.68)', sundialLabel: '#991B1B',
+          sundialBoxBg: 'rgba(255, 255, 255, 0.96)', sundialBoxBorder: '#DC2626', sundialText1: '#991B1B', sundialText2: '#1E293B', sundialText3: '#065F46',
+          nightOverlay: 'rgba(15, 23, 42, 0.14)', nightText: '#1E293B', cardinalActive: '#059669', cardinalInactive: '#64748B',
+          pinMid: '#D97706', pinDark: '#78350F', pinRing: '#FFFFFF', pinCore: '#0F172A', sunStroke: '#B45309', sunRay: '#D97706',
+          domeHorizonFill: 'rgba(226, 232, 240, 0.68)', domeHorizonStroke: '#64748B', domeTickMajor: '#0F172A', domeTickMinor: '#94A3B8',
+          domeAxisNS: 'rgba(5, 150, 105, 0.60)', domeAxisEW: 'rgba(100, 116, 139, 0.45)', domeBoardFill: '#FAF8F3', domeBoardStroke: '#94A3B8',
+          domeGrid: 'rgba(203, 213, 225, 0.58)', domeRing: 'rgba(100, 116, 139, 0.34)', domePV: 'rgba(100, 116, 139, 0.42)',
+          domeMeridian: 'rgba(5, 150, 105, 0.85)', domeZenith: '#059669', domeZenithText: '#065F46', domeArc: 'rgba(217, 119, 6, 0.88)',
+          domeShadow: '#0F172A', domeShadowGlow: 'rgba(15, 23, 42, 0.10)', domeRay: 'rgba(217, 119, 6, 0.82)', domeRod: '#B45309',
+          domeCardNS: '#059669', domeCardEW: '#334155', domeHint: 'rgba(51, 65, 85, 0.88)',
+          sideBg: '#FCFDFE', sideGroundFill: '#F1F5F9', sideGroundStroke: '#64748B', sideRefDash: '#94A3B8', sideSquare: '#475569',
+          sideRod: '#B45309', sideRodTilt: '#DC2626', sideLabelH: '#92400E', sideLabelHTilt: '#991B1B', sideShadow: '#0F172A', sideRay: '#D97706',
+          sideLabelAngle: '#B45309', sideLabelAngleTilt: '#991B1B', sideLabelS: '#0F172A', sideLabelSTilt: '#991B1B', sideNightText: '#64748B',
+          globeBg: '#FFFFFF', globeFieldLine: 'rgba(37, 99, 235, 0.34)', globeEarth0: '#E0F2FE', globeEarth1: '#BAE6FD', globeEarth2: '#7DD3FC',
+          globeEarthStroke: '#0284C7', globeLand: 'rgba(16, 185, 129, 0.48)', globeEquator: 'rgba(15, 23, 42, 0.28)',
+          globeAxis: '#059669', globeAxisText: '#065F46', globeMagS: '#2563EB', globeMagN: '#DC2626', globeMagBorder: '#0F172A',
+          globeSmagText: '#1E40AF', globeNmagText: '#991B1B'
+        }
+      };
+
+      function getThemePalette() {
+        return THEME_PALETTES[state.theme] || THEME_PALETTES.dark;
+      }
 
       function getCurrentCity() {
         return CITIES.find(c => c.id === state.cityId) || null;
@@ -2453,15 +3629,15 @@
         const key = `${state.lat.toFixed(4)}|${state.lon.toFixed(4)}|${state.tz}|${state.gnomonHeightCm.toFixed(1)}`;
         if (key !== state.lastSeasonsKey || !state.seasonsCache) {
           const defs = [
-            { label: '21/06', month: 6, day: 21, color: '#4F46E5' },
-            { label: '23/09', month: 9, day: 23, color: '#059669' },
-            { label: '18/12', month: 12, day: 18, color: '#E11D48' }
+            { label: '21/06', month: 6, day: 21, idx: 0 },
+            { label: '23/09', month: 9, day: 23, idx: 1 },
+            { label: '21/12', month: 12, day: 21, idx: 2 }
           ];
           state.seasonsCache = defs.map(def => {
             const analysis = computeDayAnalysis(2026, def.month, def.day, state.lat, state.lon, state.tz, state.gnomonHeightCm, 15);
             return {
               label: def.label,
-              color: def.color,
+              idx: def.idx,
               curve: analysis.shadowCurve,
               noonPt: analysis.noonState
             };
@@ -2498,91 +3674,30 @@
       // =========================================================================
       // 5. DOM REFERENCES
       // =========================================================================
-      const els = {
-        boardCanvas: document.getElementById('boardCanvas'),
-        sideCanvas: document.getElementById('sideCanvas'),
-        globeCanvas: document.getElementById('globeCanvas'),
-        btnView2D: document.getElementById('btnView2D'),
-        btnView3D: document.getElementById('btnView3D'),
-        btnResetCam3D: document.getElementById('btnResetCam3D'),
-        togGrid: document.getElementById('togGrid'),
-        togPenumbra: document.getElementById('togPenumbra'),
-        togIndian: document.getElementById('togIndian'),
-        togSeasons: document.getElementById('togSeasons'),
-        togAnalemma: document.getElementById('togAnalemma'),
-        togCompass: document.getElementById('togCompass'),
-        togSundial: document.getElementById('togSundial'),
-        stageBoardBadge: document.getElementById('stageBoardBadge'),
-        indianDock: document.getElementById('indianDock'),
-        indianWarn: document.getElementById('indianWarn'),
-        indianWarnText: document.getElementById('indianWarnText'),
-        indianReadout: document.getElementById('indianReadout'),
-        btnGuidedIndian: document.getElementById('btnGuidedIndian'),
-        btnAutoFitH: document.getElementById('btnAutoFitH'),
-        metAlt: document.getElementById('metAlt'),
-        metAltSub: document.getElementById('metAltSub'),
-        metAz: document.getElementById('metAz'),
-        metAzSub: document.getElementById('metAzSub'),
-        metHInline: document.getElementById('metHInline'),
-        metShadow: document.getElementById('metShadow'),
-        metPenumbra: document.getElementById('metPenumbra'),
-        metDecl: document.getElementById('metDecl'),
-        metSeason: document.getElementById('metSeason'),
-        sideDirBadge: document.getElementById('sideDirBadge'),
-        formulaBar: document.getElementById('formulaBar'),
-        sunRiseSetBadge: document.getElementById('sunRiseSetBadge'),
-        lblTz: document.getElementById('lblTz'),
-        valCivil: document.getElementById('valCivil'),
-        valSolar: document.getElementById('valSolar'),
-        valNoon: document.getElementById('valNoon'),
-        timeDecomp: document.getElementById('timeDecomp'),
-        tabBtnLocal: document.getElementById('tabBtnLocal'),
-        tabBtnCompass: document.getElementById('tabBtnCompass'),
-        tabLocal: document.getElementById('tabLocal'),
-        tabCompass: document.getElementById('tabCompass'),
-        cityPills: document.getElementById('cityPills'),
-        btnToggleCustomCoords: document.getElementById('btnToggleCustomCoords'),
-        customCoordsBox: document.getElementById('customCoordsBox'),
-        inpLat: document.getElementById('inpLat'),
-        inpLon: document.getElementById('inpLon'),
-        inpTz: document.getElementById('inpTz'),
-        inpDate: document.getElementById('inpDate'),
-        inpHeight: document.getElementById('inpHeight'),
-        lblHeight: document.getElementById('lblHeight'),
-        inpTilt: document.getElementById('inpTilt'),
-        lblTilt: document.getElementById('lblTilt'),
-        btnResetTilt: document.getElementById('btnResetTilt'),
-        cityPhysicsNote: document.getElementById('cityPhysicsNote'),
-        lblMagYear: document.getElementById('lblMagYear'),
-        valMagDecl: document.getElementById('valMagDecl'),
-        valMagRule: document.getElementById('valMagRule'),
-        valSundialErr: document.getElementById('valSundialErr'),
-        inpMagYear: document.getElementById('inpMagYear'),
-        lblMagDrift: document.getElementById('lblMagDrift'),
-        btnTabToggleCompass: document.getElementById('btnTabToggleCompass'),
-        btnTabToggleSundial: document.getElementById('btnTabToggleSundial'),
-        btnPlay: document.getElementById('btnPlay'),
-        btnNoon: document.getElementById('btnNoon'),
-        timeSlider: document.getElementById('timeSlider'),
-        timelineMarkers: document.getElementById('timelineMarkers'),
-        footerClock: document.getElementById('footerClock'),
-        btnMinus1: document.getElementById('btnMinus1'),
-        btnPlus1: document.getElementById('btnPlus1'),
-        toast: document.getElementById('toast'),
-        btnFablab: document.getElementById('btnFablab'),
-        btnShortcuts: document.getElementById('btnShortcuts'),
-        btnFullscreen: document.getElementById('btnFullscreen'),
-        btnReset: document.getElementById('btnReset'),
-        specHeight: document.getElementById('specHeight'),
-        btnApplySpecH: document.getElementById('btnApplySpecH')
-      };
+      const DOM_IDS = [
+        'boardCanvas', 'sideCanvas', 'globeCanvas', 'stageHudBadge', 'missionHud', 'missionHudTag', 'missionHudGoal',
+        'btnMissionHint', 'btnMissionNext', 'btnMissionExit', 'btnPoe', 'poeProgressBadge', 'poeModalCount',
+        'poeCardsContainer', 'btnResetPoe', 'btnTheme', 'themeBtnLabel', 'btnAbout', 'btnCopyCitation',
+        'citationText', 'btnAboutOpenFablab', 'btnView2D', 'btnView3D', 'btnResetCam3D', 'togGrid', 'togPenumbra',
+        'togIndian', 'togSeasons', 'togAnalemma', 'togCompass', 'togSundial', 'stageBoardBadge', 'indianDock',
+        'indianWarn', 'indianWarnText', 'indianReadout', 'btnGuidedIndian', 'btnAutoFitH', 'metAlt', 'metAltSub',
+        'metAz', 'metAzSub', 'metHInline', 'metShadow', 'metPenumbra', 'metDecl', 'metSeason', 'sideDirBadge',
+        'formulaBar', 'sunRiseSetBadge', 'lblTz', 'valCivil', 'valSolar', 'valNoon', 'timeDecomp', 'tabBtnLocal',
+        'tabBtnCompass', 'tabLocal', 'tabCompass', 'cityPills', 'monthStrip', 'btnToggleCustomCoords',
+        'customCoordsBox', 'inpLat', 'inpLon', 'inpTz', 'inpDate', 'inpHeight', 'lblHeight', 'inpTilt', 'lblTilt',
+        'btnResetTilt', 'cityPhysicsNote', 'lblMagYear', 'valMagDecl', 'valMagRule', 'valSundialErr', 'inpMagYear',
+        'lblMagDrift', 'btnTabToggleCompass', 'btnTabToggleSundial', 'btnPlay', 'btnNoon', 'timeSlider',
+        'timelineMarkers', 'footerClock', 'btnMinus1', 'btnPlus1', 'toast', 'btnFablab', 'btnShortcuts',
+        'btnFullscreen', 'btnReset', 'specHeight', 'btnApplySpecH'
+      ];
+      const els = Object.fromEntries(DOM_IDS.map(id => [id, document.getElementById(id)]));
 
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, durationMs = 3800) {
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 3600);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), durationMs);
       }
 
       // =========================================================================
@@ -2623,15 +3738,16 @@
         const info = fitCanvasToBox(els.boardCanvas, true);
         if (!info) return;
         const { ctx, w, h } = info;
+        const pal = getThemePalette();
         const cx = w / 2;
         const cy = h / 2;
         const scale = (Math.min(w, h) / 2) / VIEW_HALF_CM; // px per cm
         const toPx = (xCm, yCm) => [cx + xCm * scale, cy - yCm * scale];
         const boardPx = BOARD_HALF_CM * scale;
-        const drawHaloText = (text, x, y, halo = 'rgba(250, 248, 243, 0.92)') => {
+        const drawHaloText = (text, x, y, halo = pal.halo) => {
           ctx.save();
           ctx.lineJoin = 'round';
-          ctx.lineWidth = 3.5;
+          ctx.lineWidth = 3.6;
           ctx.strokeStyle = halo;
           ctx.strokeText(text, x, y);
           ctx.fillText(text, x, y);
@@ -2641,16 +3757,21 @@
         ctx.clearRect(0, 0, w, h);
 
         // Outer margin background
-        ctx.fillStyle = '#F1F5F9';
+        ctx.fillStyle = pal.boardOuter;
         ctx.fillRect(0, 0, w, h);
 
-        // Physical 40x40 cm board background
+        // Physical 40x40 cm board background + subtle technical frame
         ctx.save();
-        ctx.fillStyle = '#FAF8F3';
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = pal.boardBg;
         ctx.fillRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+
+        // Outer frame border (wood/slate in light, technical blueprint trim in dark)
+        ctx.strokeStyle = pal.boardFrameOuter;
+        ctx.lineWidth = 2.2;
         ctx.strokeRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
+        ctx.strokeStyle = pal.boardFrameInner;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx - boardPx + 3, cy - boardPx + 3, boardPx * 2 - 6, boardPx * 2 - 6);
 
         // Clip interior of board for grid, locus curve, circles, shadow
         ctx.beginPath();
@@ -2661,7 +3782,7 @@
         if (state.showGrid) {
           for (let cm = -18; cm <= 18; cm += 2) {
             const isMajor = cm % 10 === 0;
-            ctx.strokeStyle = isMajor ? 'rgba(148, 163, 184, 0.42)' : 'rgba(203, 213, 225, 0.52)';
+            ctx.strokeStyle = isMajor ? pal.gridMajor : pal.gridMinor;
             ctx.lineWidth = isMajor ? 1 : 0.7;
             const [vx] = toPx(cm, 0);
             const [, hy] = toPx(0, cm);
@@ -2678,7 +3799,7 @@
         }
 
         // Ruler scale along bottom & left edges of board
-        ctx.fillStyle = '#64748B';
+        ctx.fillStyle = pal.rulerText;
         ctx.font = '600 9.5px ' + getComputedStyle(document.body).fontFamily;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
@@ -2703,11 +3824,11 @@
             ctx.beginPath();
             ctx.arc(cx, cy, R * scale, 0, Math.PI * 2);
             if (isSelected) {
-              ctx.strokeStyle = '#EA580C';
+              ctx.strokeStyle = pal.indianCircle;
               ctx.lineWidth = 1.9;
               ctx.setLineDash([6, 4]);
             } else {
-              ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+              ctx.strokeStyle = pal.indianSubCircle;
               ctx.lineWidth = 1.0;
               ctx.setLineDash([3, 4]);
             }
@@ -2716,18 +3837,20 @@
 
             if (isSelected) {
               const [lx, ly] = toPx(R * 0.707, -R * 0.707);
-              ctx.fillStyle = '#C2410C';
+              ctx.fillStyle = pal.indianText;
               ctx.font = '700 10px system-ui, sans-serif';
               ctx.textAlign = 'left';
-              ctx.fillText(`R = ${R} cm`, lx + 4, ly + 10);
+              ctx.textBaseline = 'middle';
+              drawHaloText(`R = ${R} cm`, lx + 4, ly + 8);
             }
           });
         }
 
-        // 3 SEASONS COMPARATOR (21/06, 23/09, 18/12)
+        // 3 SEASONS COMPARATOR (21/06, 23/09, 21/12)
         if (state.showSeasons) {
           const seasons = ensureSeasonsCache();
           seasons.forEach(season => {
+            const sCol = pal.seasonColors[season.idx];
             if (season.curve.length > 1) {
               ctx.beginPath();
               season.curve.forEach((pt, idx) => {
@@ -2735,7 +3858,7 @@
                 if (idx === 0) ctx.moveTo(px, py);
                 else ctx.lineTo(px, py);
               });
-              ctx.strokeStyle = season.color;
+              ctx.strokeStyle = sCol;
               ctx.lineWidth = 2.0;
               ctx.stroke();
 
@@ -2743,9 +3866,9 @@
                 const [nx, ny] = toPx(season.noonPt.xCm, season.noonPt.yCm);
                 ctx.beginPath();
                 ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
-                ctx.fillStyle = season.color;
+                ctx.fillStyle = sCol;
                 ctx.fill();
-                ctx.fillStyle = season.color;
+                ctx.fillStyle = sCol;
                 ctx.font = '700 9.5px system-ui, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = season.noonPt.yCm > 0 ? 'bottom' : 'top';
@@ -2754,13 +3877,13 @@
             }
           });
 
-          // Compact legend box at bottom-right of board (lifts above LINHA MERIDIANA if bottom-right label is active)
+          // Compact legend box at bottom-right of board
           const meridianAtBottom = state.indianActive && state.indianStep >= 5 && day.canIntersect && state.showSundialError;
           ctx.font = '700 9.5px system-ui, sans-serif';
           const legEntries = seasons.map(s => {
             const outOfBoard = !s.noonPt || !s.noonPt.aboveHorizon || s.noonPt.shadowLengthCm > BOARD_HALF_CM;
             return {
-              color: s.color,
+              color: pal.seasonColors[s.idx],
               outOfBoard,
               text: outOfBoard ? `${s.label} (fora c/ H atual)` : s.label
             };
@@ -2770,8 +3893,8 @@
           const legH = 44;
           const lx = cx + boardPx - legW - 6;
           const ly = cy + boardPx - legH - (meridianAtBottom ? 36 : 16);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
-          ctx.strokeStyle = '#CBD5E1';
+          ctx.fillStyle = pal.legendBg;
+          ctx.strokeStyle = pal.legendBorder;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.roundRect(lx, ly, legW, legH, 5);
@@ -2785,7 +3908,7 @@
             ctx.strokeStyle = e.color;
             ctx.lineWidth = 2.2;
             ctx.stroke();
-            ctx.fillStyle = e.outOfBoard ? '#9A3412' : '#0F172A';
+            ctx.fillStyle = e.outOfBoard ? pal.legendWarn : pal.legendText;
             ctx.font = '700 9.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
@@ -2804,9 +3927,9 @@
               else ctx.lineTo(px, py);
             });
             ctx.closePath();
-            ctx.fillStyle = 'rgba(124, 58, 237, 0.08)';
+            ctx.fillStyle = pal.analemmaFill;
             ctx.fill();
-            ctx.strokeStyle = '#7C3AED';
+            ctx.strokeStyle = pal.analemmaStroke;
             ctx.lineWidth = 2.0;
             ctx.stroke();
 
@@ -2817,12 +3940,12 @@
               const [ax, ay] = toPx(cur12.xCm, cur12.yCm);
               ctx.beginPath();
               ctx.arc(ax, ay, 4.8, 0, Math.PI * 2);
-              ctx.fillStyle = '#7C3AED';
+              ctx.fillStyle = pal.analemmaStroke;
               ctx.fill();
-              ctx.strokeStyle = '#FFFFFF';
+              ctx.strokeStyle = pal.indianDotStroke;
               ctx.lineWidth = 1.6;
               ctx.stroke();
-              ctx.fillStyle = '#5B21B6';
+              ctx.fillStyle = pal.analemmaText;
               ctx.font = '700 10px monospace';
               ctx.textAlign = 'left';
               ctx.textBaseline = 'bottom';
@@ -2833,14 +3956,13 @@
 
         // Daily Shadow Locus Curve
         if (day.shadowCurve.length > 1) {
-          // Full theoretical day curve (dashed light slate)
           ctx.beginPath();
           day.shadowCurve.forEach((pt, idx) => {
             const [px, py] = toPx(pt.xCm, pt.yCm);
             if (idx === 0) ctx.moveTo(px, py);
             else ctx.lineTo(px, py);
           });
-          ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+          ctx.strokeStyle = pal.curveFuture;
           ctx.lineWidth = 1.6;
           ctx.setLineDash([4, 3]);
           ctx.stroke();
@@ -2855,8 +3977,8 @@
               if (idx === 0) ctx.moveTo(px, py);
               else ctx.lineTo(px, py);
             });
-            ctx.strokeStyle = '#D97706';
-            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = pal.curveElapsed;
+            ctx.lineWidth = 2.3;
             ctx.stroke();
           }
 
@@ -2869,12 +3991,12 @@
               const [hx, hy] = toPx(hPt.xCm, hPt.yCm);
               ctx.beginPath();
               ctx.arc(hx, hy, 2.3, 0, Math.PI * 2);
-              ctx.fillStyle = hr * 60 <= state.civilMinutes ? '#B45309' : '#64748B';
+              ctx.fillStyle = hr * 60 <= state.civilMinutes ? pal.hourDotDone : pal.hourDotTodo;
               ctx.fill();
-              ctx.fillStyle = '#475569';
+              ctx.fillStyle = pal.hourText;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'bottom';
-              ctx.fillText(`${hr}h`, hx, hy - 4);
+              drawHaloText(`${hr}h`, hx, hy - 4);
             }
           }
         }
@@ -2882,13 +4004,11 @@
         // SUNDIAL ERROR MODE: Geographic 6h-18h dial vs Magnetic rotated dial
         if (state.showSundialError) {
           const declRad = getDeclMag() * DEG;
-          // True Geographic noon direction (south or north based on shadow)
-          const noonDirY = day.noonState.yCm <= 0 ? -1 : 1; // standard southern-facing shadow in prudente is -1 (South)
+          const noonDirY = day.noonState.yCm <= 0 ? -1 : 1;
           const dialR = 16.5 * scale;
 
-          // Emerald Geographic Reference Meridian & Noon ray
           ctx.save();
-          ctx.strokeStyle = 'rgba(5, 150, 105, 0.75)';
+          ctx.strokeStyle = pal.dark ? 'rgba(16, 185, 129, 0.80)' : 'rgba(5, 150, 105, 0.75)';
           ctx.lineWidth = 2;
           ctx.setLineDash([6, 3]);
           ctx.beginPath();
@@ -2897,36 +4017,31 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Crimson Rotated Magnetic Dial (rotated by delta_mag clockwise)
           ctx.save();
           ctx.translate(cx, cy);
-          ctx.rotate(declRad); // negative decl rotates CCW -> West of North
+          ctx.rotate(declRad);
 
-          // Shaded error sector between Geographic Meridian and Magnetic Meridian
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.arc(0, 0, dialR * 0.72, -Math.PI / 2, -Math.PI / 2 - declRad, declRad > 0);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fillStyle = pal.sundialArc;
           ctx.fill();
 
-          // Error sector on shadow side
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.arc(0, 0, dialR * 0.72, Math.PI / 2, Math.PI / 2 - declRad, declRad > 0);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fillStyle = pal.sundialArc;
           ctx.fill();
 
-          // Hour ticks on erroneous compass-aligned dial (6h to 18h)
-          ctx.strokeStyle = 'rgba(220, 38, 38, 0.65)';
-          ctx.fillStyle = '#991B1B';
+          ctx.strokeStyle = pal.sundialTick;
+          ctx.fillStyle = pal.sundialLabel;
           ctx.font = '700 9.5px monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           for (let hOffset = -5; hOffset <= 5; hOffset++) {
             const hrAngle = (hOffset * 15) * DEG;
-            // Shadow points roughly toward noonDirY; hour marks fan along shadow side
             const baseAng = noonDirY < 0 ? Math.PI / 2 : -Math.PI / 2;
             const ang = baseAng - (noonDirY < 0 ? hrAngle : -hrAngle);
             const r1 = dialR * 0.86;
@@ -2937,7 +4052,7 @@
             ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
             ctx.stroke();
             if (hOffset === 0 || Math.abs(hOffset) === 3) {
-              ctx.fillText(`${12 + hOffset}h*`, Math.cos(ang) * (dialR + 10), Math.sin(ang) * (dialR + 10));
+              drawHaloText(`${12 + hOffset}h*`, Math.cos(ang) * (dialR + 10), Math.sin(ang) * (dialR + 10));
             }
           }
           ctx.restore();
@@ -2951,21 +4066,28 @@
           const showSmin = step >= 3 || (step >= 1 && state.civilMinutes >= day.noonMin);
           const showP2 = step >= 4 || (step >= 1 && state.civilMinutes >= day.t2);
 
-          // Step 5: Chord P1-P2, Midpoint M, Right angle square, True Meridian Line
+          const drawPointDot = (x, y, r, fill, lw = 1.5) => {
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = pal.indianDotStroke;
+            ctx.lineWidth = lw;
+            ctx.stroke();
+          };
+
           if (step >= 5 && day.P1 && day.P2 && day.M && day.bisectorDir) {
             const [p1x, p1y] = toPx(day.P1.xCm, day.P1.yCm);
             const [p2x, p2y] = toPx(day.P2.xCm, day.P2.yCm);
             const [mx, my] = toPx(day.M.xCm, day.M.yCm);
 
-            // Chord P1 - P2 (East-West line)
             ctx.beginPath();
             ctx.moveTo(p1x, p1y);
             ctx.lineTo(p2x, p2y);
-            ctx.strokeStyle = '#EA580C';
+            ctx.strokeStyle = pal.indianCircle;
             ctx.lineWidth = 2.4;
             ctx.stroke();
 
-            // Perpendicular Bisector = True Meridian (Geographic N-S)
             const { nx, ny } = day.bisectorDir;
             const span = 22;
             const [bx1, by1] = toPx(day.M.xCm - nx * span, day.M.yCm - ny * span);
@@ -2973,11 +4095,10 @@
             ctx.beginPath();
             ctx.moveTo(bx1, by1);
             ctx.lineTo(bx2, by2);
-            ctx.strokeStyle = '#059669';
+            ctx.strokeStyle = pal.meridian;
             ctx.lineWidth = 2.8;
             ctx.stroke();
 
-            // 90° square symbol at M
             const ux = (p2x - p1x) / Math.hypot(p2x - p1x, p2y - p1y);
             const uy = (p2y - p1y) / Math.hypot(p2x - p1x, p2y - p1y);
             const vx = -uy;
@@ -2987,69 +4108,40 @@
             ctx.moveTo(mx + ux * sq, my + uy * sq);
             ctx.lineTo(mx + ux * sq + vx * sq, my + uy * sq + vy * sq);
             ctx.lineTo(mx + vx * sq, my + vy * sq);
-            ctx.strokeStyle = '#059669';
+            ctx.strokeStyle = pal.meridian;
             ctx.lineWidth = 1.6;
             ctx.stroke();
 
-            // Midpoint M dot & label
-            ctx.beginPath();
-            ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#059669';
-            ctx.fill();
-            ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-
-            ctx.fillStyle = '#065F46';
+            drawPointDot(mx, my, 4.5, pal.meridian, 1.5);
+            ctx.fillStyle = pal.meridianText;
             ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'bottom';
             drawHaloText('M (Ponto Médio)', mx - 7, my - 4);
 
-            // Label Linha Meridiana (moves to bottom-right if Sundial Error box is at top)
             ctx.save();
-            ctx.fillStyle = '#059669';
+            ctx.fillStyle = pal.meridianText;
             ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
-            if (state.showSundialError) {
-              ctx.textBaseline = 'bottom';
-              drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy + boardPx - 18);
-            } else {
-              ctx.textBaseline = 'top';
-              drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, cy - boardPx + 6);
-            }
+            ctx.textBaseline = state.showSundialError ? 'bottom' : 'top';
+            drawHaloText('LINHA MERIDIANA (N–S)', cx + 6, state.showSundialError ? cy + boardPx - 18 : cy - boardPx + 6);
             ctx.restore();
           }
 
-          // Point S_min
           if (showSmin && day.noonState.aboveHorizon) {
             const [sx, sy] = toPx(day.noonState.xCm, day.noonState.yCm);
-            ctx.beginPath();
-            ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#059669';
-            ctx.fill();
-            ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.fillStyle = '#065F46';
+            drawPointDot(sx, sy, 4.5, pal.meridian, 1.5);
+            ctx.fillStyle = pal.meridianText;
             ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'top';
             drawHaloText(`S_mín (${fmtNum(day.noonState.shadowLengthCm, 1)} cm)`, sx + 7, sy + 5);
           }
 
-          // Point P1 (Morning)
           if (showP1 && day.P1) {
             const [p1x, p1y] = toPx(day.P1.xCm, day.P1.yCm);
-            ctx.beginPath();
-            ctx.arc(p1x, p1y, 5.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#EA580C';
-            ctx.fill();
-            ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.8;
-            ctx.stroke();
-
-            ctx.fillStyle = '#9A3412';
+            drawPointDot(p1x, p1y, 5.5, pal.indianCircle, 1.8);
+            ctx.fillStyle = pal.indianText;
             ctx.font = '700 10.5px system-ui, sans-serif';
             const nearLeft = p1x < cx - boardPx + 72;
             ctx.textAlign = nearLeft ? 'left' : 'right';
@@ -3057,18 +4149,10 @@
             drawHaloText(`P₁ (${fmtMinToHM(day.t1)})`, nearLeft ? p1x + 7 : p1x - 7, p1y - 6);
           }
 
-          // Point P2 (Afternoon)
           if (showP2 && day.P2) {
             const [p2x, p2y] = toPx(day.P2.xCm, day.P2.yCm);
-            ctx.beginPath();
-            ctx.arc(p2x, p2y, 5.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#EA580C';
-            ctx.fill();
-            ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.8;
-            ctx.stroke();
-
-            ctx.fillStyle = '#9A3412';
+            drawPointDot(p2x, p2y, 5.5, pal.indianCircle, 1.8);
+            ctx.fillStyle = pal.indianText;
             ctx.font = '700 10.5px system-ui, sans-serif';
             const nearRight = p2x > cx + boardPx - 72;
             ctx.textAlign = nearRight ? 'right' : 'left';
@@ -3085,6 +4169,24 @@
           const rawS = solar.shadowLengthCm;
           const clippedS = Math.min(rawS, 28);
           const [tipX, tipY] = toPx(dirX * clippedS, dirY * clippedS);
+          const strokeShadowBeam = (x2, y2, coreW, glowW) => {
+            if (pal.dark) {
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(x2, y2);
+              ctx.strokeStyle = pal.shadowGlow;
+              ctx.lineWidth = glowW;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = pal.shadowCore;
+            ctx.lineWidth = coreW;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          };
 
           if (state.showPenumbra && rawS > 0.05) {
             const pOuter = Math.min(solar.penumbraLengthCm, 28.5);
@@ -3094,60 +4196,43 @@
             const [uX, uY] = toPx(dirX * Math.min(solar.umbraLengthCm, 28), dirY * Math.min(solar.umbraLengthCm, 28));
             const [pX, pY] = toPx(dirX * pOuter, dirY * pOuter);
 
-            // Soft penumbra wedge around shadow tip
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(pX + perpX * hwPx, pY - perpY * hwPx);
             ctx.lineTo(pX - perpX * hwPx, pY + perpY * hwPx);
             ctx.closePath();
-            ctx.fillStyle = 'rgba(30, 41, 59, 0.16)';
+            ctx.fillStyle = pal.penumbraFill;
             ctx.fill();
-
-            // Umbra core
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(uX, uY);
-            ctx.strokeStyle = '#0F172A';
-            ctx.lineWidth = 4.2;
-            ctx.lineCap = 'round';
-            ctx.stroke();
+            strokeShadowBeam(uX, uY, 4.2, 7.4);
           } else {
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(tipX, tipY);
-            ctx.strokeStyle = '#1E293B';
-            ctx.lineWidth = 4.5;
-            ctx.lineCap = 'round';
-            ctx.stroke();
+            strokeShadowBeam(tipX, tipY, 4.4, 7.6);
           }
 
-          // Shadow tip marker (only if within board)
           if (Math.abs(solar.xCm) <= BOARD_HALF_CM && Math.abs(solar.yCm) <= BOARD_HALF_CM) {
             ctx.beginPath();
-            ctx.arc(tipX, tipY, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#0F172A';
+            ctx.arc(tipX, tipY, 4.7, 0, Math.PI * 2);
+            ctx.fillStyle = pal.tipFill;
             ctx.fill();
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = pal.tipRing;
+            ctx.lineWidth = 2.0;
             ctx.stroke();
           } else {
-            // Arrow badge showing shadow extends outside 40x40 board
             const edgeS = 18.2;
             const [ex, ey] = toPx(dirX * edgeS, dirY * edgeS);
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillStyle = pal.outOfBoardText;
             ctx.font = '700 10px monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(`S = ${fmtNum(rawS, 1)} cm ↗`, clamp(ex, cx - boardPx + 46, cx + boardPx - 46), clamp(ey, cy - boardPx + 14, cy + boardPx - 14));
+            drawHaloText(`S = ${fmtNum(rawS, 1)} cm ↗`, clamp(ex, cx - boardPx + 46, cx + boardPx - 46), clamp(ey, cy - boardPx + 14, cy + boardPx - 14));
           }
         } else {
-          // Night / Twilight overlay
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+          ctx.fillStyle = pal.nightOverlay;
           ctx.fillRect(cx - boardPx, cy - boardPx, boardPx * 2, boardPx * 2);
-          ctx.fillStyle = '#1E293B';
+          ctx.fillStyle = pal.nightText;
           ctx.font = '700 13px system-ui, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Sol abaixo do horizonte (sem sombra)', cx, cy - 36);
+          ctx.textBaseline = 'middle';
+          drawHaloText('Sol abaixo do horizonte (sem sombra)', cx, cy - 36);
         }
 
         // MAGNETIC COMPASS OVERLAY
@@ -3156,60 +4241,55 @@
           const declRad = declDeg * DEG;
           const compR = 10.6 * scale;
 
-          // Translucent compass dial
           ctx.save();
           ctx.beginPath();
           ctx.arc(cx, cy, compR, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fillStyle = pal.compassDialBg;
           ctx.fill();
-          ctx.strokeStyle = '#475569';
+          ctx.strokeStyle = pal.compassBorder;
           ctx.lineWidth = 1.6;
           ctx.stroke();
 
-          // Degree ticks around bezel
           for (let a = 0; a < 360; a += 10) {
             const rad = (a - 90) * DEG;
             const inner = a % 30 === 0 ? compR - 8 : compR - 4;
             ctx.beginPath();
             ctx.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
             ctx.lineTo(cx + Math.cos(rad) * compR, cy + Math.sin(rad) * compR);
-            ctx.strokeStyle = a % 90 === 0 ? '#0F172A' : '#94A3B8';
+            ctx.strokeStyle = a % 90 === 0 ? pal.compassTickMajor : pal.compassTickMinor;
             ctx.lineWidth = a % 30 === 0 ? 1.4 : 0.8;
             ctx.stroke();
           }
 
-          // Fixed Geographic North Reference Line (emerald)
           ctx.beginPath();
           ctx.moveTo(cx, cy + compR * 0.92);
           ctx.lineTo(cx, cy - compR * 0.95);
-          ctx.strokeStyle = '#059669';
+          ctx.strokeStyle = pal.meridian;
           ctx.lineWidth = 2.0;
           ctx.setLineDash([5, 3]);
           ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.fillStyle = '#065F46';
+          ctx.fillStyle = pal.meridianText;
           ctx.font = '700 10.5px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText('N_geo (0°)', cx, cy - compR - 4);
+          drawHaloText('N_geo (0°)', cx, cy - compR - 4);
 
-          // Highlighted angular wedge between N_geo and N_mag
           const northAng = -Math.PI / 2;
           const magNorthAng = -Math.PI / 2 + declRad;
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.arc(cx, cy, compR * 0.78, northAng, magNorthAng, declDeg < 0);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+          ctx.fillStyle = pal.magWedgeFill;
           ctx.fill();
-          ctx.strokeStyle = '#DC2626';
+          ctx.strokeStyle = pal.magRed;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.arc(cx, cy, compR * 0.78, northAng, magNorthAng, declDeg < 0);
           ctx.stroke();
 
-          // Magnetic Needle rotated by declRad
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(declRad);
@@ -3217,51 +4297,47 @@
           const needleLen = compR * 0.84;
           const halfW = 7;
 
-          // North half (Crimson Red)
           ctx.beginPath();
           ctx.moveTo(0, -needleLen);
           ctx.lineTo(halfW, 0);
           ctx.lineTo(-halfW, 0);
           ctx.closePath();
-          ctx.fillStyle = '#DC2626';
+          ctx.fillStyle = pal.magRedFill;
           ctx.fill();
-          ctx.strokeStyle = '#7F1D1D';
+          ctx.strokeStyle = pal.magRedStroke;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          // South half (Cobalt Blue)
           ctx.beginPath();
           ctx.moveTo(0, needleLen);
           ctx.lineTo(halfW, 0);
           ctx.lineTo(-halfW, 0);
           ctx.closePath();
-          ctx.fillStyle = '#2563EB';
+          ctx.fillStyle = pal.magBlueFill;
           ctx.fill();
-          ctx.strokeStyle = '#1E3A8A';
+          ctx.strokeStyle = pal.magBlueStroke;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          // Label N_mag at tip
-          ctx.fillStyle = '#991B1B';
+          ctx.fillStyle = pal.magRedText;
           ctx.font = '700 10.5px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText('N_mag', 0, -needleLen - 5);
+          drawHaloText('N_mag', 0, -needleLen - 5);
           ctx.restore();
 
-          // Declination value callout pill
           const sideLabel = declDeg < 0 ? `${fmtNum(Math.abs(declDeg), 1)}° Oeste` : (declDeg > 0 ? `${fmtNum(declDeg, 1)}° Leste` : '0,0°');
           const pillTxt = `δ_mag = ${fmtSigned(declDeg, 1)}° (${sideLabel})`;
-          ctx.fillStyle = 'rgba(254, 226, 226, 0.94)';
-          ctx.strokeStyle = '#DC2626';
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.fillStyle = pal.magPillBg;
+          ctx.strokeStyle = pal.magPillBorder;
           ctx.lineWidth = 1;
           const tw = ctx.measureText(pillTxt).width + 14;
           ctx.beginPath();
           ctx.roundRect(cx - tw / 2, cy + compR + 6, tw, 20, 5);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = '#991B1B';
-          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.fillStyle = pal.magPillText;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(pillTxt, cx, cy + compR + 16);
@@ -3269,17 +4345,21 @@
           ctx.restore();
         }
 
-        // Gnomon Center Base Pin (always visible on top)
+        // Gnomon Center Base Pin with radial metallic sheen (always visible on top)
+        const pinGrad = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 6.8);
+        pinGrad.addColorStop(0, pal.pinLight);
+        pinGrad.addColorStop(0.55, pal.pinMid);
+        pinGrad.addColorStop(1, pal.pinDark);
         ctx.beginPath();
-        ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#B45309';
+        ctx.arc(cx, cy, 6.4, 0, Math.PI * 2);
+        ctx.fillStyle = pinGrad;
         ctx.fill();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = pal.pinRing;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = pal.pinCore;
         ctx.fill();
 
         // Sundial Error overlay callout inside top-left of board
@@ -3298,8 +4378,8 @@
           const boxW = Math.min(boardPx * 1.9, maxLineW + 16);
           const bx = cx - boardPx + 6;
           const by = cy - boardPx + 6;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-          ctx.strokeStyle = '#DC2626';
+          ctx.fillStyle = pal.sundialBoxBg;
+          ctx.strokeStyle = pal.sundialBoxBorder;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.roundRect(bx, by, boxW, 46, 6);
@@ -3307,13 +4387,13 @@
           ctx.stroke();
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
-          ctx.fillStyle = '#991B1B';
+          ctx.fillStyle = pal.sundialText1;
           ctx.font = '700 10px system-ui, sans-serif';
           ctx.fillText(line1, bx + 8, by + 5);
-          ctx.fillStyle = '#1E293B';
+          ctx.fillStyle = pal.sundialText2;
           ctx.font = '600 10px system-ui, sans-serif';
           ctx.fillText(line2, bx + 8, by + 18);
-          ctx.fillStyle = '#065F46';
+          ctx.fillStyle = pal.sundialText3;
           ctx.font = '700 10px system-ui, sans-serif';
           ctx.fillText(line3, bx + 8, by + 31);
         }
@@ -3331,7 +4411,7 @@
         const fSize = w < 380 ? 9.5 : (w < 440 ? 10.5 : (meridianKnown ? 12 : 11));
         cardinals.forEach(c => {
           ctx.font = `${c.active ? 800 : 700} ${fSize}px system-ui, sans-serif`;
-          ctx.fillStyle = c.active ? '#059669' : '#64748B';
+          ctx.fillStyle = c.active ? pal.cardinalActive : pal.cardinalInactive;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(c.txt, c.x, c.y);
@@ -3344,32 +4424,29 @@
           const sx = cx + Math.sin(sunRad) * rimDist;
           const sy = cy - Math.cos(sunRad) * rimDist;
 
-          // Incoming light arrow pointing toward board
           const inX = cx + Math.sin(sunRad) * (boardPx + 4);
           const inY = cy - Math.cos(sunRad) * (boardPx + 4);
           ctx.beginPath();
           ctx.moveTo(sx, sy);
           ctx.lineTo(inX, inY);
-          ctx.strokeStyle = '#D97706';
+          ctx.strokeStyle = pal.sunRay;
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          // Sun disc
           ctx.beginPath();
           ctx.arc(sx, sy, 8, 0, Math.PI * 2);
-          ctx.fillStyle = '#F59E0B';
+          ctx.fillStyle = pal.sunFill;
           ctx.fill();
-          ctx.strokeStyle = '#B45309';
+          ctx.strokeStyle = pal.sunStroke;
           ctx.lineWidth = 1.5;
           ctx.stroke();
 
-          // Subtle rays
           for (let i = 0; i < 8; i++) {
             const rAng = i * Math.PI / 4;
             ctx.beginPath();
             ctx.moveTo(sx + Math.cos(rAng) * 9.5, sy + Math.sin(rAng) * 9.5);
             ctx.lineTo(sx + Math.cos(rAng) * 12, sy + Math.sin(rAng) * 12);
-            ctx.strokeStyle = '#D97706';
+            ctx.strokeStyle = pal.sunRay;
             ctx.lineWidth = 1.3;
             ctx.stroke();
           }
@@ -3383,6 +4460,7 @@
         const info = fitCanvasToBox(els.boardCanvas, true);
         if (!info) return;
         const { ctx, w, h } = info;
+        const pal = getThemePalette();
         const cx = w / 2;
         const cy = h * 0.60;
         const projR = Math.min(w, h) * 0.39;
@@ -3421,14 +4499,73 @@
           ctx.restore();
         }
 
+        const isNightSky = solar.altDeg <= 0;
+        const isGoldenSky = solar.altDeg > 0 && solar.altDeg < 14;
+        const darkBackdrop = pal.dark || isNightSky;
+        const haloCol = darkBackdrop ? 'rgba(5, 10, 22, 0.88)' : 'rgba(248, 250, 252, 0.90)';
+        const drawDomeHalo = (txt, x, y) => {
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = haloCol;
+          ctx.strokeText(txt, x, y);
+          ctx.fillText(txt, x, y);
+          ctx.restore();
+        };
+
         ctx.clearRect(0, 0, w, h);
 
-        // Clean light scientific backdrop
+        // Dynamic sky reacting to solar.altDeg in both themes
         const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, '#F8FAFC');
-        bgGrad.addColorStop(1, '#EFF6FF');
+        let starAlphaScale = 0;
+        if (isNightSky) {
+          bgGrad.addColorStop(0, '#020617');
+          bgGrad.addColorStop(0.58, '#0B162C');
+          bgGrad.addColorStop(1, '#111E38');
+          starAlphaScale = 0.95;
+        } else if (isGoldenSky) {
+          const t = clamp(solar.altDeg / 14, 0, 1);
+          if (pal.dark) {
+            bgGrad.addColorStop(0, '#071226');
+            bgGrad.addColorStop(0.52, '#1A2744');
+            bgGrad.addColorStop(0.82, `rgba(180, 83, 9, ${(0.48 - t * 0.22).toFixed(2)})`);
+            bgGrad.addColorStop(1, '#0B1324');
+            starAlphaScale = clamp((1 - t) * 0.72, 0.18, 0.72);
+          } else {
+            bgGrad.addColorStop(0, '#BFDBFE');
+            bgGrad.addColorStop(0.54, '#FDE68A');
+            bgGrad.addColorStop(0.84, '#FDBA74');
+            bgGrad.addColorStop(1, '#E2E8F0');
+            starAlphaScale = clamp((1 - t * 1.4) * 0.45, 0, 0.45);
+          }
+        } else {
+          if (pal.dark) {
+            bgGrad.addColorStop(0, '#061124');
+            bgGrad.addColorStop(0.60, '#0D2140');
+            bgGrad.addColorStop(1, '#132A4E');
+            starAlphaScale = 0.24;
+          } else {
+            bgGrad.addColorStop(0, '#DBEAFE');
+            bgGrad.addColorStop(0.58, '#EFF6FF');
+            bgGrad.addColorStop(1, '#F8FAFC');
+            starAlphaScale = 0;
+          }
+        }
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
+
+        // Fixed zero-flicker starfield
+        if (starAlphaScale > 0.01) {
+          ctx.save();
+          for (let i = 0; i < STARS.length; i++) {
+            const st = STARS[i];
+            ctx.beginPath();
+            ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(248, 250, 252, ${(st.a * starAlphaScale).toFixed(3)})`;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
 
         // 1. Circular Horizon Plane Disk
         ctx.beginPath();
@@ -3439,9 +4576,9 @@
           else ctx.lineTo(p.x, p.y);
         }
         ctx.closePath();
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.58)';
+        ctx.fillStyle = darkBackdrop ? 'rgba(15, 23, 42, 0.74)' : pal.domeHorizonFill;
         ctx.fill();
-        ctx.strokeStyle = '#64748B';
+        ctx.strokeStyle = darkBackdrop ? '#64748B' : pal.domeHorizonStroke;
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
@@ -3454,14 +4591,14 @@
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = a % 90 === 0 ? '#0F172A' : '#94A3B8';
+          ctx.strokeStyle = a % 90 === 0 ? (darkBackdrop ? '#E2E8F0' : pal.domeTickMajor) : pal.domeTickMinor;
           ctx.lineWidth = a % 90 === 0 ? 1.5 : 0.9;
           ctx.stroke();
         }
 
         // Horizon N-S & E-W reference axes
-        drawCurve3D([[0, -1, 0], [0, 1, 0]], 'rgba(5, 150, 105, 0.55)', 1.4, [5, 3]);
-        drawCurve3D([[-1, 0, 0], [1, 0, 0]], 'rgba(100, 116, 139, 0.45)', 1.1, [4, 4]);
+        drawCurve3D([[0, -1, 0], [0, 1, 0]], pal.domeAxisNS, 1.4, [5, 3]);
+        drawCurve3D([[-1, 0, 0], [1, 0, 0]], pal.domeAxisEW, 1.1, [4, 4]);
 
         // 2. Central 40 x 40 cm Board in 3D
         const boardScale3D = 0.24;
@@ -3475,18 +4612,17 @@
         ctx.beginPath();
         corners.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
         ctx.closePath();
-        ctx.fillStyle = '#FAF8F3';
+        ctx.fillStyle = pal.domeBoardFill;
         ctx.fill();
-        ctx.strokeStyle = '#94A3B8';
+        ctx.strokeStyle = pal.domeBoardStroke;
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Subtle grid on 3D board (4 cm spacing)
         if (state.showGrid) {
           for (let cm = -16; cm <= 16; cm += 4) {
             const wPos = cm * cmToWorld;
-            drawCurve3D([[wPos, -boardScale3D, 0], [wPos, boardScale3D, 0]], 'rgba(203, 213, 225, 0.55)', 0.7);
-            drawCurve3D([[-boardScale3D, wPos, 0], [boardScale3D, wPos, 0]], 'rgba(203, 213, 225, 0.55)', 0.7);
+            drawCurve3D([[wPos, -boardScale3D, 0], [wPos, boardScale3D, 0]], pal.domeGrid, 0.7);
+            drawCurve3D([[-boardScale3D, wPos, 0], [boardScale3D, wPos, 0]], pal.domeGrid, 0.7);
           }
         }
 
@@ -3498,22 +4634,22 @@
             const rad = a * DEG;
             circPts.push([Math.sin(rad) * rW, Math.cos(rad) * rW, 0]);
           }
-          drawCurve3D(circPts, '#EA580C', 1.4, [4, 3]);
+          drawCurve3D(circPts, pal.indianCircle, 1.4, [4, 3]);
           if (state.indianStep >= 5 && day.canIntersect && day.P1 && day.P2 && day.M && day.bisectorDir) {
             drawCurve3D(
               [[day.P1.xCm * cmToWorld, day.P1.yCm * cmToWorld, 0], [day.P2.xCm * cmToWorld, day.P2.yCm * cmToWorld, 0]],
-              '#EA580C', 1.8
+              pal.indianCircle, 1.8
             );
             const { nx, ny } = day.bisectorDir;
             drawCurve3D(
               [[(day.M.xCm - nx * 19) * cmToWorld, (day.M.yCm - ny * 19) * cmToWorld, 0],
                [(day.M.xCm + nx * 19) * cmToWorld, (day.M.yCm + ny * 19) * cmToWorld, 0]],
-              '#059669', 2.2
+              pal.meridian, 2.2
             );
           }
         }
 
-        // Daily shadow curve on ground (clipped cleanly to board boundaries)
+        // Daily shadow curve on ground
         if (day.shadowCurve.length > 1) {
           const groundCurvePts = [];
           day.shadowCurve.forEach(pt => {
@@ -3522,7 +4658,7 @@
             }
           });
           if (groundCurvePts.length > 1) {
-            drawCurve3D(groundCurvePts, 'rgba(217, 119, 6, 0.72)', 1.7);
+            drawCurve3D(groundCurvePts, pal.domeArc, 1.7);
           }
         }
 
@@ -3536,27 +4672,27 @@
             const ang = (declRad * i) / steps;
             magPts.push([Math.sin(ang) * 0.56, Math.cos(ang) * 0.56, 0]);
           }
-          drawCurve3D([[0, 0, 0], ...magPts, [0, 0, 0]], 'rgba(220, 38, 38, 0.35)', 1.2);
+          drawCurve3D([[0, 0, 0], ...magPts, [0, 0, 0]], 'rgba(248, 113, 113, 0.40)', 1.2);
           const mTip = project(Math.sin(declRad) * 0.86, Math.cos(declRad) * 0.86, 0);
           const mBase = project(0, 0, 0);
           ctx.beginPath();
           ctx.moveTo(mBase.x, mBase.y);
           ctx.lineTo(mTip.x, mTip.y);
-          ctx.strokeStyle = '#DC2626';
+          ctx.strokeStyle = pal.magRed;
           ctx.lineWidth = 2.4;
           ctx.stroke();
           ctx.beginPath();
           ctx.arc(mTip.x, mTip.y, 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#DC2626';
+          ctx.fillStyle = pal.magRed;
           ctx.fill();
-          ctx.fillStyle = '#991B1B';
+          ctx.fillStyle = darkBackdrop ? '#FCA5A5' : '#991B1B';
           ctx.font = '700 10.5px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(`N_mag (${fmtSigned(declDeg, 1)}°)`, mTip.x, mTip.y - 5);
+          drawDomeHalo(`N_mag (${fmtSigned(declDeg, 1)}°)`, mTip.x, mTip.y - 5);
         }
 
-        // 3. Translucent Celestial Dome Arcs (30° and 60° altitude rings + Prime Vertical + Emerald Celestial Meridian)
+        // 3. Translucent Celestial Dome Arcs
         [30, 60].forEach(alt => {
           const r = Math.cos(alt * DEG);
           const z = Math.sin(alt * DEG);
@@ -3564,34 +4700,32 @@
           for (let a = 0; a <= 360; a += 6) {
             ringPts.push([Math.sin(a * DEG) * r, Math.cos(a * DEG) * r, z]);
           }
-          drawCurve3D(ringPts, 'rgba(148, 163, 184, 0.34)', 0.9, [3, 3]);
+          drawCurve3D(ringPts, pal.domeRing, 0.9, [3, 3]);
         });
 
-        // Prime Vertical (E -> Z -> W)
         const pvPts = [];
         for (let a = 0; a <= 180; a += 4) {
           pvPts.push([Math.cos(a * DEG), 0, Math.sin(a * DEG)]);
         }
-        drawCurve3D(pvPts, 'rgba(148, 163, 184, 0.42)', 1.0, [4, 4]);
+        drawCurve3D(pvPts, pal.domePV, 1.0, [4, 4]);
 
-        // Celestial Meridian (N -> Z -> S) in Emerald
         const merPts = [];
         for (let a = 0; a <= 180; a += 4) {
           merPts.push([0, Math.cos(a * DEG), Math.sin(a * DEG)]);
         }
-        drawCurve3D(merPts, 'rgba(5, 150, 105, 0.80)', 2.0);
+        drawCurve3D(merPts, pal.domeMeridian, 2.0);
 
         // Zenith point Z
         const pZen = project(0, 0, 1);
         ctx.beginPath();
         ctx.arc(pZen.x, pZen.y, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#059669';
+        ctx.fillStyle = pal.domeZenith;
         ctx.fill();
-        ctx.fillStyle = '#065F46';
+        ctx.fillStyle = darkBackdrop ? '#6EE7B7' : pal.domeZenithText;
         ctx.font = '700 11px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText('Z (Zênite)', pZen.x, pZen.y - 6);
+        drawDomeHalo('Z (Zênite)', pZen.x, pZen.y - 6);
 
         // 4. Full-Day Solar Arc on Celestial Dome
         const { year, month, day: dDay } = parseDateStr(state.dateStr);
@@ -3610,14 +4744,13 @@
           Math.cos(Math.max(0, sEnd.altDeg) * DEG) * Math.cos(sEnd.azDeg * DEG),
           Math.sin(Math.max(0, sEnd.altDeg) * DEG)
         ]);
-        drawCurve3D(arcAbovePts, 'rgba(217, 119, 6, 0.85)', 2.2);
+        drawCurve3D(arcAbovePts, pal.domeArc, 2.2);
 
-        // 5. Gnomon Rod, Real-time Sun, Solar Ray, and Ground Shadow
+        // 5. Gnomon Rod, Real-time Sun, Straight Parallel Solar Ray, and Ground Shadow
         const rodZ = state.gnomonHeightCm * cmToWorld;
         const pBase = project(0, 0, 0);
         const pTip = project(0, 0, rodZ);
 
-        // Live shadow on ground (if Sun above horizon)
         if (solar.aboveHorizon && isFinite(solar.shadowLengthCm)) {
           const shX = solar.xCm * cmToWorld;
           const shY = solar.yCm * cmToWorld;
@@ -3626,11 +4759,20 @@
           const clampedScale = distW > maxGroundR ? maxGroundR / distW : 1;
           const pShEnd = project(shX * clampedScale, shY * clampedScale, 0);
 
-          // Ground shadow
+          if (pal.dark) {
+            ctx.beginPath();
+            ctx.moveTo(pBase.x, pBase.y);
+            ctx.lineTo(pShEnd.x, pShEnd.y);
+            ctx.strokeStyle = pal.domeShadowGlow;
+            ctx.lineWidth = 6.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
           ctx.beginPath();
           ctx.moveTo(pBase.x, pBase.y);
           ctx.lineTo(pShEnd.x, pShEnd.y);
-          ctx.strokeStyle = '#0F172A';
+          ctx.strokeStyle = pal.domeShadow;
           ctx.lineWidth = 3.8;
           ctx.lineCap = 'round';
           ctx.stroke();
@@ -3648,65 +4790,65 @@
           const rayEndZ = clampedScale < 1 ? rodZ * (1 - clampedScale) : 0;
           const pRayEnd = clampedScale < 1 ? project(shX * clampedScale, shY * clampedScale, rayEndZ) : pShEnd;
 
-          // Dashed solar ray: dome shell entry -> Rod tip -> Ground shadow line (100% collinear)
           ctx.beginPath();
           ctx.moveTo(pRayStart.x, pRayStart.y);
           ctx.lineTo(pTip.x, pTip.y);
           ctx.lineTo(pRayEnd.x, pRayEnd.y);
-          ctx.strokeStyle = 'rgba(217, 119, 6, 0.78)';
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = pal.domeRay;
+          ctx.lineWidth = 1.7;
           ctx.setLineDash([5, 4]);
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Shadow tip dot (when inside horizon disk)
           if (distW <= maxGroundR) {
             ctx.beginPath();
-            ctx.arc(pShEnd.x, pShEnd.y, 3.8, 0, Math.PI * 2);
-            ctx.fillStyle = '#0F172A';
+            ctx.arc(pShEnd.x, pShEnd.y, 4.0, 0, Math.PI * 2);
+            ctx.fillStyle = pal.tipFill;
             ctx.fill();
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = pal.tipRing;
+            ctx.lineWidth = 1.6;
             ctx.stroke();
           }
 
-          // Glowing Sun sphere on dome
-          const glow = ctx.createRadialGradient(pSun.x, pSun.y, 3, pSun.x, pSun.y, 20);
-          glow.addColorStop(0, 'rgba(245, 158, 11, 0.55)');
+          const glow = ctx.createRadialGradient(pSun.x, pSun.y, 3, pSun.x, pSun.y, 22);
+          glow.addColorStop(0, 'rgba(245, 158, 11, 0.65)');
           glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
           ctx.beginPath();
-          ctx.arc(pSun.x, pSun.y, 20, 0, Math.PI * 2);
+          ctx.arc(pSun.x, pSun.y, 22, 0, Math.PI * 2);
           ctx.fillStyle = glow;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(pSun.x, pSun.y, 8.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#F59E0B';
+          ctx.fillStyle = pal.sunFill;
           ctx.fill();
-          ctx.strokeStyle = '#B45309';
+          ctx.strokeStyle = pal.sunStroke;
           ctx.lineWidth = 1.6;
           ctx.stroke();
         }
 
-        // Gnomon vertical rod (drawn after shadow so rod stands cleanly on top)
+        // Gnomon vertical rod
         ctx.beginPath();
         ctx.moveTo(pBase.x, pBase.y);
         ctx.lineTo(pTip.x, pTip.y);
-        ctx.strokeStyle = '#B45309';
+        ctx.strokeStyle = pal.domeRod;
         ctx.lineWidth = 3.8;
         ctx.lineCap = 'round';
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(pBase.x, pBase.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = pal.pinCore;
         ctx.fill();
+        ctx.strokeStyle = pal.pinRing;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
 
         // Cardinal Labels around horizon rim
         const card3D = [
-          { lbl: 'N', x: 0, y: 1.09, col: '#059669' },
-          { lbl: 'S', x: 0, y: -1.09, col: '#059669' },
-          { lbl: 'L', x: 1.09, y: 0, col: '#475569' },
-          { lbl: 'O', x: -1.09, y: 0, col: '#475569' }
+          { lbl: 'N', x: 0, y: 1.09, col: darkBackdrop ? '#34D399' : pal.domeCardNS },
+          { lbl: 'S', x: 0, y: -1.09, col: darkBackdrop ? '#34D399' : pal.domeCardNS },
+          { lbl: 'L', x: 1.09, y: 0, col: darkBackdrop ? '#CBD5E1' : pal.domeCardEW },
+          { lbl: 'O', x: -1.09, y: 0, col: darkBackdrop ? '#CBD5E1' : pal.domeCardEW }
         ];
         ctx.font = '800 12px system-ui, sans-serif';
         ctx.textAlign = 'center';
@@ -3714,15 +4856,16 @@
         card3D.forEach(c => {
           const p = project(c.x, c.y, 0);
           ctx.fillStyle = c.col;
-          ctx.fillText(c.lbl, p.x, p.y);
+          drawDomeHalo(c.lbl, p.x, p.y);
         });
 
-        // Subtle interactive camera hint at bottom of 3D view
-        ctx.fillStyle = 'rgba(71, 85, 105, 0.88)';
+        // Subtle interactive camera hint at bottom of 3D view (lifts slightly if Mission HUD is visible)
+        const missionOpen = els.missionHud && !els.missionHud.classList.contains('hidden');
+        ctx.fillStyle = darkBackdrop ? 'rgba(203, 213, 225, 0.85)' : pal.domeHint;
         ctx.font = '600 10.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText('Arraste para girar a câmera 3D • Duplo clique para resetar ângulo', cx, h - 8);
+        drawDomeHalo('Arraste para girar a câmera 3D • Duplo clique para resetar ângulo', cx, h - (missionOpen ? 46 : 8));
       }
 
       // =========================================================================
@@ -3732,20 +4875,24 @@
         const info = fitCanvasToBox(els.sideCanvas, false);
         if (!info) return;
         const { ctx, w, h } = info;
+        const pal = getThemePalette();
         ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = pal.sideBg;
+        ctx.fillRect(0, 0, w, h);
 
         const groundY = h - 22;
         const baseX = 52;
-        const maxDrawH = h - 42;
+        const maxDrawH = h - 40;
         const maxDrawS = Math.max(80, w - baseX - 68);
 
         // Ground line
-        ctx.fillStyle = '#F1F5F9';
+        ctx.fillStyle = pal.sideGroundFill;
         ctx.fillRect(0, groundY, w, h - groundY);
         ctx.beginPath();
         ctx.moveTo(14, groundY);
         ctx.lineTo(w - 14, groundY);
-        ctx.strokeStyle = '#64748B';
+        ctx.strokeStyle = pal.sideGroundStroke;
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
@@ -3757,7 +4904,6 @@
         const S = tiltInfo ? tiltInfo.S_med : 0;
         const inverted = Boolean(tiltInfo && tiltInfo.inverted);
 
-        // Choose common scale in px/cm so triangle fits both horizontally and vertically
         const sScaleRef = Math.min(S, 38);
         const pxPerCm = Math.min(maxDrawH / 30, maxDrawS / Math.max(sScaleRef, 22));
         const hPx = H * pxPerCm;
@@ -3766,29 +4912,26 @@
           ? (inverted ? Math.max(16, baseX - Math.min(S * pxPerCm, baseX - 16)) : baseX + sPx)
           : baseX;
 
-        // Vertical 90° reference dashed line when rod is tilted
         if (hasTilt) {
           ctx.beginPath();
           ctx.moveTo(baseX, groundY);
           ctx.lineTo(baseX, groundY - hPx);
-          ctx.strokeStyle = '#94A3B8';
+          ctx.strokeStyle = pal.sideRefDash;
           ctx.lineWidth = 1.4;
           ctx.setLineDash([3, 3]);
           ctx.stroke();
           ctx.setLineDash([]);
         } else {
-          // 90° square marker at base
           const sq = 9;
           ctx.beginPath();
           ctx.moveTo(baseX + sq, groundY);
           ctx.lineTo(baseX + sq, groundY - sq);
           ctx.lineTo(baseX, groundY - sq);
-          ctx.strokeStyle = '#475569';
+          ctx.strokeStyle = pal.sideSquare;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
 
-        // Gnomon pole: exact 1.0x geometric tilt near zenith (>75°) or inverted; otherwise up to 2.2x clamped before tipX
         let drawTiltRad = 0;
         if (hasTilt) {
           if (!solar.aboveHorizon || solar.altDeg > 75 || inverted) {
@@ -3806,13 +4949,12 @@
         ctx.beginPath();
         ctx.moveTo(baseX, groundY);
         ctx.lineTo(rodTipX, rodTipY);
-        ctx.strokeStyle = hasTilt ? '#DC2626' : '#B45309';
+        ctx.strokeStyle = hasTilt ? pal.sideRodTilt : pal.sideRod;
         ctx.lineWidth = 4;
         ctx.lineCap = 'round';
         ctx.stroke();
 
-        // Label H (and angle deviation if tilted)
-        ctx.fillStyle = hasTilt ? '#991B1B' : '#92400E';
+        ctx.fillStyle = hasTilt ? pal.sideLabelHTilt : pal.sideLabelH;
         ctx.font = '700 11px monospace';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
@@ -3825,46 +4967,42 @@
         }
 
         if (solar.aboveHorizon) {
-          // Shadow segment on ground
           ctx.beginPath();
           ctx.moveTo(baseX, groundY);
           ctx.lineTo(tipX, groundY);
-          ctx.strokeStyle = '#0F172A';
+          ctx.strokeStyle = pal.sideShadow;
           ctx.lineWidth = 4.5;
           ctx.stroke();
 
-          // Optional penumbra spread marker at shadow tip
           if (state.showPenumbra && !hasTilt && S > 0.2 && S <= 38) {
             const pPx = Math.min(solar.penumbraBlurCm * pxPerCm, 18);
-            ctx.fillStyle = 'rgba(217, 119, 6, 0.25)';
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.32)';
             ctx.fillRect(Math.max(baseX, tipX - pPx / 2), groundY - 3, Math.max(3, pPx), 6);
           }
 
-          // Solar ray forming triangle
           ctx.beginPath();
           ctx.moveTo(rodTipX, rodTipY);
           ctx.lineTo(tipX, groundY);
-          ctx.strokeStyle = '#D97706';
+          ctx.strokeStyle = pal.sideRay;
           ctx.lineWidth = 2;
           ctx.setLineDash([5, 3]);
           ctx.stroke();
           ctx.setLineDash([]);
 
           if (inverted) {
-            ctx.fillStyle = '#991B1B';
+            ctx.fillStyle = pal.sideLabelSTilt;
             ctx.font = '700 10.5px system-ui, sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'bottom';
             ctx.fillText('Sombra invertida (lado do Sol)', baseX + 12, groundY - 6);
           } else {
-            // Angle arc h at shadow tip + non-overlapping label
             const dispH = tiltInfo.hApparentDeg;
             if (sPx > 14) {
               const arcR = Math.min(24, sPx * 0.42);
               const slopeAng = Math.atan2(groundY - rodTipY, Math.max(1, tipX - rodTipX));
               ctx.beginPath();
               ctx.arc(tipX, groundY, arcR, Math.PI, Math.PI + slopeAng, false);
-              ctx.strokeStyle = hasTilt ? '#DC2626' : '#D97706';
+              ctx.strokeStyle = hasTilt ? pal.sideRodTilt : pal.sideRay;
               ctx.lineWidth = 1.8;
               ctx.stroke();
 
@@ -3874,8 +5012,8 @@
               ctx.textBaseline = 'bottom';
               ctx.lineJoin = 'round';
               ctx.lineWidth = 4;
-              ctx.strokeStyle = '#FCFDFE';
-              ctx.fillStyle = hasTilt ? '#991B1B' : '#B45309';
+              ctx.strokeStyle = pal.sideBg;
+              ctx.fillStyle = hasTilt ? pal.sideLabelAngleTilt : pal.sideLabelAngle;
               if (sPx >= 82 && slopeAng >= 34 * DEG) {
                 ctx.textAlign = 'right';
                 ctx.strokeText(hText, tipX - arcR - 5, groundY - 4);
@@ -3887,7 +5025,7 @@
               }
               ctx.restore();
             } else {
-              ctx.fillStyle = '#B45309';
+              ctx.fillStyle = pal.sideLabelAngle;
               ctx.font = '700 11px system-ui, sans-serif';
               ctx.textAlign = 'left';
               ctx.textBaseline = 'bottom';
@@ -3895,17 +5033,15 @@
             }
           }
 
-          // Sun indicator at upper left
           ctx.beginPath();
           ctx.arc(baseX - 24, Math.max(16, groundY - hPx - 14), 6.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#F59E0B';
+          ctx.fillStyle = pal.sunFill;
           ctx.fill();
-          ctx.strokeStyle = '#B45309';
+          ctx.strokeStyle = pal.sunStroke;
           ctx.lineWidth = 1.3;
           ctx.stroke();
 
-          // Label S
-          ctx.fillStyle = inverted ? '#991B1B' : '#0F172A';
+          ctx.fillStyle = inverted ? pal.sideLabelSTilt : pal.sideLabelS;
           ctx.font = '700 11px monospace';
           ctx.textAlign = inverted ? 'left' : 'center';
           ctx.textBaseline = 'top';
@@ -3914,7 +5050,7 @@
           const sValText = inverted ? `${sPrefix} = -${fmtNum(S, 2)} cm (inv.)` : (S > 38 ? `${sPrefix} = ${fmtNum(S, 1)} cm (fora da escala)` : `${sPrefix} = ${fmtNum(S, 2)} cm`);
           ctx.fillText(sValText, sLabelX, groundY + 5);
         } else {
-          ctx.fillStyle = '#64748B';
+          ctx.fillStyle = pal.sideNightText;
           ctx.font = '600 12px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -3929,17 +5065,20 @@
         const info = fitCanvasToBox(els.globeCanvas, false);
         if (!info) return;
         const { ctx, w, h } = info;
+        const pal = getThemePalette();
         ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = pal.globeBg;
+        ctx.fillRect(0, 0, w, h);
 
         const cx = w / 2;
         const cy = h / 2;
-        const R = Math.min(w, h) * 0.295;
+        const R = Math.min(w, h) * 0.265;
 
-        // Magnetic field lines (dipole curves)
         ctx.save();
         ctx.translate(cx, cy);
         const yearShift = (state.magYear - 2026) * 0.08;
-        const tilt = (-12 - yearShift) * DEG; // dipole axis tilted and drifting with secular variation
+        const tilt = (-12 - yearShift) * DEG;
         ctx.save();
         ctx.rotate(tilt);
 
@@ -3948,7 +5087,7 @@
             ctx.beginPath();
             ctx.moveTo(0, -R * 0.85);
             ctx.bezierCurveTo(side * R * k, -R * 0.75, side * R * k, R * 0.75, 0, R * 0.85);
-            ctx.strokeStyle = 'rgba(37, 99, 235, 0.34)';
+            ctx.strokeStyle = pal.globeFieldLine;
             ctx.lineWidth = 1.1;
             ctx.stroke();
           });
@@ -3957,27 +5096,27 @@
 
         // Earth sphere
         const grad = ctx.createRadialGradient(-R * 0.3, -R * 0.3, R * 0.15, 0, 0, R);
-        grad.addColorStop(0, '#E0F2FE');
-        grad.addColorStop(0.7, '#BAE6FD');
-        grad.addColorStop(1, '#7DD3FC');
+        grad.addColorStop(0, pal.globeEarth0);
+        grad.addColorStop(0.7, pal.globeEarth1);
+        grad.addColorStop(1, pal.globeEarth2);
         ctx.beginPath();
         ctx.arc(0, 0, R, 0, Math.PI * 2);
         ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = '#0284C7';
+        ctx.strokeStyle = pal.globeEarthStroke;
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
         // Stylized South America silhouette hint
         ctx.beginPath();
         ctx.ellipse(-R * 0.22, R * 0.18, R * 0.24, R * 0.38, 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.48)';
+        ctx.fillStyle = pal.globeLand;
         ctx.fill();
 
         // Equator line
         ctx.beginPath();
         ctx.ellipse(0, 0, R, R * 0.24, 0, 0, Math.PI);
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.strokeStyle = pal.globeEquator;
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 2]);
         ctx.stroke();
@@ -3985,21 +5124,21 @@
 
         // Geographic Rotation Axis (vertical emerald dashed)
         ctx.beginPath();
-        ctx.moveTo(0, -R - 9);
-        ctx.lineTo(0, R + 9);
-        ctx.strokeStyle = '#059669';
+        ctx.moveTo(0, -R - 6);
+        ctx.lineTo(0, R + 6);
+        ctx.strokeStyle = pal.globeAxis;
         ctx.lineWidth = 1.6;
         ctx.setLineDash([4, 3]);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = '#065F46';
-        ctx.font = '700 9.5px system-ui, sans-serif';
+        ctx.fillStyle = pal.globeAxisText;
+        ctx.font = '700 9px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText('N_geo', 0, -R - 10);
+        ctx.fillText('N_geo', 0, -R - 7);
         ctx.textBaseline = 'top';
-        ctx.fillText('S_geo', 0, R + 10);
+        ctx.fillText('S_geo', 0, R + 7);
 
         // Internal Bar Magnet (Dipole tilted)
         ctx.save();
@@ -4007,12 +5146,12 @@
         const magH = R * 0.68;
         const magW = 5.5;
         // Upper half = Magnetic SOUTH pole (blue) near Geographic North!
-        ctx.fillStyle = '#2563EB';
+        ctx.fillStyle = pal.globeMagS;
         ctx.fillRect(-magW, -magH, magW * 2, magH);
         // Lower half = Magnetic NORTH pole (red) near Geographic South!
-        ctx.fillStyle = '#DC2626';
+        ctx.fillStyle = pal.globeMagN;
         ctx.fillRect(-magW, 0, magW * 2, magH);
-        ctx.strokeStyle = '#0F172A';
+        ctx.strokeStyle = pal.globeMagBorder;
         ctx.lineWidth = 0.8;
         ctx.strokeRect(-magW, -magH, magW * 2, magH * 2);
 
@@ -4025,20 +5164,367 @@
         ctx.restore();
 
         // Outer Magnetic Pole Labels (blue S tilts left, red N tilts right when tilt < 0)
-        ctx.font = '700 9px system-ui, sans-serif';
+        ctx.font = '700 8.8px system-ui, sans-serif';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#1E40AF';
+        ctx.fillStyle = pal.globeSmagText;
         ctx.textAlign = 'right';
-        ctx.fillText('S_mag', -12, -R - 5);
-        ctx.fillStyle = '#991B1B';
+        ctx.fillText('S_mag', -12, -R - 4);
+        ctx.fillStyle = pal.globeNmagText;
         ctx.textAlign = 'left';
-        ctx.fillText('N_mag', 12, R + 10);
+        ctx.fillText('N_mag', 12, R + 7);
 
         ctx.restore();
       }
 
       // =========================================================================
-      // 10. UI RENDERING & STATE SYNCHRONIZATION
+      // 10. THEME, STAGE HUD, DATE PRESETS & POE CHALLENGES ENGINE
+      // =========================================================================
+      const POE_STORAGE_KEY = 'gnomon_poe_done_v2';
+      const THEME_STORAGE_KEY = 'gnomon_theme_v2';
+
+      function loadPoeDone() {
+        try {
+          const raw = localStorage.getItem(POE_STORAGE_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.filter(n => [1, 2, 3, 4, 5].includes(n)));
+        } catch (_) {}
+        return new Set();
+      }
+
+      function savePoeDone() {
+        try {
+          localStorage.setItem(POE_STORAGE_KEY, JSON.stringify([...poeDone]));
+        } catch (_) {}
+      }
+
+      const poeDone = loadPoeDone();
+      const missionState = {
+        activeId: null,
+        completedNow: false,
+        sawTiltError: false
+      };
+
+      function applyTheme(theme, persist = true) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        if (persist) {
+          try { localStorage.setItem(THEME_STORAGE_KEY, state.theme); } catch (_) {}
+        }
+        els.themeBtnLabel.textContent = isDark ? '☀️ Claro' : '🌙 Escuro';
+        els.btnTheme.title = isDark
+          ? 'Alternar para Tema Claro — Projetor / Sala Clara (Tecla T)'
+          : 'Alternar para Tema Escuro — Observatório (Tecla T)';
+      }
+
+      function toggleTheme() {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+        renderAll();
+        showToast(state.theme === 'dark' ? '🌙 Tema Escuro ("Observatório") ativado.' : '☀️ Tema Claro ("Projetor / Sala Clara") ativado.', 2400);
+      }
+
+      function stopDemoAnim() {
+        state.demoAnim = null;
+      }
+
+      function updateDatePresetLabelsAndActive() {
+        const isNorth = state.lat > 1;
+        const isEquator = Math.abs(state.lat) <= 1;
+        const labelMap = isEquator
+          ? {
+              equinox_mar: '20/03 Eq.',
+              solstice_jun: '21/06 Solst.',
+              equinox_sep: '23/09 Eq.',
+              solstice_dec: '21/12 Solst.',
+              zenith: 'Sol no Zênite'
+            }
+          : isNorth
+            ? {
+                equinox_mar: '20/03 Prim.',
+                solstice_jun: '21/06 Verão',
+                equinox_sep: '23/09 Out.',
+                solstice_dec: '21/12 Inv.',
+                zenith: 'Sol no Zênite'
+              }
+            : {
+                equinox_mar: '20/03 Outono',
+                solstice_jun: '21/06 Inverno',
+                equinox_sep: '23/09 Primavera',
+                solstice_dec: '21/12 Verão',
+                zenith: 'Sol no Zênite'
+              };
+
+        const zenithDates = findZenithDates2026(state.lat, state.lon, state.tz);
+        const zenithDateStrs = zenithDates.map(z => toDateStr(z.year, z.month, z.day));
+
+        const dateMap = {
+          equinox_mar: '2026-03-20',
+          solstice_jun: '2026-06-21',
+          equinox_sep: '2026-09-23',
+          solstice_dec: '2026-12-21'
+        };
+
+        document.querySelectorAll('[data-date-preset]').forEach(btn => {
+          const key = btn.dataset.datePreset;
+          const lblSpan = btn.querySelector('.preset-lbl');
+          if (lblSpan && labelMap[key]) lblSpan.textContent = labelMap[key];
+          if (key === 'zenith') {
+            btn.classList.toggle('active', zenithDateStrs.includes(state.dateStr));
+          } else {
+            btn.classList.toggle('active', state.dateStr === dateMap[key]);
+          }
+        });
+      }
+
+      function updateStageHud(solar, day) {
+        const badge = els.stageHudBadge;
+        if (!badge) return;
+        badge.className = 'stage-hud-badge hidden';
+
+        const declAbs = Math.abs(getDeclMag());
+        const sundialErrMin = Math.round(declAbs * 4);
+        const absTilt = Math.abs(state.rodTiltDeg);
+
+        if (solar.aboveHorizon && solar.altDeg >= 89.2) {
+          badge.textContent = '☀️ Sol no Zênite (Dia sem Sombra!)';
+          badge.className = 'stage-hud-badge hud-zenith';
+        } else if (absTilt >= 1.5) {
+          let errStr = `θ = ${fmtSigned(state.rodTiltDeg, 1)}°`;
+          if (solar.aboveHorizon) {
+            const tilt = computeTiltedShadow(state.gnomonHeightCm, solar.altRad, solar.altDeg, state.rodTiltDeg);
+            errStr = tilt.inverted ? 'sombra invertida!' : `erro ${fmtSigned(tilt.errDeg, 1)}°`;
+          }
+          badge.textContent = `⚠️ Haste fora do prumo (${errStr})`;
+          badge.className = 'stage-hud-badge hud-tilt';
+        } else if (state.showSundialError) {
+          badge.textContent = `⏱️ Relógio de Sol desalinhado (~${fmtMinToDur(sundialErrMin)})`;
+          badge.className = 'stage-hud-badge hud-sundial';
+        } else if (state.lat < 0 && solar.aboveHorizon && Math.abs(state.civilMinutes - day.noonMin) <= 90 && solar.yCm > 0.05) {
+          badge.textContent = '🧭 Sombra Invertida → Norte';
+          badge.className = 'stage-hud-badge hud-inverted';
+        }
+      }
+
+      function getPoeExplain(id) {
+        const el = els.poeCardsContainer.querySelector(`[data-poe-card="${id}"] .poe-explain p`);
+        return el ? el.textContent.trim() : '';
+      }
+
+      function prepPoeScene(opts = {}) {
+        if (opts.isDemo) exitMission(true);
+        stopPlayback();
+        stopGuidedIndian();
+        stopDemoAnim();
+        closeAllModals();
+        selectCity('prudente', true);
+        state.dateStr = opts.dateStr || '2026-09-23';
+        state.gnomonHeightCm = opts.height !== undefined ? opts.height : 15.0;
+        state.rodTiltDeg = opts.tilt !== undefined ? opts.tilt : 0.0;
+        state.viewMode = '2d';
+        state.showSeasons = Boolean(opts.seasons);
+        state.showAnalemma = Boolean(opts.analemma);
+        state.showCompass = Boolean(opts.compass);
+        state.showSundialError = Boolean(opts.sundial);
+        state.indianActive = Boolean(opts.indian);
+        state.indianStep = opts.indianStep !== undefined ? opts.indianStep : 0;
+        if (opts.indianRadius !== undefined) state.indianRadiusCm = opts.indianRadius;
+        state.magYear = opts.magYear !== undefined ? opts.magYear : 2026;
+        if (opts.tab) switchTab(opts.tab);
+      }
+
+      const POE_CHALLENGES = [
+        {
+          id: 1,
+          title: 'O Meio-Dia que Não É às 12h00',
+          goal: 'Em Pres. Prudente (23/09), encontre o horário do Meio-Dia Solar Verdadeiro (sombra mínima S_mín).',
+          hint: 'Arraste a linha do tempo para depois das 12:00 até o mínimo da sombra (~12:18) — ou use o botão "Meio-Dia Solar" (tecla N).',
+          demo() {
+            prepPoeScene({ isDemo: true, dateStr: '2026-09-23', height: 15.0, tilt: 0.0, seasons: false, analemma: false, compass: false, sundial: false, indian: false });
+            state.civilMinutes = 570; // 09:30
+            const target = Math.round(ensureDayAnalysis().noonMin);
+            state.demoAnim = {
+              targetMin: target,
+              speed: 88,
+              onDone: () => showToast(`Meio-Dia Solar em Pres. Prudente (23/09): ${fmtMinToHM(target)} civis (+25,6 min lon − 7,5 min EoT = S_mín)!`, 5200)
+            };
+            renderAll();
+          },
+          startMission() {
+            prepPoeScene({ dateStr: '2026-09-23', height: 15.0, tilt: 0.0, tab: 'local' });
+            state.civilMinutes = 540; // 09:00
+          },
+          validate(solar, day) {
+            return state.cityId === 'prudente' && state.dateStr === '2026-09-23' && Math.abs(state.civilMinutes - day.noonMin) <= 2;
+          }
+        },
+        {
+          id: 2,
+          title: 'A Armadilha Intertropical (Sombra Invertida)',
+          goal: 'Em Pres. Prudente, faça a sombra ao meio-dia solar apontar para o Norte Geográfico.',
+          hint: 'Mude a data para o Solstício de Verão (botão "21/12 Verão" ou tecla 4) e vá ao Meio-Dia Solar (tecla N).',
+          demo() {
+            prepPoeScene({ isDemo: true, dateStr: '2026-12-21', height: 15.0, tilt: 0.0, seasons: true, compass: false, sundial: false });
+            state.civilMinutes = Math.round(ensureDayAnalysis().noonMin);
+            renderAll();
+            showToast('21/12 ao meio-dia em Pres. Prudente: sombra curta aponta para o NORTE (oposta a 23/09 e 21/06 ao Sul)!', 5200);
+          },
+          startMission() {
+            prepPoeScene({ dateStr: '2026-06-21', height: 15.0, tilt: 0.0, tab: 'local' });
+            state.civilMinutes = Math.round(ensureDayAnalysis().noonMin);
+          },
+          validate(solar, day) {
+            return state.cityId === 'prudente' && Math.abs(state.civilMinutes - day.noonMin) <= 5 && solar.aboveHorizon && solar.yCm > 0.05;
+          }
+        },
+        {
+          id: 3,
+          title: 'Norte Verdadeiro Sem Bússola (Método Indiano)',
+          goal: 'Ative o Método Indiano e conclua a Linha Meridiana (Etapa 5 com interseções P₁ e P₂ válidas).',
+          hint: 'Clique em "Método Indiano" (tecla M) na barra superior e avance até "5. Meridiana N–S" ou clique em "▶ Execução Guiada".',
+          demo() {
+            prepPoeScene({ isDemo: true, dateStr: '2026-09-23', height: 15.0, indianRadius: 15, tilt: 0.0, compass: false, sundial: false, seasons: false });
+            toggleGuidedIndian();
+          },
+          startMission() {
+            prepPoeScene({ dateStr: '2026-09-23', height: 15.0, indianRadius: 15, tilt: 0.0, indian: false, indianStep: 0 });
+          },
+          validate(solar, day) {
+            return state.indianActive && state.indianStep === 5 && day.canIntersect;
+          }
+        },
+        {
+          id: 4,
+          title: 'A Bússola "Mentirosa" e o Relógio de Sol',
+          goal: 'Ative "Erro Relógio de Sol" e volte o ano magnético para 1970 ou antes para observar a deriva secular.',
+          hint: 'Clique em "Erro Relógio de Sol" (tecla E) e arraste "Variação Secular no Tempo (1950–2026)" para ≤ 1970 na aba Bússola.',
+          demo() {
+            prepPoeScene({ isDemo: true, magYear: 2026, compass: true, sundial: true, tab: 'compass' });
+            renderAll();
+            showToast('Pres. Prudente (2026): δ_mag = -20,8° W gera erro de ~1h23min num Relógio de Sol sem correção!', 5200);
+          },
+          startMission() {
+            prepPoeScene({ magYear: 2026, compass: false, sundial: false, tab: 'compass' });
+          },
+          validate() {
+            return state.showSundialError && state.magYear <= 1970;
+          }
+        },
+        {
+          id: 5,
+          title: 'Engenharia do Kit 3D: O Erro da Haste Torta',
+          goal: 'Incline a haste em pelo menos ±4° (Desvio θ) para medir o erro e depois clique em "90° (3D)" para corrigir.',
+          hint: 'Na aba "Local, Data e Gnômon", arraste "Desvio θ" até ±4° ou ±5°, veja o corte lateral e depois clique no botão "90° (3D)".',
+          demo() {
+            prepPoeScene({ isDemo: true, dateStr: '2026-09-23', height: 15.0, tilt: 5.0, tab: 'local' });
+            state.civilMinutes = Math.round(ensureDayAnalysis().noonMin);
+            renderAll();
+            showToast('Desvio θ = +5,0° gera ~4° de erro sistemático no corte lateral! O furo central a 90° do Kit 3D elimina esse erro.', 5400);
+          },
+          startMission() {
+            prepPoeScene({ dateStr: '2026-09-23', height: 15.0, tilt: 0.0, tab: 'local' });
+            state.civilMinutes = Math.round(ensureDayAnalysis().noonMin);
+            missionState.sawTiltError = false;
+          },
+          validate() {
+            return missionState.sawTiltError && Math.abs(state.rodTiltDeg) < 0.05;
+          }
+        }
+      ];
+
+      function updatePoeBadges() {
+        const count = poeDone.size;
+        els.poeProgressBadge.textContent = `${count}/5`;
+        els.poeProgressBadge.classList.toggle('all-done', count === 5);
+        els.poeModalCount.textContent = `${count}/5 concluídos`;
+      }
+
+      function bindStaticPoeCards() {
+        els.poeCardsContainer.querySelectorAll('[data-poe-demo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ch = POE_CHALLENGES.find(c => c.id === Number(btn.dataset.poeDemo));
+            if (ch) ch.demo();
+          });
+        });
+
+        els.poeCardsContainer.querySelectorAll('[data-poe-mission]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            startMission(Number(btn.dataset.poeMission));
+          });
+        });
+      }
+
+      function renderPoeModal() {
+        updatePoeBadges();
+        els.poeCardsContainer.querySelectorAll('[data-poe-card]').forEach(card => {
+          const id = Number(card.dataset.poeCard);
+          const isDone = poeDone.has(id);
+          card.classList.toggle('done', isDone);
+          const numEl = card.querySelector('.poe-num');
+          if (numEl) numEl.textContent = isDone ? '✓' : String(id);
+          const pillEl = card.querySelector('.poe-status-pill');
+          if (pillEl) pillEl.textContent = isDone ? '✓ Concluído' : 'Pendente';
+          const detailsEl = card.querySelector('.poe-explain');
+          if (detailsEl) detailsEl.open = isDone;
+        });
+      }
+
+      function startMission(id) {
+        const ch = POE_CHALLENGES.find(c => c.id === id);
+        if (!ch) return;
+        missionState.activeId = ch.id;
+        missionState.completedNow = false;
+        missionState.sawTiltError = false;
+        ch.startMission();
+        els.missionHud.classList.remove('hidden', 'completed');
+        els.missionHudTag.textContent = `🎯 Missão ${ch.id}/5: ${ch.title}`;
+        els.missionHudGoal.textContent = ch.goal;
+        els.btnMissionHint.classList.remove('hidden');
+        els.btnMissionNext.classList.add('hidden');
+        renderAll();
+      }
+
+      function exitMission(silent = false) {
+        missionState.activeId = null;
+        missionState.completedNow = false;
+        missionState.sawTiltError = false;
+        els.missionHud.classList.add('hidden');
+        els.missionHud.classList.remove('completed');
+        if (!silent) renderAll();
+      }
+
+      function checkActiveMission(solar, day) {
+        if (!missionState.activeId) return;
+        const ch = POE_CHALLENGES.find(c => c.id === missionState.activeId);
+        if (!ch) return;
+
+        if (ch.id === 5 && !missionState.sawTiltError && Math.abs(state.rodTiltDeg) >= 4.0) {
+          missionState.sawTiltError = true;
+          els.missionHudGoal.textContent = 'Erro de inclinação registrado! Agora clique em "90° (3D)" para alinhar a haste.';
+        }
+
+        if (!missionState.completedNow && ch.validate(solar, day)) {
+          missionState.completedNow = true;
+          poeDone.add(ch.id);
+          savePoeDone();
+          updatePoeBadges();
+          const explainTxt = getPoeExplain(ch.id);
+          els.missionHud.classList.add('completed');
+          els.missionHudTag.textContent = `✓ Missão ${ch.id}/5 Concluída!`;
+          els.missionHudGoal.textContent = explainTxt;
+          els.btnMissionHint.classList.add('hidden');
+          if (ch.id < 5) {
+            els.btnMissionNext.classList.remove('hidden');
+            els.btnMissionNext.textContent = `Próximo Desafio (${ch.id + 1}/5) →`;
+          } else {
+            els.btnMissionNext.classList.add('hidden');
+          }
+          showToast(`✓ Desafio ${ch.id} concluído (${poeDone.size}/5)! ${explainTxt}`, 6200);
+        }
+      }
+
+      // =========================================================================
+      // 11. UI RENDERING & STATE SYNCHRONIZATION
       // =========================================================================
       function renderCityPills() {
         els.cityPills.innerHTML = '';
@@ -4149,6 +5635,12 @@
           : `Prancha 40 × 40 cm • H = ${fmtNum(state.gnomonHeightCm, 1)} cm`;
         els.metHInline.textContent = fmtNum(state.gnomonHeightCm, 1);
 
+        // Date presets (hemisphere-aware) & 12-month strip active highlight
+        updateDatePresetLabelsAndActive();
+        els.monthStrip.querySelectorAll('.month-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.month) === month);
+        });
+
         // Telemetry
         if (solar.aboveHorizon) {
           els.metAlt.textContent = `${fmtNum(solar.altDeg, 1)}°`;
@@ -4176,7 +5668,7 @@
         else if (solar.declDeg > 22.5) seasonTxt = isNorth ? 'Solstício Verão' : 'Solstício Inverno';
         els.metSeason.textContent = seasonTxt;
 
-        // Side view formula bar (including tilted gnomon rod systematic error)
+        // Side view formula bar
         const hasTilt = Math.abs(state.rodTiltDeg) >= 0.05;
         els.formulaBar.classList.toggle('tilt-warn', solar.aboveHorizon && hasTilt);
         if (solar.aboveHorizon) {
@@ -4207,7 +5699,7 @@
         els.valNoon.textContent = fmtMinToHM(day.noonMin);
         els.sunRiseSetBadge.textContent = `Nascer ${fmtMinToHM(day.sunriseMin)} • Pôr ${fmtMinToHM(day.sunsetMin)}`;
 
-        const totalOffset = state.civilMinutes - solar.tstMinutes; // dtLong - EoT
+        const totalOffset = state.civilMinutes - solar.tstMinutes;
         els.timeDecomp.innerHTML = `<span>Δt_long: <strong>${fmtSigned(solar.dtLong, 1)} min</strong> • EoT: <strong>${fmtSigned(solar.EoT, 1)} min</strong> • Desvio (Civil − Solar): <strong>${fmtSigned(totalOffset, 1)} min</strong></span>`;
 
         // Footer timeline
@@ -4247,6 +5739,10 @@
         const rate = city ? city.ratePerYear : 0;
         els.lblMagDrift.textContent = `${state.magYear} • ${fmtSigned(rate, 2)}°/ano`;
 
+        // Contextual HUD & real-time mission check
+        updateStageHud(solar, day);
+        checkActiveMission(solar, day);
+
         renderIndianUI(day);
         if (is3D) drawDome3DCanvas(solar, day);
         else drawBoardCanvas(solar, day);
@@ -4255,7 +5751,7 @@
       }
 
       // =========================================================================
-      // 11. ACTIONS & INTERACTION HANDLERS
+      // 12. ACTIONS & INTERACTION HANDLERS
       // =========================================================================
       function stopPlayback() {
         state.playing = false;
@@ -4270,7 +5766,7 @@
         els.btnGuidedIndian.textContent = '▶ Execução Guiada';
       }
 
-      function selectCity(cityId) {
+      function selectCity(cityId, skipRender = false) {
         const city = CITIES.find(c => c.id === cityId);
         if (!city) return;
         state.cityId = city.id;
@@ -4279,37 +5775,58 @@
         state.tz = city.tz;
         state.customDecl2026 = city.decl2026;
         renderCityPills();
-        renderAll();
+        if (!skipRender) renderAll();
       }
 
       function setDatePreset(preset) {
         stopGuidedIndian();
-        document.querySelectorAll('[data-date-preset]').forEach(b => {
-          b.classList.toggle('active', b.dataset.datePreset === preset);
-        });
+        stopDemoAnim();
 
-        if (preset === 'equinox') {
-          state.dateStr = '2026-09-23';
-        } else if (preset === 'solstice_summer') {
-          state.dateStr = '2026-12-18';
-        } else if (preset === 'solstice_winter') {
+        if (preset === 'equinox_mar') {
+          state.dateStr = '2026-03-20';
+        } else if (preset === 'solstice_jun') {
           state.dateStr = '2026-06-21';
+        } else if (preset === 'equinox_sep') {
+          state.dateStr = '2026-09-23';
+        } else if (preset === 'solstice_dec') {
+          state.dateStr = '2026-12-21';
         } else if (preset === 'zenith') {
-          const z = findZenithDate2026(state.lat, state.lon, state.tz);
-          if (!z) {
+          const zDates = findZenithDates2026(state.lat, state.lon, state.tz);
+          if (!zDates.length) {
             showToast('Fora dos trópicos (|φ| > 23,44°), o Sol nunca atinge o Zênite (90°).');
-            document.querySelectorAll('[data-date-preset]').forEach(b => b.classList.remove('active'));
+            renderAll();
             return;
           }
+          let chosenIdx = 0;
+          if (zDates.length === 2) {
+            const str0 = toDateStr(zDates[0].year, zDates[0].month, zDates[0].day);
+            const str1 = toDateStr(zDates[1].year, zDates[1].month, zDates[1].day);
+            if (state.dateStr === str0) chosenIdx = 1;
+            else if (state.dateStr === str1) chosenIdx = 0;
+            else chosenIdx = 0;
+          }
+          const z = zDates[chosenIdx];
           state.dateStr = toDateStr(z.year, z.month, z.day);
           state.civilMinutes = z.noonMin;
-          showToast(`Dia do Sol no Zênite (${String(z.day).padStart(2, '0')}/${String(z.month).padStart(2, '0')}): α_máx = ${fmtNum(z.altDeg, 2)}° às ${fmtMinToHM(z.noonMin)}!`);
+          if (zDates.length === 2) {
+            const other = zDates[1 - chosenIdx];
+            showToast(
+              `☀️ Zênite (${chosenIdx + 1}ª passagem anual: ${fmtDM(z.month, z.day)} • α_máx = ${fmtNum(z.altDeg, 2)}° às ${fmtMinToHM(z.noonMin)}). Clique novamente para ${fmtDM(other.month, other.day)}!`,
+              4600
+            );
+          } else {
+            showToast(
+              `☀️ Dia do Sol no Zênite (${fmtDM(z.month, z.day)}): α_máx = ${fmtNum(z.altDeg, 2)}° às ${fmtMinToHM(z.noonMin)}!`,
+              4200
+            );
+          }
         }
         renderAll();
       }
 
       function setIndianStep(step) {
         stopPlayback();
+        stopDemoAnim();
         state.indianActive = true;
         state.indianStep = step;
         const day = ensureDayAnalysis();
@@ -4330,6 +5847,7 @@
           return;
         }
         stopPlayback();
+        stopDemoAnim();
         state.indianActive = true;
         const day = ensureDayAnalysis();
         if (!day.canIntersect) {
@@ -4379,6 +5897,8 @@
       function resetAll() {
         stopPlayback();
         stopGuidedIndian();
+        stopDemoAnim();
+        exitMission(true);
         state.cityId = 'prudente';
         state.lat = -22.1178;
         state.lon = -51.4067;
@@ -4401,9 +5921,6 @@
         state.showAnalemma = false;
         state.showCompass = false;
         state.showSundialError = false;
-        document.querySelectorAll('[data-date-preset]').forEach(b => {
-          b.classList.toggle('active', b.dataset.datePreset === 'equinox');
-        });
         renderCityPills();
         renderAll();
         showToast('Simulador restaurado para Presidente Prudente (23/09/2026, H = 15,0 cm).');
@@ -4417,9 +5934,80 @@
         document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
       }
 
+      function copyCitationToClipboard() {
+        const text = els.citationText.textContent.trim();
+        const onSuccess = () => showToast('📋 Referência copiada para a área de transferência!');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (_) {
+          showToast('Selecione o texto acima e pressione Ctrl+C para copiar.');
+        }
+        document.body.removeChild(ta);
+      }
+
       // Wire events
       document.querySelectorAll('[data-date-preset]').forEach(btn => {
         btn.addEventListener('click', () => setDatePreset(btn.dataset.datePreset));
+      });
+
+      // 12-Month Quick Annual Navigation Strip
+      els.monthStrip.querySelectorAll('.month-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopGuidedIndian();
+          stopDemoAnim();
+          const targetMonth = Number(btn.dataset.month);
+          const { year, day } = parseDateStr(state.dateStr);
+          const maxDay = new Date(Date.UTC(year, targetMonth, 0)).getUTCDate();
+          const nextDay = Math.min(day, maxDay);
+          state.dateStr = toDateStr(year, targetMonth, nextDay);
+          renderAll();
+        });
+      });
+
+      els.btnTheme.addEventListener('click', toggleTheme);
+      els.btnPoe.addEventListener('click', () => {
+        renderPoeModal();
+        openModal('modalPoe');
+      });
+      els.btnResetPoe.addEventListener('click', () => {
+        poeDone.clear();
+        savePoeDone();
+        renderPoeModal();
+        showToast('Progresso dos Desafios POE zerado (0/5).');
+      });
+
+      els.btnMissionHint.addEventListener('click', () => {
+        const ch = POE_CHALLENGES.find(c => c.id === missionState.activeId);
+        if (ch) showToast(`💡 Dica (Missão ${ch.id}): ${ch.hint}`, 5200);
+      });
+      els.btnMissionNext.addEventListener('click', () => {
+        if (missionState.activeId && missionState.activeId < 5) {
+          startMission(missionState.activeId + 1);
+        }
+      });
+      els.btnMissionExit.addEventListener('click', () => exitMission(false));
+
+      els.btnAbout.addEventListener('click', () => openModal('modalAbout'));
+      els.btnCopyCitation.addEventListener('click', copyCitationToClipboard);
+      els.btnAboutOpenFablab.addEventListener('click', () => {
+        closeAllModals();
+        els.specHeight.value = state.gnomonHeightCm;
+        openModal('modalFablab');
       });
 
       els.btnView2D.addEventListener('click', () => setViewMode('2d'));
@@ -4537,8 +6125,8 @@
 
       els.inpDate.addEventListener('change', () => {
         if (!els.inpDate.value) return;
+        stopDemoAnim();
         state.dateStr = els.inpDate.value;
-        document.querySelectorAll('[data-date-preset]').forEach(b => b.classList.remove('active'));
         renderAll();
       });
 
@@ -4568,24 +6156,28 @@
       els.timeSlider.addEventListener('input', () => {
         stopPlayback();
         stopGuidedIndian();
+        stopDemoAnim();
         state.civilMinutes = parseInt(els.timeSlider.value, 10);
         renderAll();
       });
 
       els.btnMinus1.addEventListener('click', () => {
         stopPlayback();
+        stopDemoAnim();
         state.civilMinutes = clamp(state.civilMinutes - 1, 300, 1140);
         renderAll();
       });
 
       els.btnPlus1.addEventListener('click', () => {
         stopPlayback();
+        stopDemoAnim();
         state.civilMinutes = clamp(state.civilMinutes + 1, 300, 1140);
         renderAll();
       });
 
       els.btnNoon.addEventListener('click', () => {
         stopPlayback();
+        stopDemoAnim();
         const day = ensureDayAnalysis();
         state.civilMinutes = clamp(Math.round(day.noonMin), 300, 1140);
         renderAll();
@@ -4593,6 +6185,7 @@
 
       els.btnPlay.addEventListener('click', () => {
         stopGuidedIndian();
+        stopDemoAnim();
         state.playing = !state.playing;
         els.btnPlay.innerHTML = state.playing ? '❚❚ Pause' : '▶ Play';
       });
@@ -4650,6 +6243,7 @@
           els.btnPlay.click();
         } else if (e.key === 'm' || e.key === 'M') {
           stopGuidedIndian();
+          stopDemoAnim();
           if (!state.indianActive) {
             setIndianStep(1);
           } else {
@@ -4664,13 +6258,17 @@
           toggleSundialError();
         } else if (e.key === 'v' || e.key === 'V') {
           setViewMode(state.viewMode === '2d' ? '3d' : '2d');
+        } else if (e.key === 't' || e.key === 'T') {
+          toggleTheme();
         } else if (e.key === '1') {
-          setDatePreset('equinox');
+          setDatePreset('equinox_mar');
         } else if (e.key === '2') {
-          setDatePreset('solstice_summer');
+          setDatePreset('solstice_jun');
         } else if (e.key === '3') {
-          setDatePreset('solstice_winter');
+          setDatePreset('equinox_sep');
         } else if (e.key === '4') {
+          setDatePreset('solstice_dec');
+        } else if (e.key === '5') {
           setDatePreset('zenith');
         } else if (e.key === 'r' || e.key === 'R') {
           resetAll();
@@ -4681,12 +6279,26 @@
         }
       });
 
-      // Animation loop (1x ~ 18 min/s, 3x ~ 54 min/s, 6x ~ 108 min/s)
+      // Animation loop (1x ~ 18 min/s, 3x ~ 54 min/s, 6x ~ 108 min/s) + Smooth POE Demo Anim
       let lastTs = performance.now();
       function tick(now) {
         const dt = Math.min(0.08, (now - lastTs) / 1000);
         lastTs = now;
-        if (state.playing) {
+        if (state.demoAnim) {
+          const anim = state.demoAnim;
+          const diff = anim.targetMin - state.civilMinutes;
+          const step = anim.speed * dt;
+          if (Math.abs(diff) <= step) {
+            state.civilMinutes = anim.targetMin;
+            const cb = anim.onDone;
+            state.demoAnim = null;
+            renderAll();
+            if (cb) cb();
+          } else {
+            state.civilMinutes += Math.sign(diff) * step;
+            renderAll();
+          }
+        } else if (state.playing) {
           state.civilMinutes += dt * 18 * state.speed;
           if (state.civilMinutes > 1140) state.civilMinutes = 300;
           renderAll();
@@ -4708,10 +6320,14 @@
         computeMagneticDeclination,
         computeTiltedShadow,
         findZenithDate2026,
+        findZenithDates2026,
         CITIES
       };
 
       // Boot
+      applyTheme(state.theme, false);
+      bindStaticPoeCards();
+      renderPoeModal();
       renderCityPills();
       renderAll();
       requestAnimationFrame(tick);
