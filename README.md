@@ -235,3 +235,7 @@ simulador-gnomon/
 - **Disciplina e Orientação:** Astronomia Básica — **Prof. Fernando Carlos Rodrigues Pinto**
 - **Instituição:** Licenciatura em Física — Faculdade de Ciências e Tecnologia (**FCT/UNESP**), Câmpus de Presidente Prudente (2026)
 - **Fabricação Digital:** Kit Gnômon 3D projetado pela equipe e impresso no **FabLab FCT/UNESP**
+
+  ### 🤝 Agradecimentos e Inspirações
+
+* **Otávio [Sobrenome]** — colega da disciplina de Astronomia Básica (FCT/UNESP), autor do simulador *Engenheiro de Calendários: Máquina do Tempo Orbital*, cujo trabalho serviu de inspiração para refinamentos estéticos do tema escuro (Observatório), HUDs flutuantes e organização dos desafios investigativos (Ciclo POE) na versão 2.0.
