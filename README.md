@@ -123,6 +123,10 @@ O kit físico foi modelado em CAD paramétrico pela equipe e impresso no **FabLa
 - **Haste vertical rígida a `90°` (`104 mm`)** (`02_gnomon_vertical.stl` e ponteira fina `02a_gnomon_ponta_fina.stl`): encaixe central usinado/impresso que elimina inclinações involuntárias.
 - **Disco pinhole** (`02b_gnomon_disco_pinhole.stl`): substitui a ponta opaca por um pequeno orifício que projeta um **ponto luminoso nítido** no centro da sombra, superando o borramento causado pelo diâmetro angular solar (`≈ 0,53°`).
 
+| Gnômon 3D Montado | Aparato Completo (Peças + Pinhole) | Base Giratória com Bússola |
+| :---: | :---: | :---: |
+| ![Gnômon 3D montado](./assets/gnomon_basico.jpeg) | ![Aparato completo do Kit 3D](./assets/aparato_completo.jpeg) | ![Base giratória com bússola no berço-guia](./assets/base_com_bussola.jpeg) |
+
 ### Comparativo: Controle de Incertezas no Pátio
 
 | Incerteza experimental no pátio | Como o Kit 3D FabLab resolve | Adaptação de baixo custo (escolas sem impressora 3D) |
