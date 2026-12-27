@@ -27,7 +27,6 @@ Desenvolvido na disciplina de **Astronomia Básica** do curso de **Licenciatura 
 Galeria visual sugerida: quando adicionar capturas reais na pasta assets/, substitua este comentário por uma tabela de 2 colunas com:
 - assets/preview_3d.png (Domo Celeste 3D interativo — Tema Observatório)
 - assets/preview_2d.png (Prancha 2D com Método Indiano e Bússola — Tema Projetor)
-- assets/kit_3d.jpg (Fotografia do Kit Gnômon 3D impresso no FabLab FCT/UNESP)
 -->
 
 ### Mapa de Recursos (v2.0)
@@ -41,7 +40,7 @@ Galeria visual sugerida: quando adicionar capturas reais na pasta assets/, subst
 | **5 Datas Canônicas + Barra de 12 Meses + 2 Zênites** | Presets com atalhos `1`–`5` (`20/03`, `21/06`, `23/09`, `21/12` e `Sol no Zênite`, com rótulos de estação adaptados ao hemisfério), faixa compacta `Jan`–`Dez` para saltar mês a mês ao vivo e alternância automática entre as **duas passagens anuais pelo Zênite** em cidades intertropicais (em Presidente Prudente: `08/01` ↔ `03/12`). |
 | **Tempo Civil vs. Tempo Solar Verdadeiro** | Decomposição explícita entre hora civil, hora solar verdadeira e horário do Meio-Dia Solar (`N`), exibindo atraso longitudinal `Δt_long` (`+25,6 min` em Pres. Prudente vs. `λ₀ = -45° W`) e Equação do Tempo (`EoT`). |
 | **Visão Lateral + Desvio Vertical `θ` da Haste** | Corte trigonométrico em tempo real (`tan(h) = H / S`) com altura `H` ajustável (`10,0` a `30,0 cm`), simulação de haste fora do prumo (`θ` de `-5,0°` a `+5,0°`) mostrando o erro sistemático em `h_med` e botão `90° (3D)` para zerar a inclinação. |
-| **Bússola, Mini-Globo e `Erro Relógio de Sol`** | Sobreposição da agulha magnética (`B`), regra prática `Az_geo = Az_mag + δ`, 5 cidades de referência (`Pres. Prudente/SP`, `Salvador/BA`, `Rio Branco/AC`, `Macapá/AP`, `Lisboa`) + coordenadas customizadas (`Editar φ / λ`), deriva secular (`1950–2026`), Mini-Globo com `S_mag` junto a `N_geo` e simulação do erro sistemático (`~1h23min`) ao alinhar um relógio de sol sem corrigir a declinação (`E`). |
+| **Bússola, Mini-Globo e `Erro Relógio de Sol`** | Sobreposição da agulha magnética (`B`), regra prática `Az_geo = Az_mag + δ`, 5 cidades de referência (`Pres. Prudente/SP`, `Salvador/BA`, `Rio Branco/AC`, `Macapá/AP`, `Lisboa`) + coordenadas customizadas (`Editar φ / λ`), deriva secular (`1950–2026`), Mini-Globo com `S_mag` junto a `N_geo` e simulação do erro sistemático (`~1h20min`) ao alinhar um relógio de sol sem corrigir a declinação (`E`). |
 | **🧪 5 Desafios POE & Missões Interativas (`0/5`)** | Modal pedagógico híbrido no ciclo **Prever → Observar → Explicar** com `▶ Demonstrar (Professor)` (automações prontas no projetor), `🎯 Fazer Missão (Aluno)` (validação automática em tempo real, barra HUD com `💡 Dica` e progresso salvo em `localStorage`) e quadro de **Alfabetização Crítica**. |
 
 ---
@@ -66,7 +65,7 @@ Galeria visual sugerida: quando adicionar capturas reais na pasta assets/, subst
 3. **Construção da Linha Meridiana sem bússola (`M`):** pressione `M` repetidamente (ou clique em `▶ Execução Guiada` na barra do Método Indiano) para percorrer `1. Círculo` → `2. P₁ (Manhã)` → `3. S_mín (Meio-Dia)` → `4. P₂ (Tarde)` → `5. Meridiana N–S`, revelando o eixo Norte–Sul Geográfico Verdadeiro.
 4. **Sombra na zona intertropical (`1`–`5` e barra `Jan`–`Dez`):** ative `3 Estações` e alterne entre `2` (`21/06 Inverno`), `3` (`23/09 Primavera`), `4` (`21/12 Verão`, destacando o selo `🧭 Sombra Invertida → Norte`) e `5` (`Sol no Zênite` — clique duas vezes para mostrar as duas datas anuais: `08/01` e `03/12`). Depois salte mês a mês em `Jan`–`Dez` ou troque para `Lisboa (+38,7° N)` para comparar com o Hemisfério Norte.
 5. **Conexão 2D → 3D (`V`):** pressione `V` para abrir o **Domo Celeste 3D**, arraste a câmera para mostrar o raio luminoso retilíneo passando pela ponta da haste e dê duplo clique (ou clique em `Vista Padrão`) para restaurar o enquadramento.
-6. **Bússola, Declinação e Erro no Relógio de Sol (`B` e `E`):** pressione `B` para sobrepor a bússola à Linha Meridiana (`δ_mag ≈ -20,8° W` em 2026), abra a aba `Bússola, Polos e Declinação` para arrastar a deriva secular (`1950–2026`) observando o Mini-Globo (`S_mag` perto de `N_geo`), e pressione `E` para evidenciar o erro sistemático de `~1h23min` em um relógio de sol sem correção.
+6. **Bússola, Declinação e Erro no Relógio de Sol (`B` e `E`):** pressione `B` para sobrepor a bússola à Linha Meridiana (`δ_mag ≈ -20,1° W` em 2026), abra a aba `Bússola, Polos e Declinação` para arrastar a deriva secular (`1950–2026`) observando o Mini-Globo (`S_mag` perto de `N_geo`), e pressione `E` para evidenciar o erro sistemático de `~1h20min` em um relógio de sol sem correção.
 7. **Por que imprimir o Kit 3D? (`Desvio θ`):** volte à aba `Local, Data e Gnômon`, deslize `Desvio θ` para `+5,0°` para mostrar o erro de `~4°` no corte lateral e clique em `90° (3D)` para demonstrar o ganho do encaixe ortogonal rígido do FabLab.
 
 ### Usando os 5 Desafios POE em sala
@@ -107,7 +106,7 @@ Abra o simulador no celular ou computador, clique em **`🧪 Desafios POE`** no 
 5. **Confrontar com a bússola:** só depois de pronta a Linha Meridiana, posicione a bússola sobre o eixo traçado e meça o ângulo de desvio entre o Norte Magnético e o Norte Geográfico.
 
 > [!WARNING]
-> **Cuidado com a bússola sem correção!** Em Presidente Prudente/SP, a agulha magnética aponta cerca de `20,8°` para **Oeste** do Norte Geográfico (`δ_mag ≈ -20,8°` em 2026). Alinhar um relógio de sol ou um mapa apenas pela bússola, sem aplicar `Az_geo = Az_mag + δ`, gera um erro sistemático superior a `1h20min` na leitura das horas!
+> **Cuidado com a bússola sem correção!** Em Presidente Prudente/SP, a agulha magnética aponta cerca de `20,1°` para **Oeste** do Norte Geográfico (`δ_mag ≈ -20,1°` em 2026). Alinhar um relógio de sol ou um mapa apenas pela bússola, sem aplicar `Az_geo = Az_mag + δ`, gera um erro sistemático superior a `1h20min` na leitura das horas!
 
 </details>
 
@@ -120,7 +119,7 @@ O kit físico foi modelado em CAD paramétrico pela equipe e impresso no **FabLa
 
 - **Base circular graduada com disco giratório** (`01_base_circular_graduada.stl`): permite alinhar referências angulares e medir diretamente a declinação magnética sobre a Linha Meridiana.
 - **Berço-guia dedicado para bússola** (`03_berco_guia_bussola.stl`): posiciona a bússola escolar alinhada ao eixo de referência sem folgas.
-- **Haste vertical rígida a `90°` (`104 mm`)** (`02_gnomon_vertical.stl` e ponteira fina `02a_gnomon_ponta_fina.stl`): encaixe central usinado/impresso que elimina inclinações involuntárias.
+- **Haste vertical rígida a `90°` (`100 mm`)** (`02_gnomon_vertical.stl` e ponteira fina `02a_gnomon_ponta_fina.stl`): encaixe central usinado/impresso que elimina inclinações involuntárias.
 - **Disco pinhole** (`02b_gnomon_disco_pinhole.stl`): substitui a ponta opaca por um pequeno orifício que projeta um **ponto luminoso nítido** no centro da sombra, superando o borramento causado pelo diâmetro angular solar (`≈ 0,53°`).
 
 | Gnômon 3D Montado | Aparato Completo (Peças + Pinhole) | Base Giratória com Bússola |
@@ -131,7 +130,7 @@ O kit físico foi modelado em CAD paramétrico pela equipe e impresso no **FabLa
 
 | Incerteza experimental no pátio | Como o Kit 3D FabLab resolve | Adaptação de baixo custo (escolas sem impressora 3D) |
 | :--- | :--- | :--- |
-| **Haste fora do prumo (`θ ≠ 0°`)** | Furo central com encaixe rígido a `90°` para a haste de `104 mm`. | Prancha de MDF/papelão rígido (`40 × 40 cm`) + vareta de madeira alinhada com esquadro escolar em dois eixos ortogonais. |
+| **Haste fora do prumo (`θ ≠ 0°`)** | Furo central com encaixe rígido a `90°` para a haste de `100 mm`. | Prancha de MDF/papelão rígido (`40 × 40 cm`) + vareta de madeira alinhada com esquadro escolar em dois eixos ortogonais. |
 | **Borramento da ponta pela penumbra (`0,53°`)** | **Disco pinhole** acoplado ao topo da haste projeta ponto luminoso centralizado e fácil de marcar com lápis. | Pequeno cartão perfurado (furo de `2–3 mm`) preso na ponta de uma vareta fina ou uso de fio de prumo com nó. |
 | **Desalinhamento da bússola e interferência metálica** | Corpo 100% em PLA/PETG não ferromagnético + **berço-guia** acoplado ao disco giratório graduado. | Prancha sem pregos ou parafusos de ferro/aço perto do centro + transferidor escolar alinhado à Linha Meridiana traçada na folha A3. |
 | **Nivelamento do piso no pátio** | Base plana rígida aferida com nível de bolha antes do início das marcas. | Calços de papel dobrado sob a prancha de MDF/papelão verificados com nível de bolha ou aplicativo de inclinômetro no celular. |
@@ -186,7 +185,7 @@ Todos os atalhos abaixo correspondem diretamente ao controlador de teclado do [`
   - Para haste inclinada de `θ` no plano vertical da sombra: `S_med = H · sen(θ) + H · cos(θ) / tan(h)`, evidenciando o desvio sistemático `erro = arctan(H / S_med) − h`.
 - **Declinação Magnética e Relógio de Sol:**
   - Conversão de azimute magnético para geográfico: `Az_geo = Az_mag + δ` (com `δ < 0` para Oeste e `δ > 0` para Leste).
-  - Erro temporal aproximado em um relógio de sol alinhado sem correção: `Δt_erro ≈ |δ| × 4 min/°` (equivalente a `|δ| ÷ 15°/h`; para `-20,8° W`, resulta em `≈ 1h23min`).
+  - Erro temporal aproximado em um relógio de sol alinhado sem correção: `Δt_erro ≈ |δ| × 4 min/°` (equivalente a `|δ| ÷ 15°/h`; para `-20,1° W`, resulta em `≈ 1h20min`).
   - Variação secular (`1950–2026`): interpolação linear local ancorada em valores de referência **WMM2025** para as 5 cidades cadastradas (`Pres. Prudente/SP`, `Salvador/BA`, `Rio Branco/AC`, `Macapá/AP` e `Lisboa`).
 
 > [!NOTE]

@@ -2671,12 +2671,12 @@
             <div class="mag-summary-row">
               <div class="mag-stat">
                 <div class="ms-lbl">Declinação Magnética δ_mag (<span id="lblMagYear">2026</span>)</div>
-                <div id="valMagDecl" class="ms-val tabular">-20,8° (20,8° Oeste)</div>
-                <div id="valMagRule" class="ms-rule tabular">Az_geo = Az_mag + δ • p/ N_geo: girar +20,8° p/ Leste</div>
+                <div id="valMagDecl" class="ms-val tabular">-20,1° (20,1° Oeste)</div>
+                <div id="valMagRule" class="ms-rule tabular">Az_geo = Az_mag + δ • p/ N_geo: girar +20,1° p/ Leste</div>
               </div>
               <div class="mag-stat error-stat">
                 <div class="ms-lbl">Erro no Relógio de Sol s/ correção</div>
-                <div id="valSundialErr" class="ms-val tabular">~1h23min (20,8°)</div>
+                <div id="valSundialErr" class="ms-val tabular">~1h20min (20,1°)</div>
               </div>
             </div>
 
@@ -2831,7 +2831,7 @@
             </div>
             <details class="poe-explain">
               <summary>▸ Explicar (Física do fenômeno)</summary>
-              <p>A declinação local (-20,8° W em 2026; era ~-11° W em 1950) gira o mostrador em ~21°, gerando erro sistemático superior a 1h20min (15°/h), corrigível por Az_geo = Az_mag + δ ou eliminado pelo gnômon.</p>
+              <p>A declinação local (-20,1° W em 2026; era -9,0° W em 1950) gira o mostrador em ~20°, gerando erro sistemático de cerca de 1h20min (15°/h), corrigível por Az_geo = Az_mag + δ ou eliminado pelo gnômon.</p>
             </details>
           </article>
 
@@ -2861,7 +2861,7 @@
           <ul>
             <li><strong>Horizonte plano ideal:</strong> não considera obstruções locais de relevo, árvores ou edifícios no pátio.</li>
             <li><strong>Refração atmosférica média padrão:</strong> adota o critério astronômico padrão de <code>-0,833°</code> no nascer e pôr do Sol (sem variações locais de temperatura/pressão).</li>
-            <li><strong>Campo geomagnético (referência WMM2025):</strong> usa aproximação linear local da deriva secular para cada cidade de referência entre 1950 e 2026.</li>
+            <li><strong>Campo geomagnético (IGRF / WMM2025):</strong> usa interpolação linear por trechos (IGRF: 1950, 1975, 2000 e 2026; −0,11°/ano após 2026) para Presidente Prudente e aproximação linear local (WMM2025) para as demais cidades de referência.</li>
             <li><strong>Haste fina ideal:</strong> no pátio escolar real, a espessura da haste e a penumbra solar (<code>~0,53°</code>) borram a ponta da sombra — problema mitigado pelo <strong>disco pinhole</strong> e pelo encaixe rígido de <code>90°</code> do Kit 3D do FabLab FCT/UNESP.</li>
           </ul>
         </div>
@@ -3026,8 +3026,9 @@
           lat: -22.1178,
           lon: -51.4067,
           tz: -3,
-          decl2026: -20.8,
-          ratePerYear: -0.12895, // ~-11.0° in 1950 -> -20.8° in 2026
+          decl2026: -20.1,
+          ratePerYear: -0.11, // após 2026 (-0,11°/ano); 1950–2026 usa declPoints (IGRF)
+          declPoints: [[1950, -9.0], [1975, -12.9], [2000, -16.6], [2026, -20.1]],
           note: 'FCT/UNESP: φ = -22°07′04″ S, λ = -51°24′24″ W, fuso GMT-3 (λ₀ = -45° W).'
         },
         {
@@ -3354,7 +3355,41 @@
 
       function computeMagneticDeclination(city, customDecl, year) {
         if (!city) return customDecl;
+        if (Array.isArray(city.declPoints) && city.declPoints.length >= 2) {
+          const pts = city.declPoints;
+          if (year <= pts[0][0]) {
+            const [y0, v0] = pts[0];
+            const [y1, v1] = pts[1];
+            return v0 + ((v1 - v0) / (y1 - y0)) * (year - y0);
+          }
+          const last = pts[pts.length - 1];
+          if (year >= last[0]) {
+            return last[1] + city.ratePerYear * (year - last[0]);
+          }
+          for (let i = 0; i < pts.length - 1; i++) {
+            const [y0, v0] = pts[i];
+            const [y1, v1] = pts[i + 1];
+            if (year >= y0 && year <= y1) {
+              return v0 + ((v1 - v0) / (y1 - y0)) * (year - y0);
+            }
+          }
+        }
         return city.decl2026 + city.ratePerYear * (year - 2026);
+      }
+
+      function computeMagneticRate(city, year) {
+        if (!city) return 0;
+        if (Array.isArray(city.declPoints) && city.declPoints.length >= 2) {
+          const pts = city.declPoints;
+          const last = pts[pts.length - 1];
+          if (year >= last[0]) return city.ratePerYear;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const [y0, v0] = pts[i];
+            const [y1, v1] = pts[i + 1];
+            if (year <= y1) return (v1 - v0) / (y1 - y0);
+          }
+        }
+        return city.ratePerYear;
       }
 
       function computeTiltedShadow(gnomonHeightCm, altRad, altDeg, tiltDeg) {
@@ -3497,7 +3532,7 @@
         lat: -22.1178,
         lon: -51.4067,
         tz: -3,
-        customDecl2026: -20.8,
+        customDecl2026: -20.1,
         magYear: 2026,
         dateStr: '2026-09-23',
         civilMinutes: 600, // 10:00
@@ -5401,7 +5436,7 @@
           demo() {
             prepPoeScene({ isDemo: true, magYear: 2026, compass: true, sundial: true, tab: 'compass' });
             renderAll();
-            showToast('Pres. Prudente (2026): δ_mag = -20,8° W gera erro de ~1h23min num Relógio de Sol sem correção!', 5200);
+            showToast('Pres. Prudente (2026): δ_mag = -20,1° W gera erro de cerca de 1h20min num Relógio de Sol sem correção!', 5200);
           },
           startMission() {
             prepPoeScene({ magYear: 2026, compass: false, sundial: false, tab: 'compass' });
@@ -5736,7 +5771,7 @@
         els.valMagRule.textContent = ruleTxt;
         els.valSundialErr.textContent = `~${fmtMinToDur(sundialErrMin)} (${fmtNum(absDecl, 1)}°)`;
         els.inpMagYear.value = state.magYear;
-        const rate = city ? city.ratePerYear : 0;
+        const rate = computeMagneticRate(city, state.magYear);
         els.lblMagDrift.textContent = `${state.magYear} • ${fmtSigned(rate, 2)}°/ano`;
 
         // Contextual HUD & real-time mission check
@@ -5903,7 +5938,7 @@
         state.lat = -22.1178;
         state.lon = -51.4067;
         state.tz = -3;
-        state.customDecl2026 = -20.8;
+        state.customDecl2026 = -20.1;
         state.magYear = 2026;
         state.dateStr = '2026-09-23';
         state.civilMinutes = 600;
